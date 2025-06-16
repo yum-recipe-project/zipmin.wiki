@@ -1,0 +1,231 @@
+### 개요
+
+앞서 <a href="https://github.com/yum-recipe-project/zipmin/wiki/%5Bdesign%5D-REST-API-%EA%B3%B5%ED%86%B5-%EC%9D%91%EB%8B%B5-%EA%B5%AC%EC%A1%B0-%EB%B0%8F-%EC%98%88%EC%99%B8-%EC%B2%98%EB%A6%AC-%EC%84%A4%EA%B3%84-v1">REST API 공통 응답 구조 및 예외 처리 설계 v1</a>에서는 공통 응답 DTO와 커스텀 예외 클래스, 전역 예외 처리기를 구성해 컨트롤러에서 일관된 방식으로 응답하거나 예외를 던질 수 있도록 했다. 예상하지 못한 예외는 전역 예외 처리기를 통해 공통 형식으로 처리되도록 했고, 이를 통해 기본적인 일관성은 확보할 수 있었다.<br/>
+
+하지만 매번 응답 시 code와 message를 직접 작성해야 했고, 이로 인해 응답 형식이 지저분해지고 관리도 어려워졌다.
+이에 따라 v2에서는 Code 인터페이스를 도입하고, 도메인별로 SuccessCode, ErrorCode enum을 분리해 응답 코드 관리와 예외 처리를 보다 체계적이고 유지보수하기 쉬운 구조로 개선했다.
+
+<br/>
+
+### 왜 이렇게 구상하는가
+
+Spring REST API 개발에서 중요한 건 일관된 응답이다.
+
+```
+ {
+      "code": “SUCCESS",
+      "message": "요청이 정상 처리되었습니다.”,
+      "data": {
+           "available": true
+      }
+ }
+```
+
+응답을 항상 이런 구조로 유지하려고 한다. 이를 위해 아래 구성으로 설계한다 :
+
+* ApiResponse<T> : 공통 응답 DTO (성공/실패 모두 사용)
+* ApiException : 우리가 직접 던지는 비즈니스 예외
+* ErrorCode, SuccessCode enum : 코드, 메시지, 상태코드를 관리
+* @RestControllerAdvice : 전역 예외 핸들러
+* Controller에서 간단하게 throw new ApiException(…) 만으로 처리
+
+<br/>
+
+### 흐름 요약
+
+[사용자 요청] → [Controller] → [문제 발생] → throw new ApiException(code) → 그 외 예상하지 못한 예외는 [GlobalExceptionHandler]에서 처리 → JSON 응답 반환
+
+<br/>
+
+### 공통 인터페이스
+
+```java
+public interface Code {
+    String getCode();
+    String getMessage();
+    HttpStatus getStatus();
+}
+```
+
+<br/>
+
+### 각 도메인별 에러 코드 Enum
+
+**네이밍 규칙 : 도메인형_기능_상태**
+* 에러의 책임 주체나 영역(Domain)을 명시 → 예 : USER, AUTH, BOARD, FILE 등
+* 기능 또는 항목 : 아이디, 비밀번호, 권한 등
+* 상태 : NOT_FOUND, DUPLICATED, INVALID, EXPIRED 등
+
+```java
+@Getter
+@RequiredArgsConstructor
+public enum UserErrorCode implements Code {
+
+    // 회원가입
+    USER_USERNAME_DUPLICATED(HttpStatus.CONFLICT, "이미 사용 중인 아이디입니다."),
+    USER_TEL_DUPLICATED(HttpStatus.CONFLICT, "이미 등록된 휴대폰 번호입니다."),
+    USER_EMAIL_DUPLICATED(HttpStatus.CONFLICT, "이미 등록된 이메일입니다."),
+
+    // 로그인
+    USER_PASSWORD_INVALID(HttpStatus.UNAUTHORIZED, "비밀번호가 올바르지 않습니다."),
+    USER_NOT_FOUND(HttpStatus.NOT_FOUND, "해당 사용자를 찾을 수 없습니다."),
+    USER_PASSWORD_RESET_FAILED(HttpStatus.INTERNAL_SERVER_ERROR, "임시 비밀번호 발급에 실패했습니다."),
+
+    // 인증
+    USER_UNAUTHORIZED(HttpStatus.UNAUTHORIZED, "인증이 필요합니다."),
+    USER_FORBIDDEN(HttpStatus.FORBIDDEN, "해당 작업에 대한 권한이 없습니다."),
+
+    // 그 외
+    USER_INVALID_PARAM(HttpStatus.BAD_REQUEST, "입력값이 올바르지 않습니다.");
+
+    private final HttpStatus status;
+    private final String message;
+
+    @Override
+    public String getCode() {
+        return this.name();
+    }
+}
+```
+
+<br/>
+
+### 각 도메인별 성공 코드 Enum
+
+```java
+@Getter
+@RequiredArgsConstructor
+public enum UserSuccessCode implements Code {
+
+    // 회원가입
+    USER_SIGNUP_SUCCESS(HttpStatus.CREATED, "회원가입에 성공했습니다."),
+    USER_USERNAME_AVAILABLE(HttpStatus.OK, "사용 가능한 아이디입니다."),
+
+    // 로그인
+    USER_LOGIN_SUCCESS(HttpStatus.OK, "로그인에 성공했습니다."),
+    USER_LOGOUT_SUCCESS(HttpStatus.OK, "로그아웃에 성공했습니다."),
+    USER_FIND_USERNAME_SUCCESS(HttpStatus.OK, "아이디를 찾았습니다."),
+    USER_FIND_PASSWORD_SUCCESS(HttpStatus.OK, "임시 비밀번호를 발급하였습니다."),
+
+    // 회원 정보
+    USER_PROFILE_UPDATE_SUCCESS(HttpStatus.OK, "회원 정보가 수정되었습니다."),
+    USER_DELETE_SUCCESS(HttpStatus.OK, "회원 탈퇴가 완료되었습니다.");
+
+    private final HttpStatus status;
+    private final String message;
+
+    @Override
+    public String getCode() {
+        return this.name();
+    }
+}
+```
+
+<br/>
+
+### 공통 응답 DTO
+
+```java
+@Data
+@AllArgsConstructor
+public class ApiResponse<T> {
+    private String code;
+    private String message;
+    private T data;
+
+    public static <T> ApiResponse<T> success(Code code, T data) {
+        return new ApiResponse<>(code.getCode(), code.getMessage(), data);
+    }
+
+    public static <T> ApiResponse<T> error(Code code) {
+        return new ApiResponse<>(code.getCode(), code.getMessage(), null);
+    }
+}
+```
+
+<br/>
+
+### 커스텀 예외 클래스
+
+```java
+public class ApiException extends RuntimeException {
+    private final Code code;
+
+    public ApiException(Code code) {
+        super(code.getMessage());
+        this.code = code;
+    }
+
+    public Code getCode() {
+        return code;
+    }
+}
+```
+
+<br/>
+
+### 전역 예외 처리기
+
+```java
+@RestControllerAdvice
+public class GlobalExceptionHandler {
+
+    @ExceptionHandler(ApiException.class)
+    public ResponseEntity<ApiResponse<?>> handleApiException(ApiException e) {
+        Code code = e.getCode();
+        return ResponseEntity.status(code.getStatus())
+                .body(ApiResponse.error(code));
+    }
+
+    @ExceptionHandler(Exception.class)
+    public ResponseEntity<ApiResponse<?>> handleUnexpected(Exception e) {
+        return ResponseEntity.status(ErrorCode.INTERNAL_SERVER_ERROR.getStatus())
+                .body(ApiResponse.error(ErrorCode.INTERNAL_SERVER_ERROR));
+    }
+}
+```
+
+<br/>
+
+### 컨트롤러에서 사용
+
+```java
+// 아이디 중복확인
+@GetMapping("/users/check-username")
+public ResponseEntity<?> checkUsername(@RequestParam String username) {
+
+    // 입력값이 올바르지 않습니다.
+    if (username == null || username.trim().isEmpty()) {
+        throw new ApiException(UserErrorCode.USER_INVALID_PARAM);
+    }
+
+    // 이미 사용 중인 아이디입니다.
+    boolean exists = userService.isUsernameDuplicated(username);
+    if (exists) {
+        throw new ApiException(UserErrorCode.USER_USERNAME_DUPLICATED);
+    }
+
+    // 사용 가능한 아이디입니다.
+    return ResponseEntity.status(UserSuccessCode.USER_USERNAME_AVAILABLE.getStatus())
+            .body(ApiResponse.success(UserSuccessCode.USER_USERNAME_AVAILABLE, null));
+}
+```
+
+<br/>
+
+### 응답 예시
+
+```
+ {
+      "code": “SUCCESS",
+      "message": "요청이 정상 처리되었습니다.”,
+      "data": {
+           "available": true
+      }
+ }
+```
+
+
+
+
+
