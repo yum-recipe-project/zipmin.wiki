@@ -119,7 +119,7 @@ public class UserServiceImpl implements UserService {
 
 Eclipse가 새로 생성된 클래스를 인식하지 못하는 경우이다.
 
-Project > Clean 또는 Eclipse 재시작 후 다시 빌드
+* Project > Clean 또는 Eclipse 재시작 후 다시 빌드
 
 <br/>
 
