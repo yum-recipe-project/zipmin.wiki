@@ -119,7 +119,145 @@ spring.jwt.secret은 JWT를 생성할 때 필요한 키 값으로 되도록 길�
 
 <br/><br/>
 
-### SecurityConfig
+### 엔티티 작성
+
+```java
+package com.project.zipmin.entity;
+
+import com.fasterxml.jackson.databind.PropertyNamingStrategies;
+import com.fasterxml.jackson.databind.annotation.JsonNaming;
+
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.EnumType;
+import jakarta.persistence.Enumerated;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.Id;
+import jakarta.persistence.SequenceGenerator;
+import jakarta.persistence.Table;
+import lombok.AccessLevel;
+import lombok.AllArgsConstructor;
+import lombok.Builder;
+import lombok.Data;
+import lombok.NoArgsConstructor;
+
+@Data
+@AllArgsConstructor
+@NoArgsConstructor(access = AccessLevel.PUBLIC)
+@Builder
+@Entity
+@Table(name = "USERS")
+@JsonNaming(PropertyNamingStrategies.SnakeCaseStrategy.class)
+public class User {
+    @Id
+    @GeneratedValue(generator = "seq_user_id")
+    @SequenceGenerator(name = "seq_user_id", sequenceName = "SEQ_USER_ID", allocationSize = 1)
+    private int id;
+
+    private String username;
+    private String password;
+    private String name;
+    private String nickname;
+    private String tel;
+    private String email;
+    private String avatar;
+	
+    @Enumerated(EnumType.STRING)
+    private Role role;
+	private String provider;
+	@Column(name = "PROVIDER_ID")
+	private String providerId;
+	private String refresh;
+	private String expiration;
+	private int enable;
+	
+	private int point;
+	private int revenue;
+	
+	// 정적 팩토리 메서드
+	public static User createUser(String username, Role role) {
+        User user = new User();
+        user.username = username;
+        user.role = role;
+        return user;
+    }
+    public static User createUser(String username, String password, Role role) {
+        User user = new User();
+        user.username = username;
+        user.password = password;
+        user.role = role;
+        return user;
+    }
+    public static User createUser(String username, String name, String nickname, String email, Role role, String provider, String providerId) {
+        User user = new User();
+        user.username = username;
+        user.name = name;
+        user.nickname = nickname;
+        user.email = email;
+        user.role = role;
+        user.provider = provider;
+        user.providerId = providerId;
+        user.enable = 1;
+        return user;
+    }
+	
+    // dirty checking 사용
+    public void updateUser(String username, String name) {
+        this.username = username;
+        this.name = name;
+    }
+	
+    public void updateRefresh(String refresh, String expiration) {
+        this.refresh = refresh;
+        this.expiration = expiration;
+    }
+}
+```
+
+* User 엔티티를 생성할 땐 생성자를 사용하지 않고 정적 팩토리 메서드를 사용해서 생성할 수 있도록 했다.
+* 변경감지(dirty checking)을 사용해서 User 엔티티를 수정한다.
 
 
 
+```java
+package com.project.zipmin.entity;
+
+import lombok.AllArgsConstructor;
+import lombok.Getter;
+
+@Getter
+@AllArgsConstructor
+public enum Role {
+
+    ROLE_USER("ROLE_USER"),
+    ROLE_ADMIN("ROLE_ADMIN");
+	
+    private String key;
+}
+```
+
+```java
+package com.project.zipmin.repository;
+
+import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.stereotype.Repository;
+
+import com.project.zipmin.entity.User;
+import java.util.List;
+
+
+@Repository
+public interface UserRepository extends JpaRepository<User, Integer> {
+    User findByUsername(String username);
+    User findByNameAndTel(String name, String tel);
+}
+```
+
+<br/><br/>
+
+### 공통 응답 처리
+
+API 공통 응답 구조와 예외 처리는 아래 링크에 작성해두었다.
+
+* <a href="https://github.com/yum-recipe-project/zipmin/wiki/%5Bdesign%5D-REST-API-%EA%B3%B5%ED%86%B5-%EC%9D%91%EB%8B%B5-%EA%B5%AC%EC%A1%B0-%EB%B0%8F-%EC%98%88%EC%99%B8-%EC%B2%98%EB%A6%AC-%EC%84%A4%EA%B3%84-v1" target="_blank">[design] REST API 공통 응답 구조 및 예외 처리 설계 v1</a>
+* <a href="https://github.com/yum-recipe-project/zipmin/wiki/%5Bdesign%5D-REST-API-%EA%B3%B5%ED%86%B5-%EC%9D%91%EB%8B%B5-%EA%B5%AC%EC%A1%B0-%EB%B0%8F-%EC%98%88%EC%99%B8-%EC%B2%98%EB%A6%AC-%EC%84%A4%EA%B3%84-v2" target="_blank">[design] REST API 공통 응답 구조 및 예외 처리 설계 v2</a>
