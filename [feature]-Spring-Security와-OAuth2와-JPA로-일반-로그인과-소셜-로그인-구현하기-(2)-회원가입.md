@@ -2,7 +2,8 @@
 
 Spring Security 6.2.2 버전와 JWT 0.12.3을 사용해서 REST API 형식으로 응답하는 일반 로그인과 소셜 로그인을 구현했다.<br/>
 이 글에서는 구현 방법을 다시 정리하며 이해를 돕고자 한다.<br/>
-이 글을 확인하기 전에 <a href="" target="_blank">[feature] Spring Security와 OAuth2와 JPA로 일반 로그인과 소셜 로그인 구현하기 (1) 환경구성</a>를 먼저 참고하자.
+
+* <a href="" target="_blank">[feature] Spring Security와 OAuth2와 JPA로 일반 로그인과 소셜 로그인 구현하기 (1) 환경구성</a>
 
 <br/><br/>
 
