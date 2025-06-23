@@ -1,4 +1,4 @@
-## 1. Amazon Web Service 가입하기
+## 1. Amazon Web Service 가입
 
 ### 1.1 AWS 회원가입하기
 
