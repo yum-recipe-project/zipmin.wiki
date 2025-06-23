@@ -274,10 +274,7 @@ vi tnsnames.ora
 HOST를 127.0.0.1로 수정합니다.
 
 
-
-!!! 이부분 수정 필요 !!!
-
-
+!!! 이 부분 강의교안과 비교해서 수정 필요 !!! 일단은 doctorview에서와 동일하게 설정함 (ORACLE_HOME은 다르게)
 
 
 <br/><br/><br/>
@@ -325,7 +322,14 @@ EXEC DBMS_XDB.SETLISTENERLOCALACCESS(FALSE);
 ### 5.3 사용자 생성 및 권한 부여
 
 ```
+ALTER SESSION SET "_ORACLE_SCRIPT"=true;
+```
+
+```
 CREATE USER zipmin IDENTIFIED BY 패스워드;
+```
+
+```
 GRANT CONNECT, RESOURCE, DBA TO zipmin;
 ```
 
