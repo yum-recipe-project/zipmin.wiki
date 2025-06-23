@@ -23,7 +23,7 @@ FileZilla를 이용해 로컬에서 받은 Tomcat 압축 파일을 EC2 서버로
 EC2에 접속한 후 다음 명령어로 압축을 풉니다. 명령어 작성시 올바른 버전으로 변경합니다.
 
 ```
-$ tar -xvzf apache-tomcat-10.XXX.tar.gz
+$ tar -xvzf apache-tomcat-10.1.42.tar.gz
 ```
 
 <br/>
@@ -34,7 +34,7 @@ Tomcat 기본 포트는 8080입니다. 다른 포트(예: 8586)를 사용하려�
 conf 폴더의 server.xml 파일에서 69번째 줄의 내용을 8080에서 8586으로 수정합니다.
 
 ```
-apache-tomcat-10.1.42/conf
+cd apache-tomcat-10.1.42/conf
 ```
 
 ```
