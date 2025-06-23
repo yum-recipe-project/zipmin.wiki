@@ -80,6 +80,8 @@ cd apache-tomcat-10.1.42/webapps/ROOT
 vi JdbcConnect.jsp
 ```
 
+아래 코드의 패스워드를 수정해서 작성해야한다.
+
 ```jsp
 <%@ page language="java"
     import="java.sql.*"
@@ -91,7 +93,7 @@ vi JdbcConnect.jsp
 <%
 Class.forName("oracle.jdbc.driver.OracleDriver");
 Connection con =
-    DriverManager.getConnection("jdbc:oracle:thin:@127.0.0.1:1521:xe","musthave","1234");
+    DriverManager.getConnection("jdbc:oracle:thin:@127.0.0.1:1521:xe","zipmin", 패스워드);
 Statement stmt = con.createStatement();
 ResultSet rs = stmt.executeQuery("select * from tb");
 while(rs.next()){
