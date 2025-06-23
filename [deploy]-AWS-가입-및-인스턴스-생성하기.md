@@ -1,0 +1,35 @@
+## 1. Amazon Web Service 가입하기
+
+### 1.1 AWS 회원가입하기
+
+AWS는 Amazon Web Service 공식 사이트 (https://aws.amazon.com/ko/) 에서 회원가입할 수 있습니다.
+
+<br/><br/><br/>
+
+## 2. AWS 인스턴스 생성
+
+### 2.1 AWS 인스턴스 생성하기
+
+1. 인스턴스를 새롭게 생성합니다. 이름 및 태그는 원하는 이름으로 작성합니다.
+
+   ![image](https://github.com/user-attachments/assets/90566e04-bcd8-4158-a70f-6b2b1ebc7d8c)
+
+2. 애플리케이션 및 OS 이미지는 Amazon Linux를 선택합니다.
+
+   ![image](https://github.com/user-attachments/assets/ec870859-5b07-43fa-9029-3982eef8ed30)
+
+3. 키 페어를 설정합니다. 기존의 키 페어가 없는 경우 **새 키 페어 생성**을 클릭합니다.
+
+   ![image](https://github.com/user-attachments/assets/855c156b-daf0-42cc-a570-bc73e850eeac)
+
+4. 새롭게 키 페어를 생성하는 경우 다음의 절차에 따릅니다. 이때 pem 파일이 다운로드 되는데, 다운로드 된 pem 파일은 경로를 알고 있는 안전한 폴더에 옮겨놓는 것을 권장합니다.
+
+   ![image](https://github.com/user-attachments/assets/5c20df16-be65-42d4-8c0e-76d75f81d56a)
+
+5. 스토리지 구성은 30GB로 설정합니다. 설명에서 볼 수 있듯 가입한 첫 1년 동안은 월별 750시간, 스토리지 30기가를 무료로 사용할 수 있습니다.
+
+   ![image](https://github.com/user-attachments/assets/dcb8c6a3-d856-43af-a398-3ebec428a112)
+
+6. **인스턴스 시작**을 누르면 다음과 같이 인스턴스가 시작됩니다.
+
+   ![image](https://github.com/user-attachments/assets/7b8d509c-d577-4295-a08a-e4d59693ed7c)
