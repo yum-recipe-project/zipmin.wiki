@@ -23,6 +23,10 @@ FileZilla를 이용해 로컬에서 받은 Tomcat 압축 파일을 EC2 서버로
 EC2에 접속한 후 다음 명령어로 압축을 풉니다. 명령어 작성시 올바른 버전으로 변경합니다.
 
 ```
+exit
+```
+
+```
 tar -xvzf apache-tomcat-10.1.42.tar.gz
 ```
 
