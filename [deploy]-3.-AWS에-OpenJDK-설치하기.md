@@ -62,14 +62,14 @@ javac -version
 
 ### 2.1 경로 확인하기
 
-명령어 `which javac` 는 시스템에서 javac 명령어의 위치를 확인하는 명령어입니다. 이는 javac가 설치된 경로를 반환합니다. 그리고 명령어 `readlink -f usr/bin/javac` 는 usr/bin/javac에 대한 심볼릭 링크의 실제 경로를 확인하는 명령어입니다. -f 옵션은 파일이 실제로 존재하지 않아도 전체 경로를 반환하도록 합니다.
+명령어 `which javac` 는 시스템에서 javac 명령어의 위치를 확인하는 명령어입니다. 이는 javac가 설치된 경로를 반환합니다. 그리고 명령어 `readlink -f /usr/bin/javac` 는 usr/bin/javac에 대한 심볼릭 링크의 실제 경로를 확인하는 명령어입니다. -f 옵션은 파일이 실제로 존재하지 않아도 전체 경로를 반환하도록 합니다.
 
 ```
 which javac
 ```
 
 ```
-readlink -f usr/bin/javac
+readlink -f /usr/bin/javac
 ```
 
 ![image](https://github.com/user-attachments/assets/e702a0b4-d73c-4ba4-8fa3-3cc011b26e42)
