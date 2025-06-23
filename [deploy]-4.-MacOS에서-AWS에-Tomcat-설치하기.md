@@ -67,11 +67,11 @@ cd apache-tomcat-10.1.42/bin/
 
 1. AWS EC2 콘솔에서 실행 중인 인스턴스 선택합니다. 하단 정보에서 보안 그룹 링크를 클릭합니다.
 
-   <img width="1147" alt="스크린샷 2025-06-23 오후 7 09 10" src="https://github.com/user-attachments/assets/c6ad6f6f-05af-4eb7-a829-d741a01f2638" />
+   <img src="https://github.com/user-attachments/assets/c6ad6f6f-05af-4eb7-a829-d741a01f2638" />
 
 2. **인바운드 규칙** 탭에서 **인바운드 규칙 편집**을 선택합니다.
 
-<img width="1147" alt="스크린샷 2025-06-23 오후 7 09 34" src="https://github.com/user-attachments/assets/674ee99b-8d22-4f6b-a695-6257b6bfdbe0" />
+   <img src="https://github.com/user-attachments/assets/674ee99b-8d22-4f6b-a695-6257b6bfdbe0" />
 
 <br/>
 
@@ -79,7 +79,7 @@ cd apache-tomcat-10.1.42/bin/
 
 다음 규칙을 추가하여 외부에서 8586 포트로 접근 가능하게 합니다.
 
-<img width="921" alt="스크린샷 2025-06-23 오후 7 10 33" src="https://github.com/user-attachments/assets/c6f90199-a324-4b5c-a99d-1715902ffea3" />
+<img src="https://github.com/user-attachments/assets/c6f90199-a324-4b5c-a99d-1715902ffea3" />
 
 <br/><br/><br/>
 
@@ -87,8 +87,5 @@ cd apache-tomcat-10.1.42/bin/
 
 톰캣이 잘 실행되었고, 포트가 열려 있으면 아래 주소로 접속이 가능합니다. 퍼블릭 IPv4 DNS에 :8586을 붙여 실행합니다.
 
-```
-http://<EC2 퍼블릭 DNS>:8586
-```
-
+<img src="https://github.com/user-attachments/assets/f2a95409-7587-4757-9f33-4ec71bd4407c" />
 
