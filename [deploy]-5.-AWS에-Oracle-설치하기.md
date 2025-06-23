@@ -1,11 +1,3 @@
-## 0. 사전 조건
-
-* EC2 인스턴스: Amazon Linux, CentOS, Oracle Linux 등 RedHat 계열
-* JDK 사전 설치 필요 (이미 설치한 경우 생략 가능)
-* Oracle 18c XE 설치 파일을 로컬에서 미리 다운로드
-
-<br/><br/><br/>
-
 ## 1. 초기 시스템 설정
 
 ### 1.1 루트 계정으로 전환
@@ -150,11 +142,190 @@ free -m
 
 ## 3. Oracle 18c XE 설치
 
+### 3.1 설치 파일 업로드 및 준비
+
+[Oracle 18c XE](https://www.oracle.com/database/technologies/express-edition-downloads.html)를 다운로드하고 FileZilla로 /home/ec2-user/ 경로에 업로드합니다.
+
+이후 필요한 패키지를 설치합니다.
+
+```
+sudo su
+```
+
+```
+yum install -y oracle-database-preinstall-18c
+```
+
+만약 위의 명령어에서 에러가 발생한다면 넘어갑니다.
+
+<br/>
+
+### 3.2 설치 실행
+
+```
+rpm -ivh /home/ec2-user/oracle-database-xe-18c-1.0-1.x86_64.rpm
+```
+
+<br/>
+
+#### error: Failed dependencies: oracle-database-preinstall-18c is needed 에러
+
+만약 앞선 명령어에서 에러가 발생하여 넘어갔다면 해당 에러가 발생할 수 있습니다.
+
+그런 경우 의존성 오류를 무시하고 아래처럼 `--nodes` 옵션을 추가하여 강제로 설치하세요.
+
+```
+rpm -ivh --nodeps /home/ec2-user/oracle-database-xe-18c-1.0-1.x86_64.rpm
+```
+
+`oracle-database-preintall-18c` 패키지는 Oracle이 권장하는 사전 설정을 자동으로 적용하는 스크립트입니다.
+
+하지만 해당 프로젝트에서는 커널 파라미터, 리소스 제한, 필요한 라이브러리 설치, 스왑 메모리 설정 등 그 내용을 수동으로 설정했으므로 `--nodeps` 옵션을 추가하여 rpm이 요구하는 의존성 검사를 생략할 수 있습니다.
+
+<br/>
+
+### 3.3 설치 후 구성 실행
+
+```
+/etc/init.d/oracle-xe-18c configure
+```
+
+비밀번호를 입력하라는 메세지가 뜨면 사용할 비밀번호를 설정하세요.
+
+<br/>
+
+
+#### [SEVERE] Oracle Database 18c Express Edition requires a minimum of 1GB of physical memory (RAM) 에러
+
+Oracle 18c XE 설치 중 발생하는 해당 오류는 물리 메모리가 1GB 이상이 아니면 설치를 차단하는 sefeguard 때문입니다.
+
+따라서 인스턴스 메모리를 업그레이드 하는 것이 좋습니다. 만약 t2.nano (RAM 0.5GB)나 t2.micro (RAM 1GB) 라면 EC2 콘솔에서 해당 인스턴스를 중지하고 t3.small (RAM 2GB) 이상으로 인스턴스 유형을 변경해야 합니다.
+
+* EC2 인스턴스를 중지
+* 작업 > 인스턴스 설정 > 인스턴스 유형 변경 메뉴에서 업그레이드
+
+이후 인스턴스를 재시작합니다. 인스턴스를 재시작하면 퍼블릭 IP가 변경되므로 다시 설정하고 접속합니다.
+
+<br/><br/><br/>
+
+## 4. 설치 후 환경 설정
+
+### 4.1 설치 파일 정리 (선택)
+
+```
+mkdir install
+```
+
+```
+mv oracle* ./install/
+```
+
+혹은 필요없다면 삭제해도 됩니다.
+
+```
+rm oralce*
+```
+
+<br/>
+
+### 4.2 Oracle 환경 변수 설정
+
+```
+exit
+```
+```
+vi .bash_profile
+```
+
+파일의 맨 하단에 추가합니다.
+
+```
+# Oracle Settings
+export ORACLE_HOME=/opt/oracle/product/18c/dbhomeXE
+export ORACLE_BASE=/opt/oracle
+export ORACLE_SID=XE
+export PATH=$ORACLE_HOME/bin:$PATH
+export NLS_LANG=AMERICAN_AMERICA.AL32UTF8
+unset USERNAME
+```
+
+이후 bash_profile을 바로 적용합니다.
+
+```
+source .bash_profile
+```
+
+<br/>
+
+### 4.3 오라클 세부 환경 설정 (네트워크 설정 변경)
+
+```
+sudo su
+```
+
+```
+cd $ORACLE_HOME/network/admin
+```
+
+```
+vi tnsnames.ora
+```
+
+HOST를 127.0.0.1로 수정합니다.
+
+
+
+!!! 이부분 수정 필요 !!!
 
 
 
 
+<br/><br/><br/>
 
+## 5. Oracle 관리 명령 및 설정
 
+### 5.1 SQL 접속
 
+사용자로 전환합니다. sqlplus를 실행하고 서버를 한 번 죽였다가 살랍니다.
+
+```
+exit
+```
+
+```
+sqlplus sys as sysdba
+```
+
+```
+shutdown immediate
+```
+
+```
+startup
+```
+
+이 과정을 하지 않으면 재부팅 후 계속해서 ORA-27101: shared memory realm does not exist 에러가 발생하고 서버 실행이 되지 않습니다.
+
+이후 재부팅합니다.
+
+<br/>
+
+### 5.2 원격 접속 허용
+
+```
+sqlplus system/패스워드
+```
+
+```
+EXEC DBMS_XDB.SETLISTENERLOCALACCESS(FALSE);
+```
+
+<br/>
+
+### 5.3 사용자 생성 및 권한 부여
+
+```
+CREATE USER zipmin IDENTIFIED BY 패스워드;
+GRANT CONNECT, RESOURCE, DBA TO zipmin;
+```
 
