@@ -4,7 +4,7 @@
 
 애플리케이션이 정상 가동되지 않은 것으로 판단되어 로그를 확인해보았습니다.
 
-<br/>
+<br/><br/>
 
 ### 로그 확인
 
@@ -29,7 +29,7 @@ org.springframework.beans.factory.BeanCreationException: Error creating bean wit
 즉, @Component, @Service, @Bean 등으로 등록된 JwtUtil 클래스 내부에서 예기치 못한 예외로 인해 Bean 생성에 실패했고, 이로 인해 애플리케이션 기동 자체가 실패한 상태였습니다.
 
 
-<br/>
+<br/><br/>
 
 ### 원인 분석
 
@@ -42,7 +42,7 @@ Could not resolve placeholder 'JWT_SECRET' in value "${JWT_SECRET}"
 
 환경 변수로 등록되어야 할 JWT_SECRET 값이 존재하지 않아 애플리케이션 부팅에 실패한 것입니다.
 
-<br/>
+<br/><br/>
 
 ### 해결 방법
 
@@ -72,7 +72,7 @@ cd apache-tomcat-10.1.31/bin
 ./startup.sh
 ```
 
-<br/>
+<br/><br/>
 
 ### 결과
 
