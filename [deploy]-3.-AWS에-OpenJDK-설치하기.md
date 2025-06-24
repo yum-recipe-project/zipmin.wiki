@@ -8,11 +8,13 @@ AWS에 OpenJDK를 설치할 경우 버전은 항상 달라질 수 있습니다. 
 sudo su
 ```
 
+
+
 ```
 yum list java-17*
 ```
 
-![image](https://github.com/user-attachments/assets/3906c990-1e72-4211-a27d-2ecc8c188960)
+<img src="https://github.com/user-attachments/assets/3da55d77-d942-4e57-94a1-7940bdd88b03" />
 
 java-17-***-devel.x86_64 항목을 확인합니다.
 
