@@ -8,8 +8,6 @@ AWS에 OpenJDK를 설치할 경우 버전은 항상 달라질 수 있습니다. 
 sudo su
 ```
 
-
-
 ```
 yum list java-17*
 ```
@@ -28,9 +26,9 @@ java-17-***-devel.x86_64 항목을 확인합니다.
 yum install -y java-17-***-devel.x86_64
 ```
 
-![image](https://github.com/user-attachments/assets/c0aea5d1-1ff1-4e99-ba2f-ca97af40624e)
+<img src="https://github.com/user-attachments/assets/65caf50a-9931-47c8-8a56-e55edea96a24" />
 
-<br/>
+<br/><br/>
 
 ### 1.3 설치 버전 확인하기
 
@@ -44,9 +42,9 @@ java -version
 javac -version
 ```
 
-![image](https://github.com/user-attachments/assets/bf3765c2-8a52-44bb-9fd7-5683f0c4840d)
+<img src="https://github.com/user-attachments/assets/66535cc3-5355-4a1a-94ba-a52a8e3e97d4" />
 
-<br/>
+<br/><br/>
 
 ### 1.4 인스턴스의 Java 버전을 17로 변경하기
 
@@ -56,15 +54,19 @@ javac -version
 /usr/sbin/alternatives --config java
 ```
 
-![image](https://github.com/user-attachments/assets/49359d88-cfdf-402c-befe-4a5fd0faafb8)
+<img src="https://github.com/user-attachments/assets/e115634f-c3d6-4d15-91a8-2ed021c61c20" />
 
-<br/><br/><br/>
+<br/><br/><br/><br/>
 
 ## 2. 자바 홈 설정
 
 ### 2.1 경로 확인하기
 
 명령어 `which javac` 는 시스템에서 javac 명령어의 위치를 확인하는 명령어입니다. 이는 javac가 설치된 경로를 반환합니다. 그리고 명령어 `readlink -f /usr/bin/javac` 는 usr/bin/javac에 대한 심볼릭 링크의 실제 경로를 확인하는 명령어입니다. -f 옵션은 파일이 실제로 존재하지 않아도 전체 경로를 반환하도록 합니다.
+
+```
+exit
+```
 
 ```
 which javac
@@ -74,7 +76,7 @@ which javac
 readlink -f /usr/bin/javac
 ```
 
-![image](https://github.com/user-attachments/assets/e702a0b4-d73c-4ba4-8fa3-3cc011b26e42)
+<img src="https://github.com/user-attachments/assets/c953a406-a022-411e-8ac7-80e8af9ff6dd" />
 
 `/usr/lib/jvm/java-17-amazon-corretto.x86_64` 결과를 복사합니다. 버전은 다를 수 있습니다.
 
@@ -88,15 +90,20 @@ bash_profile 파일을 엽니다.
 vi .bash_profile
 ```
 
-![image](https://github.com/user-attachments/assets/38a47f4b-3439-4908-b352-4cd0254cb425)
+<img src="https://github.com/user-attachments/assets/f46f47be-733e-48d4-8277-d5f0d3f44b9d" />
+
+<br/>
 
 파일의 하단에 위에서 복사한 결과를 입력합니다. 명령어 입력 시 좌우에 공백이 있으면 안됩니다.
 
 ```
+# JDK Settings
 export JAVA_HOME=/usr/lib/jvm/java-17-amazon-corretto.x86_64
 ```
 
-![image](https://github.com/user-attachments/assets/fb55ba8d-b2f6-46ff-9694-f1e5e6b91bb3)
+<img src="https://github.com/user-attachments/assets/5eda4106-8c1e-4655-8816-b08c6d097891" />
+
+<br/>
 
 바로 적용한 후 적용되었는지 확인할 수 있습니다.
 
@@ -108,9 +115,9 @@ source .bash_profile
 echo $JAVA_HOME
 ```
 
-![image](https://github.com/user-attachments/assets/a978c302-413d-440a-81a5-bce9ef36c779)
+<img src="https://github.com/user-attachments/assets/f1dca09c-a5a9-4db2-8868-acba41694888" />
 
-<br/><br/><br/>
+<br/><br/><br/><br/>
 
 ## 3. Java 프로그램 실행해보기
 
@@ -131,6 +138,10 @@ cd JavaTest/
 ```
 vi HelloLinux.java
 ```
+
+<img src="https://github.com/user-attachments/assets/5d0f6a02-cb54-46e5-bf92-5c003ae40b43" />
+
+<br/>
 
 HelloLinux.java 파일에는 다음을 입력합니다.
 
@@ -155,5 +166,6 @@ javac HelloLinux.java
 java HelloLinux.java
 ```
 
-![image](https://github.com/user-attachments/assets/7498961b-c1d5-4f86-8474-b31973a8eaec)
+<img src="https://github.com/user-attachments/assets/eb15cdb6-a0ae-47dd-b447-f2991b93037b" />
+
 
