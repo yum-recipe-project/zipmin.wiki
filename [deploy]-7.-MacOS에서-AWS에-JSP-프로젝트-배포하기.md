@@ -86,26 +86,63 @@ AWS에서는 JDK17로 설치되어 있으므로 프로젝트의 JDK 버전을 �
 
 ### 3.2 AWS로 파일 전송
 
-FileZilla 프로그램을 실행하여 서버에 접속하고 apache-tomcat-10.1.26/webapps/ 하위에 war 파일과 SQL 파일을 전송합니다.
+FileZilla 프로그램을 실행하여 서버에 접속하고 apache-tomcat-10.1.26/webapps/ 하위에 war 파일과 SQL 파일을 전송합니다.<br/>
+Tomcat이 해당 .war 파일을 기본 웹 애플리케이션으로 인식하게 하려면, .war 파일의 이름을 ROOT.war로 변경한 후 업로드하면 됩니다.
 
 ![image](https://github.com/user-attachments/assets/161b4c10-a622-4a57-938e-e9fb4cd82784)
 
 이후 Termius 프로그램을 실행하여 서버에 접속하고 다음 명령어로 Apache를 구동합니다.
 
 ```
-
+cd apache-tomcat-10.1.42/bin
 ```
 
 ```
-
+./startup.sh
 ```
+
+<img src="https://github.com/user-attachments/assets/1c57714b-3226-4d4e-852f-355d246d6d3b" />
 
 구동 후에는 war 파일이 압축 해제된 것을 확인할 수 있습니다.
 
+<br/><br/><br/>
 
+## 3. DB 계정 생성 및 데이터 임포트
 
+### 3.1 DB 데이터 확인하기
 
+다음 명령어로 webapps 하위의 폴더들을 확인하고 SQL 파일의 내용을 확인할 수 있습니다.
 
+```
+cd
+```
 
+```
+cd apache-tomcat-10.1.26/webapps/
+```
 
+```
+ls
+```
 
+```
+cat Zipmin.sql
+```
+
+<img src="https://github.com/user-attachments/assets/31594bb3-df07-48c1-826f-40722576a4de" />
+
+<br/><br/>
+
+### 3.2 DB 실행
+
+DB에 접속한 후 위에서 확인한 SQL 파일을 실행합니다.
+
+```
+sqlplus zipmin/패스워드
+```
+
+```
+@Zipmin.sql
+```
+
+<img src="https://github.com/user-attachments/assets/a1dce14b-6159-4cc3-9751-5583d511f31d" />
