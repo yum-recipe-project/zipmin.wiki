@@ -178,19 +178,22 @@ sudo su
 yum install -y oracle-database-preinstall-18c
 ```
 
-만약 위의 명령어에서 에러가 발생한다면 넘어갑니다.
+만약 위의 명령어에서 에러가 발생한다면 일단 넘어갑니다.
 
-<br/>
+<img src="https://github.com/user-attachments/assets/36ac8cda-69f4-4933-b388-ec31bc479de1" />
+
+<br/><br/>
 
 ### 3.2 설치 실행
 
 ```
 rpm -ivh /home/ec2-user/oracle-database-xe-18c-1.0-1.x86_64.rpm
 ```
+<img src="https://github.com/user-attachments/assets/008f5a0b-c907-4c77-8546-378770e7004e" />
 
 <br/>
 
-#### error: Failed dependencies: oracle-database-preinstall-18c is needed 에러
+#### * error: Failed dependencies: oracle-database-preinstall-18c is needed 에러
 
 만약 앞선 명령어에서 에러가 발생하여 넘어갔다면 해당 에러가 발생할 수 있습니다.
 
@@ -204,7 +207,9 @@ rpm -ivh --nodeps /home/ec2-user/oracle-database-xe-18c-1.0-1.x86_64.rpm
 
 하지만 해당 프로젝트에서는 커널 파라미터, 리소스 제한, 필요한 라이브러리 설치, 스왑 메모리 설정 등 그 내용을 수동으로 설정했으므로 `--nodeps` 옵션을 추가하여 rpm이 요구하는 의존성 검사를 생략할 수 있습니다.
 
-<br/>
+<img src="https://github.com/user-attachments/assets/a0b758f5-0348-4a0b-87fc-11c6dbf4913d" />
+
+<br/><br/>
 
 ### 3.3 설치 후 구성 실행
 
@@ -212,10 +217,11 @@ rpm -ivh --nodeps /home/ec2-user/oracle-database-xe-18c-1.0-1.x86_64.rpm
 /etc/init.d/oracle-xe-18c configure
 ```
 
-비밀번호를 입력하라는 메세지가 뜨면 사용할 비밀번호를 설정하세요.
+비밀번호를 입력하라는 메세지가 뜨면 사용할 비밀번호를 설정하세요. 꽤 오랜 시간이 걸립니다.
 
-<br/>
 
+
+<br/><br/>
 
 #### [SEVERE] Oracle Database 18c Express Edition requires a minimum of 1GB of physical memory (RAM) 에러
 
@@ -227,6 +233,24 @@ Oracle 18c XE 설치 중 발생하는 해당 오류는 물리 메모리가 1GB �
 * 작업 > 인스턴스 설정 > 인스턴스 유형 변경 메뉴에서 업그레이드
 
 이후 인스턴스를 재시작합니다. 인스턴스를 재시작하면 퍼블릭 IP가 변경되므로 다시 설정하고 접속합니다.
+
+<br/><br/>
+
+[FATAL] Error while executing "/opt/oracle/product/18c/dbhomeXE/ord/im/admin/ordlib.sql". Refer to "/opt/oracle/cfgtoollogs/dbca/XE/ordlib0.log" for more details. Error in Process: /opt/oracle/product/18c/dbhomeXE/perl/bin/perl
+
+이는 Oracle Multimedia(ORD) 구성 중 내부 Perl 스크립트 실행 실패로 인한 문제입니다.
+Oracle 18c에서 ORD는 더 이상 필수가 아니며, 대부분의 사용자는 이 기능 없이도 Oracle XE를 정상 사용 가능합니다.
+
+Amazon Linux는 CentOS와 유사하지만, 모든 패키지가 기본 제공되진 않습니다. Oracle이 내부적으로 사용하는 Perl 스크립트를 실행하려면 추가 Perl 모듈 설치가 필요합니다.
+
+1. 필요한 Perl 모듈 설치
+bash
+복사
+편집
+sudo yum install -y perl perl-DBI perl-DBD-SQLite
+perl-DBD-Oracle은 Amazon Linux 기본 저장소에 없을 수 있으므로, DBD-SQLite만으로도 문제 해결이 되는 경우가 많습니다. Oracle 설치에 꼭 필요한 Perl 모듈은 perl + perl-DBI입니다.
+
+
 
 <br/><br/><br/>
 
