@@ -272,7 +272,9 @@ mv oracle* ./install/
 rm oralce*
 ```
 
-<br/>
+<img src="https://github.com/user-attachments/assets/f84342d9-6d8d-4568-9fcd-80f0cf02266b" />
+
+<br/><br/>
 
 ### 4.2 Oracle 환경 변수 설정
 
@@ -301,7 +303,12 @@ unset USERNAME
 source .bash_profile
 ```
 
-<br/>
+<img src="https://github.com/user-attachments/assets/d96d7ed0-b4e1-4176-9870-b95274c2652c" />
+
+
+<img src="https://github.com/user-attachments/assets/5e4ef9dc-2247-4f84-bd3f-0743fd4c3064" />
+
+<br/><br/>
 
 ### 4.3 오라클 세부 환경 설정 (네트워크 설정 변경)
 
@@ -310,7 +317,7 @@ sudo su
 ```
 
 ```
-cd $ORACLE_HOME/network/admin
+cd /opt/oracle/product/18c/dbhomeXE/network/admin
 ```
 
 ```
@@ -319,9 +326,9 @@ vi tnsnames.ora
 
 HOST를 127.0.0.1로 수정합니다.
 
+<img src="https://github.com/user-attachments/assets/e52c593a-870c-413f-9224-cddb49f85118" />
 
-!!! 이 부분 강의교안과 비교해서 수정 필요 !!! 일단은 doctorview에서와 동일하게 설정함 (ORACLE_HOME은 다르게)
-
+!!!!! 이 부분 디버깅 필요 !!!!
 
 <br/><br/><br/>
 
@@ -329,7 +336,7 @@ HOST를 127.0.0.1로 수정합니다.
 
 ### 5.1 SQL 접속
 
-사용자로 전환합니다. sqlplus를 실행하고 서버를 한 번 죽였다가 살랍니다.
+사용자로 전환합니다. sqlplus를 실행하고 서버를 한 번 죽였다가 살랍니다. 이 과정을 하지 않으면 재부팅 후 계속해서 ORA-27101: shared memory realm does not exist 에러가 발생하고 서버 실행이 되지 않습니다.
 
 ```
 exit
@@ -347,13 +354,15 @@ shutdown immediate
 startup
 ```
 
-이 과정을 하지 않으면 재부팅 후 계속해서 ORA-27101: shared memory realm does not exist 에러가 발생하고 서버 실행이 되지 않습니다.
+<img src="https://github.com/user-attachments/assets/44d819d4-9a3a-41dc-b431-7b2f4c754b0c" />
 
-이후 재부팅합니다.
-
-<br/>
+<br/><br/>
 
 ### 5.2 원격 접속 허용
+
+```
+exit
+```
 
 ```
 sqlplus system/패스워드
@@ -363,7 +372,9 @@ sqlplus system/패스워드
 EXEC DBMS_XDB.SETLISTENERLOCALACCESS(FALSE);
 ```
 
-<br/>
+<img src="https://github.com/user-attachments/assets/df02c481-551f-4c9a-b4ff-598b3f1d2005" />
+
+<br/><br/>
 
 ### 5.3 사용자 생성 및 권한 부여
 
@@ -378,4 +389,6 @@ CREATE USER zipmin IDENTIFIED BY 패스워드;
 ```
 GRANT CONNECT, RESOURCE, DBA TO zipmin;
 ```
+
+<img src="https://github.com/user-attachments/assets/34b48f0b-d4a5-485d-b014-e691f0fe4276" />
 
