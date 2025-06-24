@@ -1,8 +1,43 @@
 ## 여기에 프로젝트 수정사항 추가하기
 
+jwt.js
 
+```js
+/**
+ * axios 인스턴스를 생성
+ */
+const baseURL = location.hostname === 'localhost'
+  ? 'http://localhost:8586'
+  : 'http://ec2-43-202-4-20.ap-northeast-2.compute.amazonaws.com:8586';
+const instance = axios.create({
+	baseURL: baseURL,
+	withCredentials: true
+});
+```
 
+SecurityConfig.java에서 cors 설정 수정
 
+```java
+// cors 설정
+http.cors(corsCustomizer -> corsCustomizer.configurationSource(new CorsConfigurationSource() {
+
+    @Override
+    public CorsConfiguration getCorsConfiguration(HttpServletRequest request) {
+        CorsConfiguration configuration = new CorsConfiguration();
+				
+        // 모든 출처에서 요청 허용 (http://localhost:3000와 같이 주소로 허용 가능)
+        configuration.setAllowedOrigins(List.of(
+                "http://localhost:8586",
+                "http://ec2-43-202-4-20.ap-northeast-2.compute.amazonaws.com:8586"
+            )
+        );
+
+        ...
+
+        return configuration;
+    }
+}));
+```
 
 
 
