@@ -23,14 +23,12 @@ FileZilla를 이용해 로컬에서 받은 Tomcat 압축 파일을 EC2 서버로
 EC2에 접속한 후 다음 명령어로 압축을 풉니다. 명령어 작성시 올바른 버전으로 변경합니다.
 
 ```
-exit
-```
-
-```
 tar -xvzf apache-tomcat-10.1.42.tar.gz
 ```
 
-<br/>
+<img src="https://github.com/user-attachments/assets/3df90cdd-83ac-41a8-b9c9-26b313eba43f" />
+
+<br/><br/>
 
 ### 2.2 포트 번호 수정
 
@@ -45,13 +43,19 @@ cd apache-tomcat-10.1.42/conf
 vi server.xml
 ```
 
-<img src="https://github.com/user-attachments/assets/9dcf8b9f-f523-40c5-92a2-4855c566757f" />
+<img src="https://github.com/user-attachments/assets/f2b1d922-3d4d-4650-a28e-2127d2ac6485" />
 
-<img src="https://github.com/user-attachments/assets/180baea5-4255-4668-a7ae-65bc535214c1" />
+<img src="https://github.com/user-attachments/assets/345cfbd1-f441-4241-bc93-9353e643255b" />
+
+<br/><br/>
 
 ### 2.3 Tomcat 실행
 
 Tomcat을 실행하려면 bin 디렉토리로 이동해서 스크립트를 실행합니다. 현재는 자동으로 내부에서 백그라운드로 실행합니다.
+
+```
+cd
+```
 
 ```
 cd apache-tomcat-10.1.42/bin/
@@ -61,7 +65,7 @@ cd apache-tomcat-10.1.42/bin/
 ./startup.sh
 ```
 
-<img src="https://github.com/user-attachments/assets/05c6ca0f-eae3-4592-9a63-94b7d7464f48" />
+<img src="https://github.com/user-attachments/assets/ff482dfb-c4e1-4ae5-b4fb-6f455044ffcc" />
 
 <br/><br/><br/>
 
@@ -69,13 +73,13 @@ cd apache-tomcat-10.1.42/bin/
 
 ### 3.1 EC2 대시보드에서 보안 그룹 확인
 
-1. AWS EC2 콘솔에서 실행 중인 인스턴스 선택합니다. 하단 정보에서 보안 그룹 링크를 클릭합니다.
+AWS EC2 콘솔에서 실행 중인 인스턴스 선택합니다. 하단 정보에서 보안 그룹 링크를 클릭합니다.
 
-   <img src="https://github.com/user-attachments/assets/c6ad6f6f-05af-4eb7-a829-d741a01f2638" />
+<img src="https://github.com/user-attachments/assets/c6ad6f6f-05af-4eb7-a829-d741a01f2638" />
 
-2. **인바운드 규칙** 탭에서 **인바운드 규칙 편집**을 선택합니다.
+**인바운드 규칙** 탭에서 **인바운드 규칙 편집**을 선택합니다.
 
-   <img src="https://github.com/user-attachments/assets/674ee99b-8d22-4f6b-a695-6257b6bfdbe0" />
+<img src="https://github.com/user-attachments/assets/674ee99b-8d22-4f6b-a695-6257b6bfdbe0" />
 
 <br/>
 
