@@ -30,7 +30,11 @@ net.core.wmem_default = 262144
 net.core.wmem_max = 1048576
 ```
 
-<br/>
+<img src="https://github.com/user-attachments/assets/a96d91ac-0040-426b-b015-efd17786fce3" />
+
+<img src="https://github.com/user-attachments/assets/6a44a676-e1a2-49bb-99bc-b96d38ad3a63" />
+
+<br/><br/>
 
 ### 1.3 리소스 제한 설정
 
@@ -48,7 +52,11 @@ oracle hard nofile 65536
 oracle soft stack 10240
 ```
 
-<br/>
+<img src="https://github.com/user-attachments/assets/21b602db-12b1-4988-81c7-c2eec1efbc9a" />
+
+<img src="https://github.com/user-attachments/assets/ec5dae9c-6304-48ed-a987-3e35c01f5e22" />
+
+<br/><br/>
 
 ### 1.4 의존 패키지 설치
 
@@ -57,6 +65,8 @@ oracle soft stack 10240
 ```
 yum install -y gcc libaio bc flex libnsl unzip net-tools
 ```
+
+<img src="https://github.com/user-attachments/assets/c3925806-3298-4a19-9da2-da1af6defa03" />
 
 <br/>
 
@@ -78,15 +88,15 @@ sudo su
 /sbin/sysctl -p
 ```
 
-<br/><br/><br/>
+<img src="https://github.com/user-attachments/assets/03de377e-29d1-4562-9e73-634cc81d6bf2" />
+
+<img src="https://github.com/user-attachments/assets/83a25ec6-ce6e-4fc1-a242-d107edd316b9" />
+
+<br/><br/><br/><br/>
 
 ## 2. 스왑 메모리 설정
 
 Swap 메모리 할당을 위한 폴더를 생성합니다.
-
-```
-sudo su
-```
 
 ```
 mkdir /swap_tmp
@@ -116,6 +126,10 @@ mkswap swapfile
 swapon swapfile
 ```
 
+<img src="https://github.com/user-attachments/assets/133e0902-c37e-4b89-8f5b-1a9f349ab1bb" />
+
+<br/>
+
 자동 마운트를 설정하여 부팅시 스왑 파일을 자동 인식하게 설정합니다.
 
 ```
@@ -128,6 +142,12 @@ vi /etc/fstab
 /swap_tmp/swapfile     swap     swap    defaults    1 1
 ```
 
+<img src="https://github.com/user-attachments/assets/c444ab78-e7ac-4527-a763-f4705c9b6970" />
+
+<img src="https://github.com/user-attachments/assets/ca850e78-58ec-4d5b-aacf-1ecf8ab4a3d5" />
+
+<br/>
+
 설정이 끝났다면 재부팅 후 다음의 명령어로 스왑파일의 사용을 확인합니다.
 
 ```
@@ -138,7 +158,9 @@ reboot now
 free -m
 ```
 
-<br/><br/><br/>
+<img src="https://github.com/user-attachments/assets/4b1f8c9a-0e73-4cd9-a7ac-9f45cb3e1c3d" />
+
+<br/><br/><br/><br/>
 
 ## 3. Oracle 18c XE 설치
 
