@@ -234,24 +234,6 @@ Oracle 18c XE 설치 중 발생하는 해당 오류는 물리 메모리가 1GB �
 
 이후 인스턴스를 재시작합니다. 인스턴스를 재시작하면 퍼블릭 IP가 변경되므로 다시 설정하고 접속합니다.
 
-<br/><br/>
-
-[FATAL] Error while executing "/opt/oracle/product/18c/dbhomeXE/ord/im/admin/ordlib.sql". Refer to "/opt/oracle/cfgtoollogs/dbca/XE/ordlib0.log" for more details. Error in Process: /opt/oracle/product/18c/dbhomeXE/perl/bin/perl
-
-이는 Oracle Multimedia(ORD) 구성 중 내부 Perl 스크립트 실행 실패로 인한 문제입니다.
-Oracle 18c에서 ORD는 더 이상 필수가 아니며, 대부분의 사용자는 이 기능 없이도 Oracle XE를 정상 사용 가능합니다.
-
-Amazon Linux는 CentOS와 유사하지만, 모든 패키지가 기본 제공되진 않습니다. Oracle이 내부적으로 사용하는 Perl 스크립트를 실행하려면 추가 Perl 모듈 설치가 필요합니다.
-
-1. 필요한 Perl 모듈 설치
-bash
-복사
-편집
-sudo yum install -y perl perl-DBI perl-DBD-SQLite
-perl-DBD-Oracle은 Amazon Linux 기본 저장소에 없을 수 있으므로, DBD-SQLite만으로도 문제 해결이 되는 경우가 많습니다. Oracle 설치에 꼭 필요한 Perl 모듈은 perl + perl-DBI입니다.
-
-
-
 <br/><br/><br/>
 
 ## 4. 설치 후 환경 설정
