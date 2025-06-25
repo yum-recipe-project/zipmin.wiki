@@ -219,8 +219,6 @@ rpm -ivh --nodeps /home/ec2-user/oracle-database-xe-18c-1.0-1.x86_64.rpm
 
 비밀번호를 입력하라는 메세지가 뜨면 사용할 비밀번호를 설정하세요. 꽤 오랜 시간이 걸립니다.
 
-
-
 <br/><br/>
 
 #### [SEVERE] Oracle Database 18c Express Edition requires a minimum of 1GB of physical memory (RAM) 에러
@@ -233,6 +231,12 @@ Oracle 18c XE 설치 중 발생하는 해당 오류는 물리 메모리가 1GB �
 * 작업 > 인스턴스 설정 > 인스턴스 유형 변경 메뉴에서 업그레이드
 
 이후 인스턴스를 재시작합니다. 인스턴스를 재시작하면 퍼블릭 IP가 변경되므로 다시 설정하고 접속합니다.
+
+<br/><br/>
+
+#### 오류 발생시 참고
+
+https://github.com/yum-recipe-project/zipmin/wiki/%5Betc%5D
 
 <br/><br/><br/>
 
