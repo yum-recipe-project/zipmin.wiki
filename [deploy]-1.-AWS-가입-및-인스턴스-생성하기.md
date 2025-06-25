@@ -14,7 +14,7 @@ AWS는 Amazon Web Service 공식 사이트 (https://aws.amazon.com/ko/) 에서 �
 
    ![image](https://github.com/user-attachments/assets/90566e04-bcd8-4158-a70f-6b2b1ebc7d8c)
 
-2. 애플리케이션 및 OS 이미지는 Amazon Linux를 선택합니다.
+2. 애플리케이션 및 OS 이미지는 Amazon Linux를 선택합니다. (추후에 Amazon Linux Image를 Amazon Linux 2로 변경해야 할 수도 있습니다.)
 
    ![image](https://github.com/user-attachments/assets/ec870859-5b07-43fa-9029-3982eef8ed30)
 
