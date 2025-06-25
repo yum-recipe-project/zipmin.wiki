@@ -34,10 +34,10 @@ Termius를 실행합니다.
 
 3. 정상적으로 접속되었다면 다음의 화면이 보입니다.
 
-   ![image](https://github.com/user-attachments/assets/356837bc-c1c1-42f4-8b62-15a10e323b4d)
+   <img src="https://github.com/user-attachments/assets/28cedf15-0996-4938-b0f5-d7f0231c3e05" />
 
 
-<br/><br/><br/>
+<br/><br/><br/><br/>
 
 ## 2. FileZilla로 파일 전송
 
