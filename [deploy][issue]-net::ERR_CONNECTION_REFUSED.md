@@ -1,10 +1,35 @@
 ### 문제 상황
 
 배포 후 애플리케이션에 접속 시 프론트엔드에서 net::ERR_CONNECTION_REFUSED 오류가 발생했습니다.
+<br/><br/>
+
+### 로그 확인
+
+```
+cd
+```
+
+```
+cd apache-tomcat-10.1.31/logs/
+```
+
+```
+cat catalina.out
+```
+
+로그 하단에서 다음과 같은 에러를 발견했습니다.
+
+```
+Access to XMLHttpRequest at 'http://localhost:8586/dummy' from origin 'http://ec2-13-125-237-65.ap-northeast-2.compute.amazonaws.com:8586' has been blocked by CORS policy: Response to preflight request doesn't pass access control check: No 'Access-Control-Allow-Origin' header is present on the requested resource.
+```
+
+이 오류는 서버에서 CORS(Cross-Origin Resource Sharing) 설정을 하지 않아서 발생한 전형적인 CORS 문제입니다.
 
 <br/>
 
-### CORS 설정 (SpringConfig.java)
+### 해결 방법
+
+SpringConfig.java 파일에서 CORS를 설정합니다.
 
 ```java
 // cors 설정
@@ -28,9 +53,7 @@ http.cors(corsCustomizer -> corsCustomizer.configurationSource(new CorsConfigura
 }));
 ```
 
-<br/>
-
-### Axios 인스턴스 설정 (jwt.js)
+jwt.js 파일에서 Axios 인스턴스 설정합니다.
 
 ```js
 /**
