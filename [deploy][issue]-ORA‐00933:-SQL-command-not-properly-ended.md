@@ -27,7 +27,7 @@ cat catalina.out
 ORA-00933: SQL command not properly ended
 ```
 
-SQL 명령문이 올바르게 종료되지 않았다는 이 요류는 작성한 JPQL 또는 SQL이 문법적으로 잘못되었거나 Oracle에서 허용하지 않는 형식이라는 의미입니다.
+SQL 명령문이 올바르게 종료되지 않았다는 이 오류는 작성한 JPQL 또는 SQL이 문법적으로 잘못되었거나 Oracle에서 허용하지 않는 형식이라는 의미입니다.
 
 <br/><br/>
 
@@ -113,7 +113,7 @@ Oracle 12c 이상부터는 `OFFSET ... FETCH NEXT` 문법을 지원하므로 Spr
 | 상황 | 설명 |
 |-------|-------|
 | 기존 Oracle 11g | LIMIT/OFFSET 미지원으로 JPA Pageable 작동 불가 |
-| 프로젝트 구조 | 대부분의 조회 APId에서 Pageable 사용 |
+| 프로젝트 구조 | 대부분의 조회 API에서 Pageable 사용 |
 | 코드 표준화 | native query 없이 JPA 기본 기능 사용 선호 |
 | 유지보수 | 유지보수하기 쉽게 설계 필요 |
 | 성능 고려 | 메모리 페이징 방식은 확장성에 불리함 |
