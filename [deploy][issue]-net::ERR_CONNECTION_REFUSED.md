@@ -53,7 +53,7 @@ http.cors(corsCustomizer -> corsCustomizer.configurationSource(new CorsConfigura
 }));
 ```
 
-jwt.js 파일에서 Axios 인스턴스 설정합니다.
+jwt.js 파일에서 Axios 인스턴스를 설정합니다.
 
 ```js
 /**
