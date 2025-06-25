@@ -1,21 +1,6 @@
-## 여기에 프로젝트 수정사항 추가하기
+## 1. 프로젝트 수정사항
 
-jwt.js
-
-```js
-/**
- * axios 인스턴스를 생성
- */
-const baseURL = location.hostname === 'localhost'
-  ? 'http://localhost:8586'
-  : 'http://ec2-43-202-4-20.ap-northeast-2.compute.amazonaws.com:8586';
-const instance = axios.create({
-	baseURL: baseURL,
-	withCredentials: true
-});
-```
-
-SecurityConfig.java에서 cors 설정 수정
+### 1.1 CORS 설정 (SecurityConfig.java)
 
 ```java
 // cors 설정
@@ -39,7 +24,25 @@ http.cors(corsCustomizer -> corsCustomizer.configurationSource(new CorsConfigura
 }));
 ```
 
+<br/>
 
+### 1.2 Axios 인스턴스 생성 (jwt.js)
+
+```js
+/**
+ * axios 인스턴스를 생성
+ */
+const baseURL = location.hostname === 'localhost'
+  ? 'http://localhost:8586'
+  : 'http://ec2-43-202-4-20.ap-northeast-2.compute.amazonaws.com:8586';
+
+const instance = axios.create({
+	baseURL: baseURL,
+	withCredentials: true
+});
+```
+
+만약 위의 내용을 수정하지 않으면 배포 후에 [[deploy][issue] net::ERR_CONNECTION_REFUSED](https://github.com/yum-recipe-project/zipmin/wiki/%5Bdeploy%5D%5Bissue%5D-net::ERR_CONNECTION_REFUSED) 문제가 발생합니다.
 
 <br/><br/><br/>
 
