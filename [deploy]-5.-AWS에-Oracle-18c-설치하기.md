@@ -191,9 +191,9 @@ rpm -ivh /home/ec2-user/oracle-database-xe-18c-1.0-1.x86_64.rpm
 ```
 <img src="https://github.com/user-attachments/assets/008f5a0b-c907-4c77-8546-378770e7004e" />
 
-<br/>
+<br/><br/>
 
-#### * error: Failed dependencies: oracle-database-preinstall-18c is needed 에러
+#### 🔺 error: Failed dependencies: oracle-database-preinstall-18c is needed 에러
 
 만약 앞선 명령어에서 에러가 발생하여 넘어갔다면 해당 에러가 발생할 수 있습니다.
 
@@ -219,9 +219,9 @@ rpm -ivh --nodeps /home/ec2-user/oracle-database-xe-18c-1.0-1.x86_64.rpm
 
 비밀번호를 입력하라는 메세지가 뜨면 사용할 비밀번호를 설정하세요. 꽤 오랜 시간이 걸립니다.
 
-<br/><br/>
+<br/>
 
-#### [SEVERE] Oracle Database 18c Express Edition requires a minimum of 1GB of physical memory (RAM) 에러
+#### 🔺 [SEVERE] Oracle Database 18c Express Edition requires a minimum of 1GB of physical memory (RAM) 에러
 
 Oracle 18c XE 설치 중 발생하는 해당 오류는 물리 메모리가 1GB 이상이 아니면 설치를 차단하는 sefeguard 때문입니다.
 
@@ -232,9 +232,9 @@ Oracle 18c XE 설치 중 발생하는 해당 오류는 물리 메모리가 1GB �
 
 이후 인스턴스를 재시작합니다. 인스턴스를 재시작하면 퍼블릭 IP가 변경되므로 다시 설정하고 접속합니다.
 
-<br/><br/>
+<br/>
 
-#### 오류 발생시 참고
+#### 🔺 오류 발생시 참고
 
 https://github.com/yum-recipe-project/zipmin/wiki/%5Betc%5D
 
@@ -310,13 +310,19 @@ cd /opt/oracle/product/18c/dbhomeXE/network/admin
 vi tnsnames.ora
 ```
 
+```
+vi listener.ora
+```
+
 HOST를 127.0.0.1로 수정합니다.
 
 <img src="https://github.com/user-attachments/assets/e52c593a-870c-413f-9224-cddb49f85118" />
 
-!!!!! 이 부분 디버깅 필요 !!!!
+<img src="https://github.com/user-attachments/assets/a6d41c85-8760-4273-9d49-82191ea5d4d9" />
 
-<br/><br/><br/>
+<img src="https://github.com/user-attachments/assets/78f4d37f-2007-49b6-bff8-9b8375d64fdf" />
+
+<br/><br/><br/><br/>
 
 ## 5. Oracle 관리 명령 및 설정
 
