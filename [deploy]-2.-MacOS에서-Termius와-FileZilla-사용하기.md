@@ -34,8 +34,7 @@ Termius를 실행합니다.
 
 3. 정상적으로 접속되었다면 다음의 화면이 보입니다.
 
-   <img src="https://github.com/user-attachments/assets/28cedf15-0996-4938-b0f5-d7f0231c3e05" />
-
+   <img src="https://github.com/user-attachments/assets/6e08238c-e760-4b73-8b7b-ab8efcbbaea1" />
 
 <br/><br/><br/><br/>
 
