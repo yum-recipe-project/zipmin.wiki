@@ -16,6 +16,8 @@ AWS는 Amazon Web Service 공식 사이트 (https://aws.amazon.com/ko/) 에서 �
 
 2. 애플리케이션 및 OS 이미지는 Amazon Linux를 선택합니다. (추후에 Amazon Linux Image를 Amazon Linux 2로 변경해야 할 수도 있습니다.)
 
+https://github.com/yum-recipe-project/zipmin/wiki/%5Betc%5D-Amazon-Linux-2-%EC%97%86%EC%9D%8C
+
    ![image](https://github.com/user-attachments/assets/ec870859-5b07-43fa-9029-3982eef8ed30)
 
 3. 추후에 Oracle 18c를 설치하기 위해 t2.small을 선택합니다.
