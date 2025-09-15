@@ -10,6 +10,7 @@ AWS Linux2로 변경하고 아래 방법으로 해서 해결이 된건지 아니
 <br/><br/><br/><br/><br/>
 
 🔹 1. 필수 패키지 설치 (root 사용자에서 실행)
+이거 밑에 한줄임 이거 백슬래시 각 문장 뒤에 적어놨는데 깃허브가 없앤거임
 
 yum install -y perl perl-DBI perl-DBD-SQLite libaio bc net-tools \
 compat-libcap1 compat-libstdc++-33 ksh libaio-devel libstdc++-devel \
