@@ -1,31 +1,39 @@
-### 개요
+## 개요
 
-AWS에서 인스턴스를 생성하다 보면 Amazon Linux 2를 찾기 힘들 때가 있습니다. Quick Start 화면에는 보이지 않고, Marketplace나 Community AMI 쪽에는 이름이 비슷한 이미지들이 너무 많아서 헷갈리기 쉽죠.
-AWS에서 Amazon Linux 2를 선택할 때는 유사한 이름의 Community AMI가 많아 혼동하기 쉽습나디.<br/>
-따라서 반드시 Amazon 공식 계정에서 배포한 이미지를 선택해야 합니다.
+Amazon Linux 2를 사용하려 할 때 Quick Start 화면에서는 보이지 않고, Marketplace나 Community AMI에는 비슷한 이름의 이미지가 많아 혼동되는 경우가 있습니다. 이 글에서는 Amazon 공식 계정에서 배포한 Amazon Linux 2를 올바르게 선택하는 방법을 설명합니댜.
 
 <br/><br/>
 
+## 1. Amazon Linux 2 검색하기
 
+### 1.1 Application and OS Images 이동
 
-**Application and OS Images**에서 **더 많은 AMI 찾아보기**를 선택합니다.
+EC2 > Launch instance > Application and OS Images > 더 많은 AMI 찾아보기를 선택합니다.
 
-![image](https://github.com/user-attachments/assets/9fa2677e-255f-4428-910a-dbf39c52c6d2)
+![image](https://github.com/user-attachments/assets/1eab74a7-bd5f-4685-94ac-237eb9fa9fa9)
 
-커뮤니티 AMI 탭을 선택하고 amzn2-ami-hvm를 검색합니다
+<br/>
+
+### 1.2 Community AMI 검색
+
+상단의 Community AMIs 탭을 선택하고, 검색창에 다음을 입력합니다:
+
+```
+amzn2-ami-hvm
+```
 
 ![image](https://github.com/user-attachments/assets/ed7976f9-420e-438f-a1df-532b640f23f2)
 
-여러 개가 뜨는데, 반드시 Amazon 공식 계정 (137112412989) 의 이미지를 선택해야 함.
+<br/><br/><br/>
 
-공식 Amazon Linux 2 AMI 이름은 다음과 같은 형식:
+## 2. 공식 AMI 선택하기
 
-amzn2-ami-hvm-2.0.<날짜>.<빌드번호>-x86_64-gp2
+검색 결과에는 여러 개의 AMI가 뜨지만 다음 조건을 만족해야 공식 Amazon Linux 2입니다.
 
+* 소유자 ID :  137112412989(Amazon 공식 계정)
+* AMI의 이름 패턴 : amzn2-ami-hvm-2.0.<날짜>.<빌드번호>-x86_64-gp2
 
-예) amzn2-ami-hvm-2.0.20250306.0-x86_64-gp2
-
-Free tier eligible (무료) 표시가 있음.
+이 조건을 만족하는 Amazon Linux 2 AMI는 다음과 같습니다.
 
 ![image](https://github.com/user-attachments/assets/72f68c79-6871-47f0-b281-d224efe5110e)
 
