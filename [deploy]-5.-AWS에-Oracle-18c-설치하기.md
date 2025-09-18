@@ -193,8 +193,7 @@ rpm -ivh /home/ec2-user/oracle-database-xe-18c-1.0-1.x86_64.rpm
 
 <br/><br/>
 
-#### 🔺 error: Failed dependencies: oracle-database-preinstall-18c is needed 에러
-
+### 🔴&nbsp; Failed dependencies: oracle-database-preinstall-18c is needed 에러
 만약 앞선 명령어에서 에러가 발생하여 넘어갔다면 해당 에러가 발생할 수 있습니다.
 
 그런 경우 의존성 오류를 무시하고 아래처럼 `--nodes` 옵션을 추가하여 강제로 설치하세요.
@@ -221,7 +220,7 @@ rpm -ivh --nodeps /home/ec2-user/oracle-database-xe-18c-1.0-1.x86_64.rpm
 
 <br/>
 
-#### 🔺 [SEVERE] Oracle Database 18c Express Edition requires a minimum of 1GB of physical memory (RAM) 에러
+### 🔴&nbsp; [SEVERE] Oracle Database 18c Express Edition requires a minimum of 1GB of physical memory (RAM) 에러
 
 Oracle 18c XE 설치 중 발생하는 해당 오류는 물리 메모리가 1GB 이상이 아니면 설치를 차단하는 sefeguard 때문입니다.
 
@@ -234,7 +233,7 @@ Oracle 18c XE 설치 중 발생하는 해당 오류는 물리 메모리가 1GB �
 
 <br/>
 
-#### 🔺 오류 발생시 참고
+### 🔴&nbsp; 오류 발생시 참고
 
 https://github.com/yum-recipe-project/zipmin/wiki/%5Betc%5D
 
