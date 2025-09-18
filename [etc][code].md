@@ -38,9 +38,10 @@ catch (error) {
 		alertDanger('해당 댓글을 찾을 수 없습니다.');
 	}
 	else if (code == 'INTERNAL_SERVER_ERROR') {
-		alertDanger('서버 내부 오류가 발생했습니다.');
+		alertDanger('서버 내부에서 오류가 발생했습니다.');
 	}
 	else {
+		alertDanger('알 수 없는 오류가 발생했습니다.');
 		console.log(error);
 	}
 }
