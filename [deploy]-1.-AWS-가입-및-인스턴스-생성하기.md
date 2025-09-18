@@ -14,7 +14,7 @@ AWS는 Amazon Web Service 공식 사이트 (https://aws.amazon.com/ko/) 에서 �
 
    ![image](https://github.com/user-attachments/assets/90566e04-bcd8-4158-a70f-6b2b1ebc7d8c)
 
-2. 애플리케이션 및 OS 이미지는 Amazon Linux 2를 선택합니다. Amazon 2023에서는 Oracle 18c XE가 지원되지 않으며 DBCA 단계에서 라이브러리 결손으로 인해 최종적으로 설치가 실패합니다. Amazon Linux 2를 선택하는 방법은 [[deploy] Amazon Linux 2 공식 AMI 선택하기](https://github.com/user-attachments/assets/1a42e58d-8c30-46f6-864e-0e2ac90fe78e)를 참고하세요.
+2. 애플리케이션 및 OS 이미지는 Amazon Linux 2를 선택합니다. Amazon 2023에서는 Oracle 18c XE가 지원되지 않으며 DBCA 단계에서 라이브러리 결손으로 인해 최종적으로 설치가 실패합니다. Amazon Linux 2를 선택하는 방법은 [[deploy] Amazon Linux 2 공식 AMI 선택하기](https://github.com/yum-recipe-project/zipmin/wiki/%5Bdeploy%5D-Amazon-Linux-2-%EA%B3%B5%EC%8B%9D-AMI-%EC%84%A0%ED%83%9D%ED%95%98%EA%B8%B0)를 참고하세요.
 
    ![image](https://github.com/user-attachments/assets/1a42e58d-8c30-46f6-864e-0e2ac90fe78e)
 
