@@ -179,12 +179,16 @@ public class SecurityConfig {
     @Bean
     public SecurityFilterChain filterChain(HttpSecurity http) throws Exception {
 
-        // 관리자 로그인용 커스텀 로그인 필터 생성 및 URL 설정
-        CustomLoginFilter customLoginFilter = new CustomLoginFilter(authenticationManager(authenticationConfiguration), jwtUtil, objectMapper, reissueService);
-        customLoginFilter.setFilterProcessesUrl("/admin/login");
-		
-        // 기본 로그인 필터인 UsernamePasswordAuthenticationFilter 자리에 커스텀 로그인 필터를 대체하거나 삽입
-        http.addFilterAt(customLoginFilter, UsernamePasswordAuthenticationFilter.class);
+        // 기본 로그인용 필터
+        CustomLoginFilter userLoginFilter = new CustomLoginFilter(authenticationManager(authenticationConfiguration), jwtUtil, objectMapper, reissueService);
+        userLoginFilter.setFilterProcessesUrl("/login");
+
+        // 관리자 로그인용 필터
+        CustomAdminLoginFilter adminLoginFilter = new CustomAdminLoginFilter(authenticationManager(authenticationConfiguration), jwtUtil, objectMapper, reissueService);
+        adminLoginFilter.setFilterProcessesUrl("/admin/login");
+
+        http.addFilterAt(userLoginFilter, UsernamePasswordAuthenticationFilter.class);
+        http.addFilterBefore(adminLoginFilter, UsernamePasswordAuthenticationFilter.class);
 		
         ...
 
