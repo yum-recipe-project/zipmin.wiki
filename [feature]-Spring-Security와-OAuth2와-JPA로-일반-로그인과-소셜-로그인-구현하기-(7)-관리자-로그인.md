@@ -23,7 +23,7 @@ Spring Security 6.2.2 버전와 JWT 0.12.3을 사용해서 REST API 형식으로
 
 <br/><br/>
 
-### CustomLoginFilter
+### CustomAdminLoginFilter
 
 CustomLoginFilter.java 의 `successfulAuthentication()` 메서드에서 요청 URI와 사용자 권한(role)을 검사합니다.
 
@@ -74,7 +74,7 @@ import lombok.RequiredArgsConstructor;
  * @since 1.0 (2025-06-01)
  */
 @RequiredArgsConstructor
-public class CustomLoginFilter extends UsernamePasswordAuthenticationFilter {
+public class CustomAdminLoginFilter extends UsernamePasswordAuthenticationFilter {
 
     ...
 	
