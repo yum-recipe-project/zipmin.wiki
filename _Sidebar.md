@@ -8,7 +8,7 @@
 
 ### Convention
 
-1. [Git Flow Branch](Git-Flow-Branch)
+1. [Git Flow Branch](https://github.com/yum-recipe-project/zipmin/wiki/%5BConvention%5D-Git-Flow-Branch)
 2. Commit Convention
 3. Code Convention
 4. Directory Structure
