@@ -6,6 +6,9 @@
 이를 해결하기 위해 공통 응답 포맷을 정의하고, 프론트엔드에서는 code 값을 기준으로 분기하도록 구조를 통일했다.<br/>
 이 글에서는 Spring 기반 REST API의 응답 구조를 어떻게 통일했는지, 그리고 전역 예외 처리와 공통 컴포넌트를 어떻게 설계했는지 정리해본다.
 
+* [[design] REST API 공통 응답 구조 및 예외 처리 설계 v1](https://github.com/yum-recipe-project/zipmin/wiki/%5Bdesign%5D-REST-API-%EA%B3%B5%ED%86%B5-%EC%9D%91%EB%8B%B5-%EA%B5%AC%EC%A1%B0-%EB%B0%8F-%EC%98%88%EC%99%B8-%EC%B2%98%EB%A6%AC-%EC%84%A4%EA%B3%84-v1)
+* [[design] REST API 공통 응답 구조 및 예외 처리 설계 v2](https://github.com/yum-recipe-project/zipmin/wiki/%5Bdesign%5D-REST-API-%EA%B3%B5%ED%86%B5-%EC%9D%91%EB%8B%B5-%EA%B5%AC%EC%A1%B0-%EB%B0%8F-%EC%98%88%EC%99%B8-%EC%B2%98%EB%A6%AC-%EC%84%A4%EA%B3%84-v2)
+
 <br/>
 
 ### 공통 응답 DTO
