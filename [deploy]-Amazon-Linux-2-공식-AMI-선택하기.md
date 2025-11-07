@@ -1,6 +1,6 @@
 ## 개요
 
-Amazon Linux 2를 사용하려 할 때 Quick Start 화면에서는 보이지 않고, Marketplace나 Community AMI에는 비슷한 이름의 이미지가 많아 혼동되는 경우가 있습니다. 이 글에서는 Amazon 공식 계정에서 배포한 Amazon Linux 2를 올바르게 선택하는 방법을 설명합니댜.
+Amazon Linux 2를 사용하려 할 때 Quick Start 화면에서는 보이지 않고, Marketplace나 Community AMI에는 비슷한 이름의 이미지가 많아 혼동되는 경우가 있습니다. 이 글에서는 Amazon 공식 계정에서 배포한 Amazon Linux 2를 올바르게 선택하는 방법을 설명합니다.
 
 <br/><br/>
 
