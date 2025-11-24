@@ -2,7 +2,7 @@
 
 * [Project Overview](https://github.com/yum-recipe-project/zipmin/wiki)
 * Web View
-* 주요 기능
+* [주요 기능](https://github.com/yum-recipe-project/zipmin/wiki/%5Bhome%5D-%EC%A3%BC%EC%9A%94-%EA%B8%B0%EB%8A%A5)
 
 <br/>
 
@@ -27,13 +27,13 @@
 * [Commit Convention](https://github.com/yum-recipe-project/zipmin/wiki/%5BConvention%5D-Commit-Convention)
 * Code Convention
 * [Error Code Convention](https://github.com/yum-recipe-project/zipmin/wiki/%5BConvention%5D-Error-Code-Convention)
-* Directory Structure
+* [Directory Structure](https://github.com/yum-recipe-project/zipmin/wiki/%5Bconvention%5D-Directory-Structure)
 
 <br/>
 
 ### Feature Implementation
 
-* [Spring Security와 OAuth2와 JPA로 일반 로그인과 소셜 로그인 구현하기](https://github.com/yum-recipe-project/zipmin/wiki/%5Bfeature%5D-Spring-Security%EC%99%80-OAuth2%EC%99%80-JPA%EB%A1%9C-%EC%9D%BC%EB%B0%98-%EB%A1%9C%EA%B7%B8%EC%9D%B8%EA%B3%BC-%EC%86%8C%EC%85%9C-%EB%A1%9C%EA%B7%B8%EC%9D%B8-%EA%B5%AC%ED%98%84%ED%95%98%EA%B8%B0-(1)-%ED%99%98%EA%B2%BD%EA%B5%AC%EC%84%B1)
+* [Spring Security와 JWT 기반 인증 구현](https://github.com/yum-recipe-project/zipmin/wiki/%5Bfeature%5D-Spring-Security%EC%99%80-OAuth2%EC%99%80-JPA%EB%A1%9C-%EC%9D%BC%EB%B0%98-%EB%A1%9C%EA%B7%B8%EC%9D%B8%EA%B3%BC-%EC%86%8C%EC%85%9C-%EB%A1%9C%EA%B7%B8%EC%9D%B8-%EA%B5%AC%ED%98%84%ED%95%98%EA%B8%B0-(1)-%ED%99%98%EA%B2%BD%EA%B5%AC%EC%84%B1)
 
 <br/>
 
