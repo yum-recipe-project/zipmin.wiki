@@ -16,7 +16,7 @@
 * FlowChart
 * [API Design](https://github.com/yum-recipe-project/zipmin/wiki/%5Bdesign%5D-REST-API-%EA%B3%B5%ED%86%B5-%EC%9D%91%EB%8B%B5-%EA%B5%AC%EC%A1%B0-%EB%B0%8F-%EC%98%88%EC%99%B8-%EC%B2%98%EB%A6%AC-%EC%84%A4%EA%B3%84-v2)
 * [API Document](http://ec2-15-164-104-202.ap-northeast-2.compute.amazonaws.com:8586/swagger-ui/index.html)
-* 개발 일정
+* [개발 일정](https://docs.google.com/spreadsheets/d/1DitDutXi9Mr6rQH-f52vxNX_UVjHxGCL27Ls9eSxovc/edit)
 * [Figma Design](https://www.figma.com/design/rxx4DlAb31pyvvyXA67uOC/%EC%A7%91%EB%B0%A5%EC%9D%98%EB%AF%BC%EC%A1%B1?node-id=0-1&p=f&t=gCsN19rC1ICRmZWt-0)
 
 <br/>
