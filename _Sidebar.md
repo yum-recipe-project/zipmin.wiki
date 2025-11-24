@@ -8,7 +8,7 @@
 
 ### Project Design
 
-* System Architecture
+* [System Architecture](https://github.com/yum-recipe-project/zipmin/wiki/%5Bdesign%5D-System-Architecture)
 * [Database Design](https://docs.google.com/spreadsheets/d/1xUFNAK-GX4h_Sux6nlGifGED0D8Jhv0q6FGXrJnTVNg/edit?gid=0#gid=0)
 * [Requirements Spec](https://docs.google.com/spreadsheets/d/1i4fixz1ImXhDaZjmS5SP7Q-ORUexCKOBP9Dup4lNG80/edit?gid=2091731534#gid=2091731534)
 * [Function Spec](https://docs.google.com/spreadsheets/d/15osLaZ4JrcE4XLSzfLZqnu1vSc8KB70O_UQdTB3Blc8/edit?gid=860594176#gid=860594176)
