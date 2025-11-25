@@ -65,7 +65,7 @@
   * 다중 카테고리 설정 및 목록 조회
   * 최신순 · 인기순 · 별점순 정렬
   * Spring Data JPA Page 기반 페이징 처리
-* <img src="https://img.shields.io/badge/하림-E0ECFE?style=flat-square" align="center">&nbsp;&nbsp;&nbsp;레시피 상세
+* <img src="https://img.shields.io/badge/하림-E0ECFE?style=flat-square" align="center">&nbsp;&nbsp;&nbsp;**레시피 상세**
   * 제목 · 소개 · 난이도 · 조리 시간 · 맵기 · 재료 · 조리 순서 · 주의사항 등 레시피 상세 정보 표시
   * 카테고리를 표시하고 클릭 시 카테고리별 레시피 검색
   * 설정한 인분 수에 따른 재료량 자동 계산
@@ -92,12 +92,155 @@
 
 ### 키친가이드
 
-* <img src="https://img.shields.io/badge/다영-FDF0E1?style=flat-square" align="center">&nbsp;&nbsp;&nbsp;****
-* <img src="https://img.shields.io/badge/다영-FDF0E1?style=flat-square" align="center">&nbsp;&nbsp;&nbsp;****
+* <img src="https://img.shields.io/badge/다영-FDF0E1?style=flat-square" align="center">&nbsp;&nbsp;&nbsp;**키친가이드 목록**
+* <img src="https://img.shields.io/badge/다영-FDF0E1?style=flat-square" align="center">&nbsp;&nbsp;&nbsp;**키친가이드 상세**
+* <img src="https://img.shields.io/badge/다영-FDF0E1?style=flat-square" align="center">&nbsp;&nbsp;&nbsp;**마이페이지 저장한 키친가이드**
+* <img src="https://img.shields.io/badge/다영-FDF0E1?style=flat-square" align="center">&nbsp;&nbsp;&nbsp;**관리자 키친가이드 관리**
+  * 키친가이드 작성
+  * 키친가이드 수정
+  * 키친가이드 삭제
 
+<br/>
 
-* <img src="https://img.shields.io/badge/하림-E0ECFE?style=flat-square" align="center">&nbsp;&nbsp;&nbsp;****
-* <img src="https://img.shields.io/badge/다영-FDF0E1?style=flat-square" align="center">&nbsp;&nbsp;&nbsp;****
+### 쩝쩝박사
 
+* <img src="https://img.shields.io/badge/하림-E0ECFE?style=flat-square" align="center">&nbsp;&nbsp;&nbsp;**쩝쩝박사 목록**
+  * 제목 · 이미지 · 카테고리 · 기간 · 상태 · 총 개수를 포함한 쩝쩝박사 목록 표시
+  * 제목 기반 키워드 검색
+  * 카테고리별 목록 조회
+  * 최신순 · 오래된순 정렬
+  * Spring Data JPA Page 기반 페이징 처리
+* <img src="https://img.shields.io/badge/하림-E0ECFE?style=flat-square" align="center">&nbsp;&nbsp;&nbsp;**투표 상세**
+  * 제목 · 투표 기간 · 투표 옵션 · 참여자수 등 투표 상세 정보 표시
+  * 기간 내 1회 참여 및 항목별 비율 계산
+  * 마감 시 투표 불가 처리 및 기간 내 재투표
+* <img src="https://img.shields.io/badge/하림-E0ECFE?style=flat-square" align="center">&nbsp;&nbsp;&nbsp;**매거진 상세**
+  * 제목 · 작성일 · 내용 · 작성자 등 매거진 상세 정보 표시
+* <img src="https://img.shields.io/badge/하림-E0ECFE?style=flat-square" align="center">&nbsp;&nbsp;&nbsp;**이벤트 상세**
+  * 제목 · 이벤트 기간 · 내용 · 이미지 · 댓글수 등 이벤트 상세 정보 표시
+* <img src="https://img.shields.io/badge/하림-E0ECFE?style=flat-square" align="center">&nbsp;&nbsp;&nbsp;**관리자 쩝쩝박사 관리**
+  * 번호 · 제목 · 카테고리 · 기간 · 상태 · 댓글수 · 참여자수 · 총 개수를 포함한 쩝쩝박사 목록 표시
+  * 제목 기반 키워드 검색
+  * 번호순 · 제목순 · 기간순 · 댓글순 · 참여자순 정렬
+  * Spring Data JPA Page 기반 페이징 처리
+  * 게시물 제목 클릭 시 상세 정보 표시
+* <img src="https://img.shields.io/badge/하림-E0ECFE?style=flat-square" align="center">&nbsp;&nbsp;&nbsp;**관리자 쩝쩝박사 투표 관리**
+  * 제목 · 이미지 · 기간 · 투표 옵션을 포함한 투표 작성
+  * 기존 데이터를 기반으로 투표 수정
+  * 투표 삭제
+* <img src="https://img.shields.io/badge/하림-E0ECFE?style=flat-square" align="center">&nbsp;&nbsp;&nbsp;**관리자 쩝쩝박사 매거진 관리**
+  * 제목 · 이미지 · 내용을 포함한 매거진 작성
+  * 기존 데이터를 기반으로 매거진 수정
+  * 매거진 삭제
+* <img src="https://img.shields.io/badge/하림-E0ECFE?style=flat-square" align="center">&nbsp;&nbsp;&nbsp;**관리자 쩝쩝박사 이벤트 관리**
+  * 제목 · 이미지 · 기간 · 내용을 포함한 이벤트 작성
+  * 기존 데이터를 기반으로 이벤트 수정
+  * 이벤트 삭제
+
+<br/>
+
+### 쿠킹클래스
+
+* <img src="https://img.shields.io/badge/하림-E0ECFE?style=flat-square" align="center">&nbsp;&nbsp;&nbsp;**쿠킹클래스 목록**
+  * 제목 · 이미지 · 기간 · 상태를 포함한 쩝쩝박사 목록 표시
+  * 제목 기반 키워드 검색
+  * 카테고리별 목록 조회
+  * 모집중 · 마감 상태에 따른 정렬
+  * Spring Data JPA Page 기반 페이징 처리
+* <img src="https://img.shields.io/badge/하림-E0ECFE?style=flat-square" align="center">&nbsp;&nbsp;&nbsp;**쿠킹클래스 상세**
+  * 제목 · 이미지 · 시간 · 장소 · 준비물 · 소개 · 커리큘럼 · 강사 소개를 포함한 클래스 상세 정보 표시
+  * 쿠킹클래스 신청
+* <img src="https://img.shields.io/badge/하림-E0ECFE?style=flat-square" align="center">&nbsp;&nbsp;&nbsp;**쿠킹클래스 신청**
+  * 기간 내 1회 신청
+* <img src="https://img.shields.io/badge/다영-FDF0E1?style=flat-square" align="center">&nbsp;&nbsp;&nbsp;**쿠킹클래스 개설**
+* <img src="https://img.shields.io/badge/하림-E0ECFE?style=flat-square" align="center">&nbsp;&nbsp;&nbsp;**마이페이지 신청한 쿠킹클래스 관리**
+  * 제목 · 이미지 · 선정 여부 · 수업일정 · 선정발표일 · 총 개수를 포함한 신청한 클래스 목록 표시
+  * 진행중 · 마감 상태에 따른 정렬
+  * Spring Data JPA Page 기반 페이징 처리
+  * 3회 이상 결석 시 3개월 신청 제한 규칙 적용
+  * 기간 내 클래스 신청 취소
+* <img src="https://img.shields.io/badge/하림-E0ECFE?style=flat-square" align="center">&nbsp;&nbsp;&nbsp;**마이페이지 개설한 쿠킹클래스 관리**
+  * 제목 · 이미지 · 승인 여부 · 수업일정 · 선정발표일 · 총 개수를 포함한 신청한 클래스 목록 표시
+  * 진행중 · 마감 상태에 따른 정렬
+* <img src="https://img.shields.io/badge/하림-E0ECFE?style=flat-square" align="center">&nbsp;&nbsp;&nbsp;**마이페이지 쿠킹클래스 신청서 관리**
+  * 신청자 · 신청 동기 · 질문 · 총 개수를 포함한 신청서 목록 표시
+  * 선정 · 대기 상태에 따른 정렬
+  * Spring Data JPA Page 기반 페이징 처리
+  * 기간 내 승인 · 미선정 · 대기 등 선정 여부 변경
+  * 선정된 신청자에 한해 기간 내 출석 · 결석 등 출석 여부 변경
+* <img src="https://img.shields.io/badge/하림-E0ECFE?style=flat-square" align="center">&nbsp;&nbsp;&nbsp;**관리자 쿠킹클래스 관리**
+  * 번호 · 제목 · 카테고리 · 신청자 · 신청일 · 기간 · 상태 · 지원자수를 포함한 쿠킹클래스 목록 표시
+  * 제목 기반 키워드 검색
+  * 번호순 · 제목순 · 신청일순 · 기간순 · 지원자순 정렬
+  * 승인 대기 · 모집 진행중 상태의 클래스만 필터링
+  * 기간 내 승인 · 미승인 · 대기 상태 변경
+  * Spring Data JPA Page 기반 페이징 처리
+
+<br/>
+
+### 후원
+
+* <img src="https://img.shields.io/badge/다영-FDF0E1?style=flat-square" align="center">&nbsp;&nbsp;&nbsp;**포인트 후원**
+* <img src="https://img.shields.io/badge/다영-FDF0E1?style=flat-square" align="center">&nbsp;&nbsp;&nbsp;**포인트 충전**
+* <img src="https://img.shields.io/badge/다영-FDF0E1?style=flat-square" align="center">&nbsp;&nbsp;&nbsp;**마이페이지 수익**
+* <img src="https://img.shields.io/badge/다영-FDF0E1?style=flat-square" align="center">&nbsp;&nbsp;&nbsp;**마이페이지 출금 내역**
+* <img src="https://img.shields.io/badge/다영-FDF0E1?style=flat-square" align="center">&nbsp;&nbsp;&nbsp;**마이페이지 출금 계좌 관리**
+* <img src="https://img.shields.io/badge/다영-FDF0E1?style=flat-square" align="center">&nbsp;&nbsp;&nbsp;**관리자 인출 관리**
+
+<br/>
+
+### 나의 냉장고
+
+* <img src="https://img.shields.io/badge/하림-E0ECFE?style=flat-square" align="center">&nbsp;&nbsp;&nbsp;**나의 냉장고 조회**
+  * 재료명 · 이미지 · 양 · 카테고리 · 보관 장소 · 유통기한을 포함한 냉장고 재료 목록 표시
+  * 양 · 카테고리를 포함한 냉장고 속 재료 수정
+  * 냉장고 속 재료 삭제
+* <img src="https://img.shields.io/badge/하림-E0ECFE?style=flat-square" align="center">&nbsp;&nbsp;&nbsp;**재료 관리**
+  * 재료명 · 이미지 · 카테고리 · 보관 장소 포함한 재료 등록
+  * 등록한 재료 목록 조회
+  * 재료명 기반 키워드 검색
+  * 재료 즐겨찾기
+  * 등록한 재료 삭제
+* <img src="https://img.shields.io/badge/하림-E0ECFE?style=flat-square" align="center">&nbsp;&nbsp;&nbsp;**나의 냉장고 채우기**
+  * 미리 등록된 재료 중 양 · 유통기한을 작성하여 나의 냉장고에 등록
+* <img src="https://img.shields.io/badge/하림-E0ECFE?style=flat-square" align="center">&nbsp;&nbsp;&nbsp;**냉장고 파먹기**
+  * 냉장고 재료와 레시피 재료 일치율이 70% 이상인 레시피 추천
+  * 재료 일치율이 90% 이상인 경우 일치율 표시
+* <img src="https://img.shields.io/badge/다영-FDF0E1?style=flat-square" align="center">&nbsp;&nbsp;&nbsp;**장보기 메모**
+* <img src="https://img.shields.io/badge/다영-FDF0E1?style=flat-square" align="center">&nbsp;&nbsp;&nbsp;**근처 마트 지도**
+
+<br/>
+
+### 댓글 · 리뷰
+
+* <img src="https://img.shields.io/badge/하림-E0ECFE?style=flat-square" align="center">&nbsp;&nbsp;&nbsp;**댓글 목록**
+  * 작성자 닉네임 · 작성자 이미지 · 작성일 · 내용 · 좋아요수 · 총 개수를 포함한 댓글과 대댓글 목록 표시
+  * 최신순 · 오래된순 · 인기순 정렬
+  * Spring Data JPA Page 기반 더보기 처리
+  * 좋아요 및 신고
+  * 기존 데이터를 기반으로 내용을 포함한 댓글 · 대댓글 수정
+  * 댓글 · 대댓글 삭제
+* <img src="https://img.shields.io/badge/하림-E0ECFE?style=flat-square" align="center">&nbsp;&nbsp;&nbsp;**댓글 작성**
+  * 내용을 포함한 댓글 작성
+  * 로그인 여부에 따라 다르게 작성폼 상태 변경
+* <img src="https://img.shields.io/badge/하림-E0ECFE?style=flat-square" align="center">&nbsp;&nbsp;&nbsp;**마이페이지 작성한 댓글 관리**
+  * 게시판 · 제목 · 작성자 닉네임 · 작성자 이미지 · 작성일 · 내용 · 총 개수를 포함한 댓글 목록 표시
+  * Spring Data JPA Page 기반 더보기 처리
+  * 기존 데이터를 기반으로 내용을 포함한 댓글 수정
+  * 댓글 삭제
+* <img src="https://img.shields.io/badge/하림-E0ECFE?style=flat-square" align="center">&nbsp;&nbsp;&nbsp;**관리자 댓글 관리**
+  * 번호 · 게시판명 · 내용 · 작성자 · 작성일 · 좋아요수 · 신고수를 포함한 댓글 목록 표시
+  * 제목 기반 키워드 검색
+  * 게시판별 댓글 목록 조회
+  * 번호순 · 내용순 · 작성일순 · 좋아요순 · 신고순 정렬
+  * 신고수 클릭 시 해당 댓글의 신고 사유 · 신고자 목록 표시
+  * 내용이 긴 경우 말줄임 처리하고 클릭 시 전체 내용 표시
+  * Spring Data JPA Page 기반 페이징 처리
+* <img src="https://img.shields.io/badge/다영-FDF0E1?style=flat-square" align="center">&nbsp;&nbsp;&nbsp;**리뷰 목록**
+  * 기존 데이터를 기반으로 별점 · 내용을 포함한 리뷰 수정
+  * 리뷰 삭제
+* <img src="https://img.shields.io/badge/다영-FDF0E1?style=flat-square" align="center">&nbsp;&nbsp;&nbsp;**리뷰 작성**
+* <img src="https://img.shields.io/badge/다영-FDF0E1?style=flat-square" align="center">&nbsp;&nbsp;&nbsp;**마이페이지 작성한 리뷰 관리**
+* <img src="https://img.shields.io/badge/다영-FDF0E1?style=flat-square" align="center">&nbsp;&nbsp;&nbsp;**관리자 리뷰 관리**
 
 
