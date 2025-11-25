@@ -179,7 +179,8 @@ document.addEventListener("DOMContentLoaded", function() {
     });
 });
 ```  
-  
+<br/><br/><br/> 
+
 ### Controller  
 결제 완료 처리 시 필요한 토큰 발급과 결제내역 조회 메서드를 설정한다.  
 포인트 결제/충전 메서드 내용은 추후 자세히 설명한다. 
