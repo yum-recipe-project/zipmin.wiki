@@ -1,9 +1,11 @@
 ### 개요
 
-PortOne V1 버전을 사용해 실제 결제내역을 바탕으로 포인트 충전기능을 구현했다.  
-이 글에서는 환경 설정 및 구현 방법을 정리한다.
-
-<br/><br/><br/>
+PortOne V1 버전을 사용해 사용자의 실제 결제내역을 바탕으로 사이트 내 포인트 충전기능을 구현했다.
+이 글에서는 환경 설정 및 구현 방법을 정리한다.  
+* [[feature] PortOne이용 결제기능 구현하기 (1) 환경구성](https://github.com/yum-recipe-project/zipmin/wiki/%5Bfeature%5D-PortOne%EC%9D%B4%EC%9A%A9-%EA%B2%B0%EC%A0%9C%EA%B8%B0%EB%8A%A5-%EA%B5%AC%ED%98%84%ED%95%98%EA%B8%B0-(1)-%ED%99%98%EA%B2%BD%EA%B5%AC%EC%84%B1)
+* [[feature] PortOne이용 결제기능 구현하기 (2) 구현](https://github.com/yum-recipe-project/zipmin/wiki/%5Bfeature%5D-PortOne%EC%9D%B4%EC%9A%A9-%EA%B2%B0%EC%A0%9C%EA%B8%B0%EB%8A%A5-%EA%B5%AC%ED%98%84%ED%95%98%EA%B8%B0-(2)-%EA%B5%AC%ED%98%84)
+  
+<br/><br/><br/> 
 
 ### 구현 흐름
 포트원을 이용한 결제기능의 간단한 흐름이다.  
