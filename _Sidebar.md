@@ -71,4 +71,4 @@
 
 * References
 * Version History
-* Retrospective
+* [Retrospective](https://github.com/yum-recipe-project/zipmin/wiki/%5Bappendix%5D-%ED%9A%8C%EA%B3%A0)
