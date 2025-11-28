@@ -10,59 +10,39 @@
 
 <br/><br/>
 
+### 네이버 메일 SMTP 설정
+
+네이버 메일 SMTP를 설정하는 방법은 다음과 같습니다.
+
+1. 네이버 메일에 로그인한 후 **환경설정 > POP3/SMTP 설정** 메뉴로 이동합니다.
+2. **POP3/SMTP 사용** 항목을 **사용함**으로 설정하고 저장합니다.
+3. 화면 하단에 표시되는 **계정 정보, SMTP 서버 주소, SMTP 포트 번호**는 이후 SMTP 설정 시 사용하므로 반드시 확인해 둡니다.
+
+이제 네이버 계정의 보안 설정으로 이동하여 SMTP 전용 비밀번호를 별도로 생성해야 합니다.
+
+1. **보안설정 > 2단계 인증** 메뉴로 이동합니다.
+2. 인증에 사용할 기기를 선택하고 다음 버튼을 누르면 앱 비밀번호 생성 화면이 나옵니다.
+3. 애플리케이션 종류를 아무거나 선택해도 되며 **생성하기** 버튼을 누르면 비밀번호가 생성됩니다.
+
+이 비밀번호는 SMTP 로그인 시 사용할 전용 비밀번호입니다.
+
+<br/><br/>
+
 ### 의존 설정 (build.gradle)
 
-```java
-dependencies {
-	implementation 'org.springframework.boot:spring-boot-starter-security'
-	implementation 'org.springframework.boot:spring-boot-starter-data-jpa'
-	implementation 'org.springframework.boot:spring-boot-starter-jdbc'
-	implementation 'org.springframework.boot:spring-boot-starter-web'
-	compileOnly 'org.projectlombok:lombok'
-	runtimeOnly 'com.oracle.database.jdbc:ojdbc11'
-	annotationProcessor 'org.projectlombok:lombok'
-	providedRuntime 'org.springframework.boot:spring-boot-starter-tomcat'
-	testImplementation 'org.springframework.boot:spring-boot-starter-test'
-	testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
-	implementation 'org.springframework.security:spring-security-taglibs'
+네이버 SMTP를 통해 메일을 전송하려면 Spring Boot 프로젝트에 메일 관련 의존성을 추가해야 합니다.
 
-	// JSP
-	implementation 'jakarta.servlet:jakarta.servlet-api'
-	implementation 'jakarta.servlet.jsp.jstl:jakarta.servlet.jsp.jstl-api'
-	implementation 'org.glassfish.web:jakarta.servlet.jsp.jstl'
-	implementation 'org.apache.tomcat.embed:tomcat-embed-jasper'
-	
-	// 자동 재빌드
-	implementation 'org.springframework.boot:spring-boot-devtools'
-	
-	// Swagger
-	implementation 'org.springdoc:springdoc-openapi-starter-webmvc-ui:2.5.0'
-	
-	// MapStruct
-	annotationProcessor 'org.mapstruct:mapstruct-processor:1.5.3.Final'
-	implementation 'org.mapstruct:mapstruct:1.5.3.Final'
-	
-	// JWT
-	implementation 'org.springframework.boot:spring-boot-starter-oauth2-client'
-	implementation 'org.springframework.boot:spring-boot-starter-data-redis'
-	implementation 'io.jsonwebtoken:jjwt-api:0.12.3'
-	implementation 'io.jsonwebtoken:jjwt-impl:0.12.3'
-	implementation 'io.jsonwebtoken:jjwt-jackson:0.12.3'
-	testImplementation 'org.springframework.security:spring-security-test'
-	
-	// PortOne
-	implementation 'com.github.iamport:iamport-rest-client-java:0.2.23'
-	
-	// Email Send
-	implementation 'org.springframework.boot:spring-boot-starter-mail'
-}
+```java
+implementation 'org.springframework.boot:spring-boot-starter-mail'
 ```
 
-의존성을 설정한 후에는 반드시 우클릭 > Gradle > Refresh Gradle Project를 선택해야 적용됩니다.
+의존성을 설정한 후에는 반드시 **우클릭 > Gradle > Refresh Gradle Project**를 선택해야 정상적으로 적용됩니다.
 
 <br/><br/>
 
 ### application.properties
+
+네이버 메일 전송을 위한 설정입니다.
 
 ```java
 # SMTP
@@ -75,13 +55,14 @@ spring.mail.properties.mail.smtp.ssl.enable=true
 spring.mail.properties.mail.smtp.ssl.trust=smtp.naver.com
 ````
 
-MAIL_USERNAME과 MAIL_PASSWORD는 이메일의 
-
-메일 > 환결설정 > POP3/SMTP 설정 > 애플리케이션 비밀번호 설정하기 에서 패스키를 설정합니다.
+`MAIL_USERNAME` 에는 사용할 네이버 아이디를 입력하고 `MAIL_PASSWORD` 에는 네이버 보안 설정에서 생성한 앱 비밀번호를 입력합니다.<br/>
+해당 변수들은 외부의 노출되지 않도록 주의해야 합니다.
 
 <br/><br/>
 
 ### MailDto.java
+
+메일 전송에 필요한 기본 정보를 담는 DTO 입니다.
 
 ```java
 package com.project.zipmin.dto;
@@ -94,17 +75,19 @@ import lombok.Data;
 @Data
 @JsonNaming(PropertyNamingStrategies.SnakeCaseStrategy.class)
 public class MailDto {
-
 	private String from;
 	private String to;
 	private String subject;
 	private String content;
-	
 }
 ```
 
+<br/><br/>
 
 ### MailService.java
+
+JavaMailSender를 사용해 실제로 이메일을 전송하는 클래스입니다.<br/>
+DTO로 받은 내용을 바탕으로 MimeMessage를 생성하고 SMTP 서버를 통해 메일을 발송합니다.
 
 ```java
 package com.project.zipmin.service;
@@ -152,8 +135,83 @@ public class MailService {
 }
 ```
 
+<br/><br/>
 
+### 비밀번호 재설정 토큰 테이블 정의
 
+비밀번호 재설정을 위한 인증 토큰 정보를 저장하는 테이블입니다.<br/>
+사용자 계정과 연결되며 일정 시간이 지나면 만료되는 방식으로 활용됩니다.
+
+```sql
+CREATE TABLE password_token (
+    id number primary key,
+    token varchar2(64) not null,
+    expires_at date not null,
+    user_id number not null
+);
+alter table password_token
+    add constraint const_password_token_user foreign key(user_id)
+    references users(id) on delete cascade;
+create sequence seq_password_token_id
+    increment by 1
+    start with 1
+    minvalue 1
+    nomaxvalue
+    nocycle
+    nocache;
+commit;
+```
+
+<br/><br/>
+
+### PasswordToken.java
+
+비밀번호 재설정을 위해 발급된 토큰을 관리하는 엔티티입니다.
+
+```java
+package com.project.zipmin.entity;
+
+import java.util.Date;
+
+import jakarta.persistence.Entity;
+import jakarta.persistence.FetchType;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.Id;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.ManyToOne;
+import jakarta.persistence.SequenceGenerator;
+import jakarta.persistence.Table;
+import lombok.AccessLevel;
+import lombok.AllArgsConstructor;
+import lombok.Builder;
+import lombok.Data;
+import lombok.NoArgsConstructor;
+
+@Data
+@AllArgsConstructor
+@NoArgsConstructor(access = AccessLevel.PROTECTED)
+@Builder
+@Entity
+@Table(name = "PASSWORD_TOKEN")
+public class PasswordToken {
+
+	@Id
+	@GeneratedValue(generator = "seq_password_token_id")
+	@SequenceGenerator(name = "seq_password_token_id", sequenceName = "SEQ_PASSWORD_TOKEN_ID", allocationSize = 1)
+	private int id;
+	
+	private String token;
+	private Date expiresAt;
+	
+	// private int userId;
+	@ManyToOne(fetch = FetchType.LAZY)
+	@JoinColumn(name = "USER_ID")
+	private User user;
+	
+}
+```
+
+<br/><br/>
 
 ### UserService.java에서 사용
 
