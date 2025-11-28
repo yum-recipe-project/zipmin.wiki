@@ -19,7 +19,7 @@ PortOne V1 버전을 사용해 사용자의 실제 결제내역을 바탕으로 
 
 ### 의존 설정 (build.gradle)  
 포트원에서 제공하는 함수 및 객체를 사용하기 위해서 PortOne 의존성을 추가한다.  
-```properties
+```java
 dependencies {
 	implementation 'org.springframework.boot:spring-boot-starter-security'
 	implementation 'org.springframework.boot:spring-boot-starter-data-jpa'
