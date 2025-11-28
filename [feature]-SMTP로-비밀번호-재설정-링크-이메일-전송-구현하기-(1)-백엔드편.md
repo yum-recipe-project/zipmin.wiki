@@ -341,6 +341,34 @@ public class PasswordTokenUtil {
 ### UserController.java
 
 ```java
+	// 사용자 이메일 검증
+	@PostMapping("/users/check-email")
+	public ResponseEntity<?> checkEmail(
+			@Parameter(description = "비밀번호 조회 요청 정보") @RequestBody UserReadPasswordRequestDto userRequestDto) {
+		
+		UserReadResponseDto userResponseDto = userService.readUserByUsernameAndEmail(userRequestDto);		
+		
+		return ResponseEntity.status(UserSuccessCode.USER_READ_SUCCESS.getStatus())
+				.body(ApiResponse.success(UserSuccessCode.USER_READ_SUCCESS, userResponseDto));
+	}
+
+	// 비밀번호 토큰 검증
+	@GetMapping("/users/check-token")
+	public ResponseEntity<?> checkToken(@RequestHeader("Authorization") String authorization) {
+		
+		// 토큰 추출
+		if (authorization == null || !authorization.startsWith("Bearer ")) {
+			throw new ApiException(UserErrorCode.USER_TOKEN_MISSING);
+		}
+        String token = authorization.substring(7);
+        
+        userService.checkToken(token);
+		
+        return ResponseEntity.status(UserSuccessCode.USER_VALID_TOKEN.getStatus())
+				.body(ApiResponse.success(UserSuccessCode.USER_VALID_TOKEN, null));
+	}
+
+
 	// 사용자 비밀번호 조회
 	@PostMapping("/users/find-password")
 	public ResponseEntity<?> findPassword(
@@ -351,6 +379,26 @@ public class PasswordTokenUtil {
 		
 		return ResponseEntity.status(UserSuccessCode.USER_READ_PASSWORD_SUCCESS.getStatus())
 				.body(ApiResponse.success(UserSuccessCode.USER_READ_PASSWORD_SUCCESS, null));
+	}
+
+
+	// 사용자 비밀번호 수정
+	@PatchMapping("/users/password")
+	public ResponseEntity<?> changePassword(
+			@RequestHeader("Authorization") String authorization,
+			@Parameter(description = "사용자 비밀번호 수정 요청 정보") @RequestBody UserPasswordUpdateRequestDto userRequestDto) {
+		
+		// 토큰 추출
+		if (authorization == null || !authorization.startsWith("Bearer ")) {
+			throw new ApiException(UserErrorCode.USER_TOKEN_MISSING);
+		}
+		String token = authorization.substring(7);
+		userRequestDto.setToken(token);
+		
+		userService.updatePassword(userRequestDto);
+		
+		return ResponseEntity.status(UserSuccessCode.USER_UPDATE_PASSWORD_SUCCESS.getStatus())
+				.body(ApiResponse.success(UserSuccessCode.USER_UPDATE_PASSWORD_SUCCESS, null));
 	}
 ```
 
@@ -405,8 +453,42 @@ public class PasswordTokenUtil {
 	}
 ```
 
+```java
+	// 사용자 비밀번호 수정
+	public void updatePassword(UserPasswordUpdateRequestDto userDto) {
+		
+		// 토큰 조회
+		PasswordToken token = tokenRepository.findByToken(PasswordTokenUtil.createHashToken(userDto.getToken()))
+				.orElseThrow(() ->  new ApiException(UserErrorCode.USER_TOKEN_INVALID));
+		
+		// 만료 여부 확인
+		if (!token.getExpiresAt().after(new Date())) {
+			throw new ApiException(UserErrorCode.USER_TOKEN_EXPIRED);
+		}
+		
+		// 비밀번호 수정
+		User user = token.getUser();
+		user.setPassword(passwordEncoder.encode(userDto.getPassword()));
+		try {
+			userRepository.save(user);
+		}
+		catch (Exception e) {
+			throw new ApiException(UserErrorCode.USER_UPDATE_FAIL);
+		}
+		
+		// 토큰 만료
+		token.setExpiresAt(new Date());
+		try {
+			tokenRepository.save(token);
+		}
+		catch (Exception e) {
+			throw new ApiException(UserErrorCode.USER_TOKEN_UPDATE_FAIL);
+		}
+		
+	}
+```
 
-
+<br/>
 
 ### UserReadPasswordRequestDto.java
 
@@ -428,5 +510,245 @@ public class UserReadPasswordRequestDto {
 	
 }
 ```
+
+
+
+<br/><br/>
+
+### find-password-result.js
+
+find account 페이지에서 이메일을 정상적으로 검증하고 넘어왔는지 확인
+그리고 만약 그렇다면 find account에서 세션 스토리지에 저장해서 넘겨준 아이디랑 이메일을 기반으로 백엔드 저거 호출함
+
+```java
+/**
+ * 이메일 검증을 확인하는 함수
+ */
+document.addEventListener('DOMContentLoaded', function() {
+	const isEmailChecked = sessionStorage.getItem('emailChecked') === 'true';
+	if (!isEmailChecked) {
+		location.href = '/user/findAccount.do?mode=password';
+		return;
+	}
+});
+
+/**
+ * 사용자의 비밀번호를 찾는 함수
+ */
+document.addEventListener('DOMContentLoaded', function() {
+	
+	// 비밀번호 찾기 폼
+	const form = document.getElementById('sendEmailForm');
+	
+	form.addEventListener('submit', async function(event) {
+		event.preventDefault();
+		
+		try {
+			const data = {
+				username: sessionStorage.getItem('username-email').split('-')[0],
+				email: sessionStorage.getItem('username-email').split('-')[1]
+			}
+			
+			const response = await fetch('/users/find-password', {
+				method: 'POST',
+				headers: getAuthHeaders(),
+				body: JSON.stringify(data)
+			});
+			
+			const result = await response.json();
+			
+			if (result.code === 'USER_READ_PASSWORD_SUCCESS') {
+				alert('이메일로 비밀번호 변경 링크가 전송되었습니다.');
+			}
+			else if (result.code === 'USER_SEND_EMAIL_FAIL') {
+				alertDanger('이메일 전송에 실패했습니다.');
+			}
+			else if (result.code === 'USER_INVALID_INPUT') {
+				alertDanger('입력값이 유효하지 않습니다.');
+			}
+			else if (result.code === 'USER_NOT_FOUND') {
+				alertDanger('해당 사용자를 찾을 수 없습니다.');
+			}
+			else if (result.code === 'INTERNAL_SERVER_ERROR') {
+				alertDanger('서버 내부에서 오류가 발생했습니다.');
+			}
+		}
+		catch(error) {
+			console.log(error);
+		}
+	});
+});
+```
+
+
+
+
+### reset-password.js
+
+```js
+/**
+ * 비밀번호 초기화 토큰을 검증하는 함수
+ */
+document.addEventListener('DOMContentLoaded', async function() {
+	
+	// 토큰 검증
+	try {
+		const token = new URLSearchParams(window.location.search).get('key');
+		
+		const response = await fetch(`/users/check-token`, {
+			method: 'GET',
+			headers: {
+				'Content-Type': 'application/json',
+				'Authorization': `Bearer ${token}`
+			}
+		});
+		
+		const result = await response.json();
+		
+		if (result.code === 'USER_VALID_TOKEN') {
+			return;
+		}
+		else if (result.code === 'USER_TOKEN_MISSING') {
+			location.href = '/user/passwordTokenExpired.do';
+		}
+		else if (result.code === 'USER_TOKEN_INVALID') {
+			location.href = '/user/passwordTokenExpired.do';
+		}
+		else if (result.code === 'USER_TOKEN_EXPIRED') {
+			location.href = '/user/passwordTokenExpired.do';
+		}
+		else if (result.code === 'INTERNAL_SERVER_ERROR') {
+			alert('서버 내부에서 오류가 발생했습니다.');
+			location.href = '/';
+		}
+	}
+	catch(error) {
+		console.log(error);
+	}
+	
+});
+
+
+
+
+
+/**
+ * 폼값을 실시간으로 검증하는 함수
+ */
+document.addEventListener('DOMContentLoaded', function() {
+	
+	// 비밀번호 초기화 폼
+	const form = document.getElementById('resetPasswordForm');
+	
+	// 새 비밀번호 실시간 검사
+	form.newPassword.addEventListener('blur', function() {
+		const isNewPasswordEmpty = this.value.trim() === '';
+		this.classList.toggle('danger', isNewPasswordEmpty);
+		document.querySelector('.new_password_field p').style.display = isNewPasswordEmpty ? 'block' : 'none';
+	});
+	
+	// 비밀번호 확인 실시간 검사
+	form.checkPassword.addEventListener('blur', function() {
+		const isCheckPasswordEmpty = this.value.trim() === '';
+		this.classList.toggle('danger', isCheckPasswordEmpty);
+		document.querySelector('.check_password_field p:nth-of-type(1)').style.display = isCheckPasswordEmpty ? 'block' : 'none';
+		if (document.querySelector('.check_password_field p:nth-of-type(2)').style.display === 'block') {
+			form.newPassword.classList.remove('danger');
+			document.querySelector('.check_password_field p:nth-of-type(2)').style.display = 'none';
+		} 
+	});
+	
+});
+
+
+
+
+
+/**
+ * 비밀번호를 초기화하는 함수
+ */
+document.addEventListener('DOMContentLoaded', function() {
+	
+	// 비밀번호 초기화 폼
+	const form = document.getElementById('resetPasswordForm');
+	form.addEventListener('submit', async function(event) {
+		event.preventDefault();
+		let isValid = true;
+		
+		if (form.checkPassword.value.trim() === '') {
+			form.checkPassword.classList.add('danger');
+			document.querySelector('.check_password_field p:nth-of-type(1)').style.display = 'block';
+			form.checkPassword.focus();
+			isValid = false;
+		}
+
+		if (form.newPassword.value.trim() === '') {
+			form.newPassword.classList.add('danger');
+			document.querySelector('.new_password_field p').style.display = 'block';
+			form.newPassword.focus();
+			isValid = false;
+		}
+		
+		if (form.newPassword.value.trim() !== form.checkPassword.value.trim()) {
+			form.newPassword.classList.add('danger');
+			form.checkPassword.classList.add('danger');
+			document.querySelector('.check_password_field p:nth-of-type(2)').style.display = 'block';
+			isValid = false;
+		}
+		
+		// 비밀번호 변경
+		if (isValid) {
+			try {
+				const token = new URLSearchParams(window.location.search).get('key');
+				
+				const data = {
+					password: form.newPassword.value.trim()
+				}
+				
+				const response = await fetch(`/users/password`, {
+					method: 'PATCH',
+					headers: {
+						'Content-Type': 'application/json',
+						'Authorization': `Bearer ${token}`
+					},
+					body: JSON.stringify(data)
+				});
+				
+				const result = await response.json();
+				
+				if (result.code === 'USER_UPDATE_PASSWORD_SUCCESS') {
+					alert('비밀번호가 성공적으로 변경되었습니다.');
+					location.href = '/user/login.do';
+				}
+				else if (result.code === 'USER_TOKEN_MISSING') {
+					location.href = '/user/passwordTokenExpired.do';
+				}
+				else if (result.code === 'USER_TOKEN_INVALID') {
+					location.href = '/user/passwordTokenExpired.do';
+				}
+				else if (result.code === 'USER_TOKEN_EXPIRED') {
+					location.href = '/user/passwordTokenExpired.do';
+				}
+				else if (result.code === 'USER_UPDATE_FAIL') {
+					alertDanger('비밀번호 변경에 실패했습니다.');
+				}
+				else if (result.code === 'USER_TOKEN_UPDATE_FAIL') {
+					alertDanger('비밀번호 변경에 실패했습니다.');
+				}
+				else if (result.code === 'INTERNAL_SERVER_ERROR') {
+					alert('서버 내부에서 오류가 발생했습니다.');
+					location.href = '/';
+				}
+			}
+			catch (error) {
+				console.log(error);
+			}
+		}
+	});
+	
+});
+```
+
+
 
 토큰 검사하는 것도 추가해야함
