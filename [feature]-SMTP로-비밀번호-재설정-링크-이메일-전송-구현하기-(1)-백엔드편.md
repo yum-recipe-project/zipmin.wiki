@@ -55,8 +55,7 @@ spring.mail.properties.mail.smtp.ssl.enable=true
 spring.mail.properties.mail.smtp.ssl.trust=smtp.naver.com
 ````
 
-`MAIL_USERNAME` 에는 사용할 네이버 아이디를 입력하고 `MAIL_PASSWORD` 에는 네이버 보안 설정에서 생성한 앱 비밀번호를 입력합니다.<br/>
-해당 변수들은 외부의 노출되지 않도록 주의해야 합니다.
+`MAIL_USERNAME` 에는 사용할 네이버 아이디를 입력하고 `MAIL_PASSWORD` 에는 네이버 보안 설정에서 생성한 앱 비밀번호를 입력합니다. 해당 변수들은 외부의 노출되지 않도록 주의해야 합니다.
 
 <br/><br/>
 
@@ -86,8 +85,7 @@ public class MailDto {
 
 ### MailService.java
 
-JavaMailSender를 사용해 실제로 이메일을 전송하는 클래스입니다.<br/>
-DTO로 받은 내용을 바탕으로 MimeMessage를 생성하고 SMTP 서버를 통해 메일을 발송합니다.
+JavaMailSender를 사용해 실제로 이메일을 전송하는 클래스입니다. DTO로 받은 내용을 바탕으로 MimeMessage를 생성하고 SMTP 서버를 통해 메일을 발송합니다.
 
 ```java
 package com.project.zipmin.service;
@@ -139,8 +137,7 @@ public class MailService {
 
 ### 비밀번호 재설정 토큰 테이블 정의
 
-비밀번호 재설정을 위한 인증 토큰 정보를 저장하는 테이블입니다.<br/>
-사용자 계정과 연결되며 일정 시간이 지나면 만료되는 방식으로 활용됩니다.
+비밀번호 재설정을 위한 인증 토큰 정보를 저장하는 테이블입니다. 사용자 계정과 연결되며 일정 시간이 지나면 만료되는 방식으로 활용됩니다.
 
 ```sql
 CREATE TABLE password_token (
@@ -213,7 +210,153 @@ public class PasswordToken {
 
 <br/><br/>
 
-### UserService.java에서 사용
+### PasswordTokenDTO.java
+
+```java
+package com.project.zipmin.dto;
+
+import java.util.Date;
+
+import com.fasterxml.jackson.databind.PropertyNamingStrategies;
+import com.fasterxml.jackson.databind.annotation.JsonNaming;
+
+import lombok.Data;
+
+@Data
+@JsonNaming(PropertyNamingStrategies.SnakeCaseStrategy.class)
+public class PasswordTokenDto {
+	
+	private int id;
+	private String token;
+	private Date expiresAt;
+	private int userId;
+	
+}
+```
+
+<br/><br/>
+
+### PasswordTokenMapper.java
+
+```java
+package com.project.zipmin.mapper;
+
+import org.mapstruct.Mapper;
+import org.mapstruct.Mapping;
+
+import com.project.zipmin.dto.ChompCreateRequestDto;
+import com.project.zipmin.dto.ChompCreateResponseDto;
+import com.project.zipmin.dto.ChompReadResponseDto;
+import com.project.zipmin.dto.EventCreateRequestDto;
+import com.project.zipmin.dto.EventCreateResponseDto;
+import com.project.zipmin.dto.EventReadResponseDto;
+import com.project.zipmin.dto.EventUpdateRequestDto;
+import com.project.zipmin.dto.EventUpdateResponseDto;
+import com.project.zipmin.dto.MegazineCreateRequestDto;
+import com.project.zipmin.dto.MegazineCreateResponseDto;
+import com.project.zipmin.dto.MegazineReadResponseDto;
+import com.project.zipmin.dto.MegazineUpdateResponseDto;
+import com.project.zipmin.dto.PasswordTokenDto;
+import com.project.zipmin.dto.VoteCreateRequestDto;
+import com.project.zipmin.dto.VoteCreateResponseDto;
+import com.project.zipmin.dto.VoteReadResponseDto;
+import com.project.zipmin.dto.VoteUpdateRequestDto;
+import com.project.zipmin.dto.VoteUpdateResponseDto;
+import com.project.zipmin.entity.Chomp;
+import com.project.zipmin.entity.PasswordToken;
+
+@Mapper(componentModel = "spring")
+public interface PasswordTokenMapper {
+	
+	@Mapping(target = "user.id", source = "userId")
+	PasswordToken toEntity(PasswordTokenDto tokenDto);
+	
+	@Mapping(target = "userId", source = "user.id")
+	PasswordTokenDto toDto(PasswordToken token);
+	
+}
+```
+
+<br/><br/>
+
+### PasswordTokenRespository.java
+
+```java
+package com.project.zipmin.repository;
+
+import com.project.zipmin.entity.PasswordToken;
+
+import java.util.Optional;
+
+import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.stereotype.Repository;
+
+@Repository
+public interface PasswordTokenRepository extends JpaRepository<PasswordToken, Integer> {
+	Optional<PasswordToken> findByToken(String token);
+}
+```
+
+<br/><br/>
+
+### PasswordTokenUtil.java
+
+```java
+package com.project.zipmin.util;
+
+import java.nio.charset.StandardCharsets;
+import java.security.MessageDigest;
+import java.security.NoSuchAlgorithmException;
+import java.security.SecureRandom;
+import java.util.Base64;
+
+public class PasswordTokenUtil {
+	
+	private static final SecureRandom RANDOM = new SecureRandom();
+	
+	public static String createRawToken() {
+		byte[] bytes = new byte[32];
+		RANDOM.nextBytes(bytes);
+		return Base64.getUrlEncoder().withoutPadding().encodeToString(bytes);
+	}
+	
+	public static String createHashToken(String raw) {
+		MessageDigest md = null;
+		try {
+			md = MessageDigest.getInstance("SHA-256");
+		} catch (NoSuchAlgorithmException e) {
+			e.printStackTrace();
+		}
+		byte[] digest = md.digest(raw.getBytes(StandardCharsets.UTF_8));
+		StringBuilder sb = new StringBuilder();
+		for (byte b : digest) sb.append(String.format("%02x", b));
+		return sb.toString();
+	}
+
+}
+```
+
+<br/><br/>
+
+### UserController.java
+
+```java
+	// 사용자 비밀번호 조회
+	@PostMapping("/users/find-password")
+	public ResponseEntity<?> findPassword(
+			@Parameter(description = "비밀번호 조회 요청 정보") @RequestBody UserReadPasswordRequestDto userDto) {
+		
+		// 비밀번호 조회
+		userService.findPassword(userDto);
+		
+		return ResponseEntity.status(UserSuccessCode.USER_READ_PASSWORD_SUCCESS.getStatus())
+				.body(ApiResponse.success(UserSuccessCode.USER_READ_PASSWORD_SUCCESS, null));
+	}
+```
+
+<br/><br/>
+
+### UserService.java
 
 ```java
 	// 비밀번호 찾기
@@ -265,5 +408,25 @@ public class PasswordToken {
 
 
 
+### UserReadPasswordRequestDto.java
 
+```java
+package com.project.zipmin.dto;
 
+import com.fasterxml.jackson.databind.PropertyNamingStrategies;
+import com.fasterxml.jackson.databind.annotation.JsonNaming;
+
+import jakarta.validation.constraints.NotBlank;
+import lombok.Data;
+
+@Data
+@JsonNaming(PropertyNamingStrategies.SnakeCaseStrategy.class)
+public class UserReadPasswordRequestDto {
+	
+	private String username;
+	private String email;
+	
+}
+```
+
+토큰 검사하는 것도 추가해야함
