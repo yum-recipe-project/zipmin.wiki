@@ -19,39 +19,7 @@ PortOne V1 버전을 사용해 사용자의 실제 결제내역을 바탕으로 
 
 ### 의존 설정 (build.gradle)  
 포트원에서 제공하는 함수 및 객체를 사용하기 위해서 PortOne 의존성을 추가한다.  
-```jsx
-plugins {
-	id 'java'
-	id 'war'
-	id 'eclipse'
-	id 'org.springframework.boot' version '3.3.1'
-	id 'io.spring.dependency-management' version '1.1.7'
-}
-
-group = 'com.edu'
-version = '0.0.1-SNAPSHOT'
-
-java {
-	toolchain {
-		languageVersion = JavaLanguageVersion.of(21)
-	}
-}
-
-configurations {
-	compileOnly {
-		extendsFrom annotationProcessor
-	}
-}
-
-repositories {
-	mavenCentral()
-	maven { url 'https://jitpack.io' }
-}
-
-eclipse.wtp.facet {
-    facet name: 'jst.web', version: '5.0'
-}
-
+```properties
 dependencies {
 	implementation 'org.springframework.boot:spring-boot-starter-security'
 	implementation 'org.springframework.boot:spring-boot-starter-data-jpa'
@@ -65,18 +33,23 @@ dependencies {
 	testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
 	implementation 'org.springframework.security:spring-security-taglibs'
 
+	// JSP
 	implementation 'jakarta.servlet:jakarta.servlet-api'
 	implementation 'jakarta.servlet.jsp.jstl:jakarta.servlet.jsp.jstl-api'
 	implementation 'org.glassfish.web:jakarta.servlet.jsp.jstl'
 	implementation 'org.apache.tomcat.embed:tomcat-embed-jasper'
-	
+
+	// 자동 재빌드
 	implementation 'org.springframework.boot:spring-boot-devtools'
 	
+	// Swagger
 	implementation 'org.springdoc:springdoc-openapi-starter-webmvc-ui:2.5.0'
-	
-  annotationProcessor 'org.mapstruct:mapstruct-processor:1.5.3.Final'
+
+        // MapStruct
+        annotationProcessor 'org.mapstruct:mapstruct-processor:1.5.3.Final'
 	implementation 'org.mapstruct:mapstruct:1.5.3.Final'
 	
+	// JWT
 	implementation 'org.springframework.boot:spring-boot-starter-oauth2-client'
 	implementation 'org.springframework.boot:spring-boot-starter-data-redis'
 	implementation 'io.jsonwebtoken:jjwt-api:0.12.3'
@@ -87,6 +60,7 @@ dependencies {
 	// PortOne
 	implementation 'com.github.iamport:iamport-rest-client-java:0.2.23'
 	
+	// SMTP
 	implementation 'org.springframework.boot:spring-boot-starter-mail'
 }
 
