@@ -1,7 +1,3 @@
-https://github.com/user-attachments/assets/e918010c-c6eb-4059-880f-9e0af07b1707
-
-<br/><br/>
-
 ### 개요
 
 PortOne V1 버전을 사용해 사용자의 실제 결제내역을 바탕으로 사이트 내 포인트 충전기능을 구현했다.
