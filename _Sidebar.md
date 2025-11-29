@@ -70,6 +70,6 @@
 
 ### Appendix
 
-* References
+* [References](https://github.com/yum-recipe-project/zipmin/wiki/%5Bappendix%5D-References)
 * Version History
 * [Retrospective](https://github.com/yum-recipe-project/zipmin/wiki/%5Bappendix%5D-%EC%A0%95%ED%95%98%EB%A6%BC%EC%9D%98-%ED%9A%8C%EA%B3%A0)
