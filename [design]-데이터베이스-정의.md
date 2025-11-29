@@ -112,21 +112,26 @@
 
 ### FRIDGE_MEMO 테이블
 
-* **테이블명** :
+* **테이블명** : FRIDGE_MEMO
 * **설명** : 
-* **작성일** : 2025.03.03
-* **작성자** : 정하림
+* **작성일** :
+* **작성자** : 부다영
 
 | No | Column Name | Data Type | NN | Key | Default | Description |
 |:--:|--|--|:--:|:--:|:--:|--|
 | 1 | id | number | Y | P | | 일련번호 |
-| 2 |  | varchar2() |  | | | |
+| 2 | name | varchar2(50) | Y | | | |
+| 3 | amount | number | N | | | |
+| 4 | unit | varchar2(30) | N | | | |
+| 5 | note | varchar2(300) | N | | | |
+| 6 | user_id | number | Y | F | | |
+> 
 
 <br/><br/>
 
 ### RECIPE 테이블
 
-* **테이블명** :
+* **테이블명** : RECIPE
 * **설명** : 
 * **작성일** : 2025.03.03
 * **작성자** : 정하림
@@ -134,8 +139,17 @@
 | No | Column Name | Data Type | NN | Key | Default | Description |
 |:--:|--|--|:--:|:--:|:--:|--|
 | 1 | id | number | Y | P | | 일련번호 |
-| 2 |  | varchar2() |  | | | |
-
+| 2 | image | varchar2(50) | Y | | | |
+| 3 | title | varchar2(200) | Y | | | |
+| 4 | introduce | varchar2(300) | Y | | | |
+| 5 | postdate | date | Y | | sysdate | |
+| 6 | cooklevel | varchar2(30) | Y | | | |
+| 7 | cooktime | varchar2(30) | Y | | | |
+| 8 | spicy | varchar2(30) | Y | | | |
+| 9 | portion | varchar2(30) | Y | | | |
+| 10 | tip | varchar2(300) | N | | | |
+| 11 | user_id | number | Y | | | |
+>
 
 <br/><br/>
 
@@ -143,13 +157,15 @@
 
 * **테이블명** :
 * **설명** : 
-* **작성일** : 2025.03.03
+* **작성일** : 
 * **작성자** : 정하림
 
 | No | Column Name | Data Type | NN | Key | Default | Description |
 |:--:|--|--|:--:|:--:|:--:|--|
-| 1 | id | number | Y | P | | 일련번호 |
-| 2 |  | varchar2() |  | | | |
+| 1 | id | number | Y | P | | |
+| 2 | type | varchar2(15) | Y | | | |
+| 3 | tag | varchar2(50) | Y | | | |
+| 4 | recipe_id | number | Y | | | |
 
 
 <br/><br/>
@@ -163,8 +179,12 @@
 
 | No | Column Name | Data Type | NN | Key | Default | Description |
 |:--:|--|--|:--:|:--:|:--:|--|
-| 1 | id | number | Y | P | | 일련번호 |
-| 2 |  | varchar2() |  | | | |
+| 1 | id | number | Y | P | | |
+| 2 | name | varchar2(50) | Y | | | |
+| 3 | amount | number | Y | | | |
+| 4 | unit | varchar2(30) | Y | | | |
+| 5 | note | varchar2(300) | N | | | |
+| 6 | recipe_id | number | Y | | | |
 
 
 <br/><br/>
@@ -178,9 +198,10 @@
 
 | No | Column Name | Data Type | NN | Key | Default | Description |
 |:--:|--|--|:--:|:--:|:--:|--|
-| 1 | id | number | Y | P | | 일련번호 |
-| 2 |  | varchar2() |  | | | |
-
+| 1 | id | number | Y | P | | |
+| 2 | image | varchar2(100) | N | | | |
+| 3 | content | varchar2(500) | Y | | | |
+| 4 | recipe_id | number | N | | | |    id number primary key,
 
 <br/><br/>
 
@@ -193,8 +214,13 @@
 
 | No | Column Name | Data Type | NN | Key | Default | Description |
 |:--:|--|--|:--:|:--:|:--:|--|
-| 1 | id | number | Y | P | | 일련번호 |
-| 2 |  | varchar2() |  | | | |
+| 1 | id | number | Y | P | | |
+| 2 | title | varchar2(300) | Y | | | |
+| 3 | subtitle | varchar2(300) | Y | | | |
+| 4 | category | varchar2(100) | Y | | | |
+| 5 | postdate | date | Y | | sysdate | |
+| 6 | content | varchar2(1000) | Y | | | |
+| 7 | user_id | number | Y | | | |
 
 
 <br/><br/>
@@ -208,8 +234,14 @@
 
 | No | Column Name | Data Type | NN | Key | Default | Description |
 |:--:|--|--|:--:|:--:|:--:|--|
-| 1 | id | number | Y | P | | 일련번호 |
-| 2 |  | varchar2() |  | | | |
+| 1 | id | number | Y | P | | |
+| 2 | title | varchar2(100) | Y | | | |
+| 3 | opendate | date | N | | | |
+| 4 | closedate | date | Y | | | |
+| 5 | content | varchar2(1000) | N | | | |
+| 6 | image | varchar2(500) | N | | | |
+| 7 | category | varchar2(30) | Y | | | |
+| 8 | user_id | number | Y | | | |
 
 
 <br/><br/>
@@ -223,9 +255,9 @@
 
 | No | Column Name | Data Type | NN | Key | Default | Description |
 |:--:|--|--|:--:|:--:|:--:|--|
-| 1 | id | number | Y | P | | 일련번호 |
-| 2 |  | varchar2() |  | | | |
-
+| 1 | id | number | Y | P | | |
+| 2 | choice | varchar2(100) | Y | | | |
+| 3 | chomp_id | number | Y | | | |
 
 <br/><br/>
 
@@ -238,8 +270,10 @@
 
 | No | Column Name | Data Type | NN | Key | Default | Description |
 |:--:|--|--|:--:|:--:|:--:|--|
-| 1 | id | number | Y | P | | 일련번호 |
-| 2 |  | varchar2() |  | | | |
+| 1 | id | number | Y | P | | |
+| 2 | chomp_id | number | Y | | | |
+| 3 | user_id | number | N | | | |
+| 4 | choice_id | number | Y | | | |
 
 
 <br/><br/>
@@ -253,9 +287,13 @@
 
 | No | Column Name | Data Type | NN | Key | Default | Description |
 |:--:|--|--|:--:|:--:|:--:|--|
-| 1 | id | number | Y | P | | 일련번호 |
-| 2 |  | varchar2() |  | | | |
-
+| 1 | id | number | Y | P | | |
+| 2 | comm_id | number | N | | | |
+| 3 | postdate | date | Y | | sysdate | |
+| 4 | content | varchar2(2000) | Y | | | |
+| 5 | tablename | varchar2(100) | Y | | | |
+| 6 | recodenum | number | Y | | | |
+| 7 | user_id | number | Y | | | |
 
 <br/><br/>
 
@@ -268,9 +306,12 @@
 
 | No | Column Name | Data Type | NN | Key | Default | Description |
 |:--:|--|--|:--:|:--:|:--:|--|
-| 1 | id | number | Y | P | | 일련번호 |
-| 2 |  | varchar2() |  | | | |
-
+| 1 | id | number | Y | P | | |
+| 2 | postdate | date | Y | | sysdate | |
+| 3 | score | number | Y | | | |
+| 4 | content | varchar2(2000) | Y | | | |
+| 5 | recipe_id | number | Y | | | |
+| 6 | user_id | number | Y | | | |
 
 <br/><br/>
 
@@ -283,9 +324,10 @@
 
 | No | Column Name | Data Type | NN | Key | Default | Description |
 |:--:|--|--|:--:|:--:|:--:|--|
-| 1 | id | number | Y | P | | 일련번호 |
-| 2 |  | varchar2() |  | | | |
-
+| 1 | id | number | Y | P | | |
+| 2 | user_id | number | N | | | |
+| 3 | tablename | varchar2(15) | Y | | | |
+| 4 | recodenum | number | Y | | | |
 
 <br/><br/>
 
@@ -298,8 +340,11 @@
 
 | No | Column Name | Data Type | NN | Key | Default | Description |
 |:--:|--|--|:--:|:--:|:--:|--|
-| 1 | id | number | Y | P | | 일련번호 |
-| 2 |  | varchar2() |  | | | |
+| 1 | id | number | Y | P | | |
+| 2 | user_id | number | N | | | |
+| 3 | tablename | varchar2(15) | Y | | | |
+| 4 | recodenum | number | Y | | | |
+| 5 | reason | varchar2(50) | Y | | | |
 
 
 <br/><br/>
@@ -313,8 +358,21 @@
 
 | No | Column Name | Data Type | NN | Key | Default | Description |
 |:--:|--|--|:--:|:--:|:--:|--|
-| 1 | id | number | Y | P | | 일련번호 |
-| 2 |  | varchar2() |  | | | |
+| 1 | id | number | Y | P | | |
+| 2 | title | varchar2(200) | Y | | | |
+| 3 | category | varchar2(50) | Y | | | |
+| 4 | image | varchar2(200) | Y | | | |
+| 5 | introduce | varchar2(1000) | Y | | | |
+| 6 | place | varchar2(100) | Y | | | |
+| 7 | postdate | date | Y | | sysdate | |
+| 8 | eventdate | date | Y | | | |
+| 9 | starttime | date | Y | | | |
+| 10 | endtime | date | Y | | | |
+| 11 | noticedate | date | Y | | | |
+| 12 | headcount | number | Y | | | |
+| 13 | need | varchar2(200) | Y | | | |
+| 14 | approval | number | N | | 0 | |
+| 15 | user_id | number | Y | | | |
 
 
 <br/><br/>
@@ -328,8 +386,9 @@
 
 | No | Column Name | Data Type | NN | Key | Default | Description |
 |:--:|--|--|:--:|:--:|:--:|--|
-| 1 | id | number | Y | P | | 일련번호 |
-| 2 |  | varchar2() |  | | | |
+| 1 | id | number | Y | P | | |
+| 2 | content | varchar2(100) | Y | | | |
+| 3 | class_id | number | Y | | | |
 
 
 <br/><br/>
@@ -343,9 +402,11 @@
 
 | No | Column Name | Data Type | NN | Key | Default | Description |
 |:--:|--|--|:--:|:--:|:--:|--|
-| 1 | id | number | Y | P | | 일련번호 |
-| 2 |  | varchar2() |  | | | |
-
+| 1 | id | number | Y | P | | |
+| 2 | image | varchar2(300) | Y | | | |
+| 3 | name | varchar2(30) | Y | | | |
+| 4 | career | varchar2(100) | Y | | | |
+| 5 | class_id | number | Y | | | |
 
 <br/><br/>
 
@@ -358,8 +419,11 @@
 
 | No | Column Name | Data Type | NN | Key | Default | Description |
 |:--:|--|--|:--:|:--:|:--:|--|
-| 1 | id | number | Y | P | | 일련번호 |
-| 2 |  | varchar2() |  | | | |
+| 1 | id | number | Y | P | | |
+| 2 | starttime | date | Y | | | |
+| 3 | endtime | date | Y | | | |
+| 4 | title | varchar2(100) | N | | | |
+| 5 | class_id | number | Y | | | |
 
 
 <br/><br/>
@@ -373,8 +437,14 @@
 
 | No | Column Name | Data Type | NN | Key | Default | Description |
 |:--:|--|--|:--:|:--:|:--:|--|
-| 1 | id | number | Y | P | | 일련번호 |
-| 2 |  | varchar2() |  | | | |
+| 1 | id | number | Y | P | | |
+| 2 | applydate | date | N | | sysdate | |
+| 3 | reason | varchar2(1000) | Y | | | |
+| 4 | question | varchar2(1000) | N | | | |
+| 5 | selected | number(1) | N | | 2 | |
+| 6 | attend | number(1) | N | | 2 | |
+| 7 | user_id | number | Y | | | |
+| 8 | class_id | number | Y | | | |
 
 
 <br/><br/>
@@ -388,8 +458,13 @@
 
 | No | Column Name | Data Type | NN | Key | Default | Description |
 |:--:|--|--|:--:|:--:|:--:|--|
-| 1 | id | number | Y | P | | 일련번호 |
-| 2 |  | varchar2() |  | | | |
+| 1 | id | number | Y | P | | |
+| 2 | funder_id | number | N | | | |
+| 3 | fundee_id | number | N | | | |
+| 4 | recipe_id | number | N | | | |
+| 5 | point | number | Y | | | |
+| 6 | funddate | date | Y | | sysdate | |
+| 7 | status | number | Y | | 0 | |
 
 
 <br/><br/>
@@ -402,6 +477,13 @@
 * **작성자** : 정하림
 
 | No | Column Name | Data Type | NN | Key | Default | Description |
+| No | Column Name | Data Type | NN | Key | Default | Description |
 |:--:|--|--|:--:|:--:|:--:|--|
-| 1 | id | number | Y | P | | 일련번호 |
-| 2 |  | varchar2() |  | | | |
+| 1 | id | number | Y | P | | |
+| 2 | user_id | number | Y | | | |
+| 3 | account_id | number | Y | | | |
+| 4 | request_point | number | Y | | | |
+| 5 | request_date | date | Y | | sysdate | |
+| 6 | status | number | Y | | 0 | |
+| 7 | complete_date | date | N | | | |
+| 8 | admin_id | number | N | | | |
