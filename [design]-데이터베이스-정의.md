@@ -71,14 +71,15 @@
 | 2 | token | varchar2(64) | Y | | | 토큰 |
 | 3 | expires_at | date | Y | | | 만료일 |
 | 4 | user_id | number | Y | F | | 사용자 (USERS 테이블 참조) |
-> • USERS 테이블의 레코드 삭제 시 해당 레코드를 참조하고 있는 PASSWORD_TOKEN 테이블의 레코드가 모두 삭제된다.
+
+> **비고**&nbsp;&nbsp;USERS 테이블의 레코드 삭제 시 해당 레코드를 참조하고 있는 PASSWORD_TOKEN 테이블의 레코드가 모두 삭제된다.
 
 <br/><br/>
 
-### FRIDGE 테이블 =
+### FRIDGE 테이블
 
 * **테이블명** : FRIDGE
-* **설명** :
+* **설명** : 냉장고 재료 정보를 저장한 테이블
 * **작성일** : 2025.03.03
 * **작성자** : 정하림
 
@@ -91,14 +92,14 @@
 | 5 | zone | varchar2(300) | Y | | | 보관 장소 |
 | 6 | user_id | number | Y | F | | 사용자 (USERS 테이블 참조) |
 
-> • USERS 테이블의 레코드 삭제 시 해당 레코드를 참조하고 있는 FRIDGE 테이블의 레코드가 모두 삭제된다.
+> **비고**&nbsp;&nbsp;USERS 테이블의 레코드 삭제 시 해당 레코드를 참조하고 있는 FRIDGE 테이블의 레코드가 모두 삭제된다.
 
 <br/><br/>
 
-### USER_FRIDGE 테이블 =
+### USER_FRIDGE 테이블
 
 * **테이블명** : USER_FRIDGE
-* **설명** : 
+* **설명** : 일반 사용자가 냉장고에 등록한 재료 정보를 저장한 테이블
 * **작성일** : 2025.03.03
 * **작성자** : 정하림
 
@@ -111,11 +112,12 @@
 | 5 | fridge_id | number | Y | F | | 냉장고 (FRIDGE 테이블 참조) |
 | 6 | user_id | number | Y | F | | 사용자 (USERS 테이블 참조) |
 
-> 
+> **비고**&nbsp;&nbsp;FRIDGE 테이블의 레코드 삭제 시 해당 레코드를 참조하고 있는 USER_FRIDGE 테이블의 레코드가 모두 삭제된다.<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;USERS 테이블의 레코드 삭제 시 해당 레코드를 참조하고 있는 USER_FRIDGE 테이블의 레코드가 모두 삭제된다.
 
 <br/><br/>
 
-### FRIDGE_MEMO 테이블 =
+### FRIDGE_MEMO 테이블
 
 * **테이블명** : FRIDGE_MEMO
 * **설명** : 
@@ -125,13 +127,13 @@
 | No | Column Name | Data Type | NN | Key | Default | Description |
 |:--:|--|--|:--:|:--:|:--:|--|
 | 1 | id | number | Y | P | | 일련번호 |
-| 2 | name | varchar2(50) | Y | | | |
-| 3 | amount | number | N | | | |
-| 4 | unit | varchar2(30) | N | | | |
-| 5 | note | varchar2(300) | N | | | |
-| 6 | user_id | number | Y | F | | |
+| 2 | name | varchar2(50) | Y | | | 이름 |
+| 3 | amount | number | N | | | 양 |
+| 4 | unit | varchar2(30) | N | | | 단위 |
+| 5 | note | varchar2(300) | N | | | 비고 |
+| 6 | user_id | number | Y | F | | 사용자 (USERS 테이블 참조) |
 
-> 
+> **비고**&nbsp;&nbsp;USERS 테이블의 레코드 삭제 시 해당 레코드를 참조하고 있는 FRIDGE_MEMO 테이블의 레코드가 모두 삭제된다.
 
 <br/><br/>
 
@@ -157,7 +159,9 @@
 | 11 | user_id | number | Y | F | | 작성자 (USERS 테이블 참조) |
 
 > **비고**&nbsp;&nbsp;USERS 테이블의 레코드 삭제 시 해당 레코드를 참조하고 있는 RECIPE 테이블의 레코드가 모두 삭제된다.<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;좋아요 수와 댓글 수와 댓글 수는 별도의 컬럼을 생성하지 않고 LIKES 테이블과 COMMENT 테이블과 REVIEW 테이블에서 알아낸다.
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;좋아요 수는 별도의 컬럼을 생성하지 않고 LIKES 테이블에서 알아낸다.<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;댓글 수는 별도의 컬럼을 생성하지 않고 COMMENT 테이블에서 알아낸다.<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;리뷰 수는 별도의 컬럼을 생성하지 않고 REVIEW 테이블에서 알아낸다.
 
 <br/><br/>
 
@@ -379,103 +383,110 @@
 
 <br/><br/>
 
-### CLASSES 테이블 =
+### CLASSES 테이블
 
-* **테이블명** :
-* **설명** : 
+* **테이블명** : CLASSES
+* **설명** : 쿠킹클래스의 기본 정보를 저장하는 테이블
 * **작성일** : 2025.03.03
 * **작성자** : 정하림
 
 | No | Column Name | Data Type | NN | Key | Default | Description |
 |:--:|--|--|:--:|:--:|:--:|--|
-| 1 | id | number | Y | P | | |
-| 2 | title | varchar2(200) | Y | | | |
-| 3 | category | varchar2(50) | Y | | | |
-| 4 | image | varchar2(200) | Y | | | |
-| 5 | introduce | varchar2(1000) | Y | | | |
-| 6 | place | varchar2(100) | Y | | | |
-| 7 | postdate | date | Y | | sysdate | |
-| 8 | eventdate | date | Y | | | |
-| 9 | starttime | date | Y | | | |
-| 10 | endtime | date | Y | | | |
-| 11 | noticedate | date | Y | | | |
-| 12 | headcount | number | Y | | | |
-| 13 | need | varchar2(200) | Y | | | |
-| 14 | approval | number | N | | 0 | |
-| 15 | user_id | number | Y | | | |
+| 1 | id | number | Y | P | | 일련번호 |
+| 2 | title | varchar2(200) | Y | | | 제목 |
+| 3 | category | varchar2(50) | Y | | | 카테고리 |
+| 4 | image | varchar2(200) | Y | | | 이미지 |
+| 5 | introduce | varchar2(1000) | Y | | | 소개 |
+| 6 | place | varchar2(100) | Y | | | 장소 |
+| 7 | postdate | date | Y | | sysdate | 작성일 |
+| 8 | eventdate | date | Y | | | 행사일 |
+| 9 | starttime | date | Y | | | 시작 시간 |
+| 10 | endtime | date | Y | | | 종료 시간 |
+| 11 | noticedate | date | Y | | | 선정 발표일 |
+| 12 | headcount | number | Y | | | 모집 인원 |
+| 13 | need | varchar2(200) | Y | | | 준비물 |
+| 14 | approval | number | N | | 0 | 승인 여부 |
+| 15 | user_id | number | Y | F | | 작성자 (USER 테이블 참조) |
 
+> **비고**&nbsp;&nbsp;USERS 테이블의 레코드 삭제 시 해당 레코드를 참조하고 있는 CLASSES 테이블의 레코드가 모두 삭제된다.
 
 <br/><br/>
 
-### CLASS_TARGET 테이블 =
+### CLASS_TARGET 테이블
 
-* **테이블명** :
-* **설명** : 
+* **테이블명** : CLASS_TARGET
+* **설명** : 쿠킹클래스의 교육 대상 정보를 저장하는 테이블
 * **작성일** : 2025.03.03
 * **작성자** : 정하림
 
 | No | Column Name | Data Type | NN | Key | Default | Description |
 |:--:|--|--|:--:|:--:|:--:|--|
-| 1 | id | number | Y | P | | |
-| 2 | content | varchar2(100) | Y | | | |
-| 3 | class_id | number | Y | | | |
+| 1 | id | number | Y | P | | 일련번호 |
+| 2 | content | varchar2(100) | Y | | | 내용 |
+| 3 | class_id | number | Y | | | 클래스 (CLASSES 테이블 참조) |
 
+> **비고**&nbsp;&nbsp;CLASSES 테이블의 레코드 삭제 시 해당 레코드를 참조하고 있는 CLASS_TARGET 테이블의 레코드가 모두 삭제된다.
 
 <br/><br/>
 
-### CLASS_TOTOR 테이블 =
+### CLASS_TUTOR 테이블
 
-* **테이블명** :
-* **설명** : 
+* **테이블명** : CLASS_TUTOR
+* **설명** : 쿠킹클래스의 강사 정보를 저장하는 테이블
 * **작성일** : 2025.03.03
 * **작성자** : 정하림
 
 | No | Column Name | Data Type | NN | Key | Default | Description |
 |:--:|--|--|:--:|:--:|:--:|--|
-| 1 | id | number | Y | P | | |
-| 2 | image | varchar2(300) | Y | | | |
-| 3 | name | varchar2(30) | Y | | | |
-| 4 | career | varchar2(100) | Y | | | |
-| 5 | class_id | number | Y | | | |
+| 1 | id | number | Y | P | | 일련번호 |
+| 2 | image | varchar2(300) | Y | | | 이미지 |
+| 3 | name | varchar2(30) | Y | | | 이름 |
+| 4 | career | varchar2(100) | Y | | | 경력 |
+| 5 | class_id | number | Y | F | | 클래스 (CLASSES 테이블 참조) |
+
+> **비고**&nbsp;&nbsp;CLASSES 테이블의 레코드 삭제 시 해당 레코드를 참조하고 있는 CLASS_TUTOR 테이블의 레코드가 모두 삭제된다.
 
 <br/><br/>
 
-### CLASS_SCHEDULE 테이블 =
+### CLASS_SCHEDULE 테이블
 
-* **테이블명** :
-* **설명** : 
+* **테이블명** : CLASS_SCHEDULE
+* **설명** : 쿠킹클래스의 강의 일정 정보를 저장하는 테이블
 * **작성일** : 2025.03.03
 * **작성자** : 정하림
 
 | No | Column Name | Data Type | NN | Key | Default | Description |
 |:--:|--|--|:--:|:--:|:--:|--|
-| 1 | id | number | Y | P | | |
-| 2 | starttime | date | Y | | | |
-| 3 | endtime | date | Y | | | |
-| 4 | title | varchar2(100) | N | | | |
-| 5 | class_id | number | Y | | | |
+| 1 | id | number | Y | P | | 일련번호 |
+| 2 | starttime | date | Y | | | 시작 시간 |
+| 3 | endtime | date | Y | | | 종료 시간 |
+| 4 | title | varchar2(100) | N | | | 재목 |
+| 5 | class_id | number | Y | F | | 클래스 (CLASSES 테이블 참조) |
 
+> **비고**&nbsp;&nbsp;CLASSES 테이블의 레코드 삭제 시 해당 레코드를 참조하고 있는 CLASS_SCHEDULE 테이블의 레코드가 모두 삭제된다.
 
 <br/><br/>
 
-### CLASS_APPLY 테이블 =
+### CLASS_APPLY 테이블
 
-* **테이블명** :
-* **설명** : 
+* **테이블명** : CLASS_APPLY
+* **설명** : 쿠킹클래스의 신청 정보를 저장하는 테이블
 * **작성일** : 2025.03.03
 * **작성자** : 정하림
 
 | No | Column Name | Data Type | NN | Key | Default | Description |
 |:--:|--|--|:--:|:--:|:--:|--|
-| 1 | id | number | Y | P | | |
-| 2 | applydate | date | N | | sysdate | |
-| 3 | reason | varchar2(1000) | Y | | | |
-| 4 | question | varchar2(1000) | N | | | |
-| 5 | selected | number(1) | N | | 2 | |
-| 6 | attend | number(1) | N | | 2 | |
-| 7 | user_id | number | Y | | | |
-| 8 | class_id | number | Y | | | |
+| 1 | id | number | Y | P | | 일련번호 |
+| 2 | applydate | date | N | | sysdate | 신청일 |
+| 3 | reason | varchar2(1000) | Y | | | 신청 동기 |
+| 4 | question | varchar2(1000) | N | | | 질문 |
+| 5 | selected | number(1) | N | | 2 | 선정 여부 |
+| 6 | attend | number(1) | N | | 2 | 출석 여부 |
+| 7 | user_id | number | Y | F | | 신청자 (USERS 테이블 참조) |
+| 8 | class_id | number | Y | F | | 클래스 (CLASSES 테이블 참조) |
 
+> **비고**&nbsp;&nbsp;USERS 테이블의 레코드 삭제 시 해당 레코드를 참조하고 있는 CLASS_APPLY 테이블의 레코드가 모두 삭제된다.<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;CLASSES 테이블의 레코드 삭제 시 해당 레코드를 참조하고 있는 CLASS_APPLY 테이블의 레코드가 모두 삭제된다.
 
 <br/><br/>
 
@@ -501,21 +512,23 @@
 
 <br/><br/>
 
-### WITHDRAW 테이블 =
+### WITHDRAW 테이블
 
-* **테이블명** :
+* **테이블명** : WITHDRAW
 * **설명** : 
 * **작성일** : 
 * **작성자** : 부다영
 
 | No | Column Name | Data Type | NN | Key | Default | Description |
-| No | Column Name | Data Type | NN | Key | Default | Description |
 |:--:|--|--|:--:|:--:|:--:|--|
-| 1 | id | number | Y | P | | |
-| 2 | user_id | number | Y | | | |
-| 3 | account_id | number | Y | | | |
+| 1 | id | number | Y | P | | 일련번호 |
+| 2 | user_id | number | Y | F | | 사용자 (USERS 테이블 참조) |
+| 3 | account_id | number | Y | F | | 계좌 정보 (USER_ACCOUNT 테이블 참조) |
 | 4 | request_point | number | Y | | | |
 | 5 | request_date | date | Y | | sysdate | |
 | 6 | status | number | Y | | 0 | |
 | 7 | complete_date | date | N | | | |
-| 8 | admin_id | number | N | | | |
+| 8 | admin_id | number | N | F | | 관리자 (USERS 테이블 참조) |
+
+> **비고**&nbsp;&nbsp;USERS 테이블의 레코드 삭제 시 해당 레코드를 참조하고 있는 WITHDRAW 테이블의 레코드가 모두 삭제된다.<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;USER_ACCOUNT 테이블의 레코드 삭제 시 해당 레코드를 참조하고 있는 WITHDRAW 테이블의 레코드가 모두 삭제된다.
