@@ -1,3 +1,7 @@
+https://github.com/user-attachments/assets/6e1515a2-da74-46bb-b052-0c38adf73f8b
+
+<br/><br/>
+
 ### 개요
 
 Spring Security 6.2.2 버전와 JWT 0.12.3을 사용해서 REST API 형식으로 응답하는 일반 로그인과 소셜 로그인을 구현했다.<br/>
