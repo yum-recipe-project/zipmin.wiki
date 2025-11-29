@@ -17,7 +17,7 @@
 | No | Column Name | Data Type | NN | Key | Default | Description |
 |:--:|--|--|:--:|:--:|:--:|--|
 | 1 | id | number | Y | P | | 아이디 (기본키) | | 일련번호 |
-| 2 | username | varchar2(50) | Y | U | | |
+| 2 | username | varchar2(50) | Y | U | | 아이디 |
 | 3 | password | varchar2(200) | Y | | | 비밀번호 |
 | 4 | name | varchar2(30) | Y | | | 이름 |
 | 5 | nickname | varchar2(100) | Y | | | 닉네임 |
@@ -30,14 +30,16 @@
 | 12 | revenue | number | Y | | 0 | 받은 포인트 |
 | 13 | role | varchar2(20) | Y | | | 권한 |
 | 14 | enable | number(1) | Y | | 1 | 활성화 여부 |
-| 15 | provider | varchar2(100) | N | | | |
+| 15 | provider | varchar2(100) | N | | | 소셜 로그인 제공자 |
 | 16 | provider_id | varchar2(100) | N | | | |
 | 17 | refresh | varchar2(1000) | N | | | |
 | 18 | expiration | varchar2(100) | N | | | |
 
+> **비고**&nbsp;&nbsp;관리자와 일반 회원의 정보를 저장하는 테이블이며 각각 ROLE_ADMIN, ROLE_USER 권한을 가진다.
+
 <br/><br/>
 
-### USERS 테이블 =
+### USER_ACCOUNT 테이블
 
 * **테이블명** : USER_ACCOUNT
 * **설명** : 일반 사용자의 계좌 정보를 저장한 테이블
@@ -51,7 +53,8 @@
 | 3 | accountnum| varchar2(30) | Y | | | 계좌 번호 |
 | 4 | name | varchar2(30) | Y | | | 예금주 |
 | 5 | user_id | nunber | Y | F | | 사용자 (USERS 테이블 참조) |
-> • USERS 테이블의 레코드 삭제 시 해당 레코드를 참조하고 있는 USER_ACCOUNT 테이블의 레코드가 모두 삭제된다.
+
+> **비고**&nbsp;&nbsp;USERS 테이블의 레코드 삭제 시 해당 레코드를 참조하고 있는 USER_ACCOUNT 테이블의 레코드가 모두 삭제된다.
 
 <br/><br/>
 
@@ -87,6 +90,7 @@
 | 4 | category | varchar2(50) | N | | | 카테고리 |
 | 5 | zone | varchar2(300) | Y | | | 보관 장소 |
 | 6 | user_id | number | Y | F | | 사용자 (USERS 테이블 참조) |
+
 > • USERS 테이블의 레코드 삭제 시 해당 레코드를 참조하고 있는 FRIDGE 테이블의 레코드가 모두 삭제된다.
 
 <br/><br/>
@@ -106,6 +110,7 @@
 | 4 | expdate | date | N | | | 만료일 |
 | 5 | fridge_id | number | Y | F | | 냉장고 (FRIDGE 테이블 참조) |
 | 6 | user_id | number | Y | F | | 사용자 (USERS 테이블 참조) |
+
 > 
 
 <br/><br/>
@@ -125,227 +130,252 @@
 | 4 | unit | varchar2(30) | N | | | |
 | 5 | note | varchar2(300) | N | | | |
 | 6 | user_id | number | Y | F | | |
+
 > 
 
 <br/><br/>
 
-### RECIPE 테이블 =
+### RECIPE 테이블
 
 * **테이블명** : RECIPE
-* **설명** : 
+* **설명** : 레시피의 기본 정보를 저장한 테이블
 * **작성일** : 2025.03.03
 * **작성자** : 정하림
 
 | No | Column Name | Data Type | NN | Key | Default | Description |
 |:--:|--|--|:--:|:--:|:--:|--|
 | 1 | id | number | Y | P | | 일련번호 |
-| 2 | image | varchar2(50) | Y | | | |
-| 3 | title | varchar2(200) | Y | | | |
-| 4 | introduce | varchar2(300) | Y | | | |
-| 5 | postdate | date | Y | | sysdate | |
-| 6 | cooklevel | varchar2(30) | Y | | | |
-| 7 | cooktime | varchar2(30) | Y | | | |
-| 8 | spicy | varchar2(30) | Y | | | |
-| 9 | portion | varchar2(30) | Y | | | |
-| 10 | tip | varchar2(300) | N | | | |
-| 11 | user_id | number | Y | | | |
->
+| 2 | image | varchar2(50) | Y | | | 이미지 |
+| 3 | title | varchar2(200) | Y | | | 제목 |
+| 4 | introduce | varchar2(300) | Y | | | 소개 |
+| 5 | postdate | date | Y | | sysdate | 작성일 |
+| 6 | cooklevel | varchar2(30) | Y | | | 조리 난이도 |
+| 7 | cooktime | varchar2(30) | Y | | | 조리 시간 |
+| 8 | spicy | varchar2(30) | Y | | | 맵기 정도 |
+| 9 | portion | varchar2(30) | Y | | | 인분 |
+| 10 | tip | varchar2(300) | N | | | 팁 |
+| 11 | user_id | number | Y | F | | 작성자 (USERS 테이블 참조) |
+
+> **비고**&nbsp;&nbsp;USERS 테이블의 레코드 삭제 시 해당 레코드를 참조하고 있는 RECIPE 테이블의 레코드가 모두 삭제된다.<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;좋아요 수와 댓글 수와 댓글 수는 별도의 컬럼을 생성하지 않고 LIKES 테이블과 COMMENT 테이블과 REVIEW 테이블에서 알아낸다.
 
 <br/><br/>
 
-### RECIPE_CATEGORY 테이블 =
+### RECIPE_CATEGORY 테이블
 
-* **테이블명** :
-* **설명** : 
-* **작성일** : 
-* **작성자** : 정하림
-
-| No | Column Name | Data Type | NN | Key | Default | Description |
-|:--:|--|--|:--:|:--:|:--:|--|
-| 1 | id | number | Y | P | | |
-| 2 | type | varchar2(15) | Y | | | |
-| 3 | tag | varchar2(50) | Y | | | |
-| 4 | recipe_id | number | Y | | | |
-
-
-<br/><br/>
-
-### RECIPE_STOCK 테이블 =
-
-* **테이블명** :
-* **설명** : 
+* **테이블명** : RECIPE_CATEGORY
+* **설명** : 레시피의 카테고리 정보를 저장한 테이블
 * **작성일** : 2025.03.03
 * **작성자** : 정하림
 
 | No | Column Name | Data Type | NN | Key | Default | Description |
 |:--:|--|--|:--:|:--:|:--:|--|
-| 1 | id | number | Y | P | | |
-| 2 | name | varchar2(50) | Y | | | |
-| 3 | amount | number | Y | | | |
-| 4 | unit | varchar2(30) | Y | | | |
-| 5 | note | varchar2(300) | N | | | |
-| 6 | recipe_id | number | Y | | | |
+| 1 | id | number | Y | P | | 일련번호 |
+| 2 | type | varchar2(15) | Y | | | 타입 |
+| 3 | tag | varchar2(50) | Y | | | 태그 내용 |
+| 4 | recipe_id | number | Y | F | | 레시피 (RECIPE 테이블 참조) |
 
+> **비고**&nbsp;&nbsp;RECIPE 테이블의 레코드 삭제 시 해당 레코드를 참조하고 있는 RECIPE_CATEGORY 테이블의 레코드가 모두 삭제된다.
 
 <br/><br/>
 
-### RECIPE_STEP 테이블 =
+### RECIPE_STOCK 테이블
 
-* **테이블명** :
-* **설명** : 
+* **테이블명** : RECIPE_STOCK
+* **설명** : 레시피의 재료 정보를 저장한 테이블
 * **작성일** : 2025.03.03
 * **작성자** : 정하림
 
 | No | Column Name | Data Type | NN | Key | Default | Description |
 |:--:|--|--|:--:|:--:|:--:|--|
-| 1 | id | number | Y | P | | |
-| 2 | image | varchar2(100) | N | | | |
-| 3 | content | varchar2(500) | Y | | | |
-| 4 | recipe_id | number | N | | | |    id number primary key,
+| 1 | id | number | Y | P | | 일련번호 |
+| 2 | name | varchar2(50) | Y | | | 이름 |
+| 3 | amount | number | Y | | | 양 |
+| 4 | unit | varchar2(30) | Y | | | 단위 |
+| 5 | note | varchar2(300) | N | | | 비고 |
+| 6 | recipe_id | number | Y | F | | 레시피 (RECIPE 테이블 참조) |
+
+> **비고**&nbsp;&nbsp;RECIPE 테이블의 레코드 삭제 시 해당 레코드를 참조하고 있는 RECIPE_STOCK 테이블의 레코드가 모두 삭제된다.
 
 <br/><br/>
 
-### GUIDE 테이블 =
+### RECIPE_STEP 테이블
 
-* **테이블명** :
-* **설명** : 
+* **테이블명** : RECIPE_STEP
+* **설명** : 레시피의 조리 과정을 저장한 테이블
 * **작성일** : 2025.03.03
 * **작성자** : 정하림
 
 | No | Column Name | Data Type | NN | Key | Default | Description |
 |:--:|--|--|:--:|:--:|:--:|--|
-| 1 | id | number | Y | P | | |
-| 2 | title | varchar2(300) | Y | | | |
-| 3 | subtitle | varchar2(300) | Y | | | |
-| 4 | category | varchar2(100) | Y | | | |
-| 5 | postdate | date | Y | | sysdate | |
-| 6 | content | varchar2(1000) | Y | | | |
-| 7 | user_id | number | Y | | | |
+| 1 | id | number | Y | P | | 일련번호 |
+| 2 | image | varchar2(100) | N | | | 이미지 |
+| 3 | content | varchar2(500) | Y | | | 내용 |
+| 4 | recipe_id | number | N | F | | 레시피 (RECIPE 테이블 참조) |
 
+> **비고**&nbsp;&nbsp;RECIPE 테이블의 레코드 삭제 시 해당 레코드를 참조하고 있는 RECIPE_STEP 테이블의 레코드가 모두 삭제된다.
 
 <br/><br/>
 
-### CHOMP 테이블 =
+### GUIDE 테이블
 
-* **테이블명** :
-* **설명** : 
+* **테이블명** : GUIDE
+* **설명** : 키친 가이드의 게시글 정보를 저장한 테이블
 * **작성일** : 2025.03.03
 * **작성자** : 정하림
 
 | No | Column Name | Data Type | NN | Key | Default | Description |
 |:--:|--|--|:--:|:--:|:--:|--|
-| 1 | id | number | Y | P | | |
-| 2 | title | varchar2(100) | Y | | | |
-| 3 | opendate | date | N | | | |
-| 4 | closedate | date | Y | | | |
-| 5 | content | varchar2(1000) | N | | | |
-| 6 | image | varchar2(500) | N | | | |
-| 7 | category | varchar2(30) | Y | | | |
-| 8 | user_id | number | Y | | | |
+| 1 | id | number | Y | P | | 일련번호 |
+| 2 | title | varchar2(300) | Y | | | 제목 |
+| 3 | subtitle | varchar2(300) | Y | | | 부제목 |
+| 4 | category | varchar2(100) | Y | | | 카테고리 |
+| 5 | postdate | date | Y | | sysdate | 작성일 |
+| 6 | content | varchar2(1000) | Y | | | 내용 |
+| 7 | user_id | number | Y | F | | 작성자 (USERS 테이블 참조) |
 
+> **비고**&nbsp;&nbsp;USERS 테이블의 레코드 삭제 시 해당 레코드를 참조하고 있는 GUIDE 테이블의 레코드가 모두 삭제된다.<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;좋아요 수와 댓글 수는 별도의 컬럼을 생성하지 않고 LIKES 테이블과 COMMENT 테이블에서 알아낸다.
 
 <br/><br/>
 
-### VOTE_CHOICE 테이블 =
+### CHOMP 테이블
 
-* **테이블명** :
-* **설명** : 
+* **테이블명** : CHOMP
+* **설명** : 쩝쩝박사의 게시물 정보를 저장하는 테이블
 * **작성일** : 2025.03.03
 * **작성자** : 정하림
 
 | No | Column Name | Data Type | NN | Key | Default | Description |
 |:--:|--|--|:--:|:--:|:--:|--|
-| 1 | id | number | Y | P | | |
-| 2 | choice | varchar2(100) | Y | | | |
-| 3 | chomp_id | number | Y | | | |
+| 1 | id | number | Y | P | | 일련번호 |
+| 2 | title | varchar2(100) | Y | | | 제목 |
+| 3 | opendate | date | N | | | 시작일 |
+| 4 | closedate | date | Y | | | 종료일 |
+| 5 | content | varchar2(1000) | N | | | 내용 |
+| 6 | image | varchar2(500) | N | | | 이미지 |
+| 7 | category | varchar2(30) | Y | | | 카테고리 |
+| 8 | user_id | number | Y | F | | 작성자(USERS 테이블 참조) |
+
+> **비고**&nbsp;&nbsp;USERS 테이블의 레코드 삭제 시 해당 레코드를 참조하고 있는 CHOMP 테이블의 레코드가 모두 삭제된다.
 
 <br/><br/>
 
-### VOTE_RECORD 테이블 =
+### VOTE_CHOICE 테이블
 
-* **테이블명** :
-* **설명** : 
+* **테이블명** : VOTE_CHOICE
+* **설명** : 투표 게시물의 옵션을 저장하는 테이블
 * **작성일** : 2025.03.03
 * **작성자** : 정하림
 
 | No | Column Name | Data Type | NN | Key | Default | Description |
 |:--:|--|--|:--:|:--:|:--:|--|
-| 1 | id | number | Y | P | | |
-| 2 | chomp_id | number | Y | | | |
-| 3 | user_id | number | N | | | |
-| 4 | choice_id | number | Y | | | |
+| 1 | id | number | Y | P | | 일련번호 |
+| 2 | choice | varchar2(100) | Y | | | 옵션 |
+| 3 | chomp_id | number | Y | F | | 투표 (CHOMP 테이블 참조) |
 
+> **비고**&nbsp;&nbsp;CHOMP 테이블의 레코드 삭제 시 해당 레코드를 참조하고 있는 VOTE_CHOICE 테이블의 레코드가 모두 삭제된다.
 
 <br/><br/>
 
-### COMMENT 테이블 =
+### VOTE_RECORD 테이블
 
-* **테이블명** :
-* **설명** : 
+* **테이블명** : VOTE_RECORD
+* **설명** : 투표 게시물의 투표 결과를 저장하는 테이블
 * **작성일** : 2025.03.03
 * **작성자** : 정하림
 
 | No | Column Name | Data Type | NN | Key | Default | Description |
 |:--:|--|--|:--:|:--:|:--:|--|
-| 1 | id | number | Y | P | | |
-| 2 | comm_id | number | N | | | |
-| 3 | postdate | date | Y | | sysdate | |
-| 4 | content | varchar2(2000) | Y | | | |
-| 5 | tablename | varchar2(100) | Y | | | |
-| 6 | recodenum | number | Y | | | |
-| 7 | user_id | number | Y | | | |
+| 1 | id | number | Y | P | | 일련번호 |
+| 2 | chomp_id | number | Y | F | | 투표 (CHOMP 테이블 참조) |
+| 3 | user_id | number | N | F | | 사용자 (USER 테이블 참조) |
+| 4 | choice_id | number | Y | F | | 옵션 (VOTE_CHOICE 테이블 참조) |
+
+> **비고**&nbsp;&nbsp;USERS 테이블의 레코드 삭제 시 해당 레코드를 참조하고 있는 VOTE_RECORD 테이블의 레코드가 모두 삭제된다.<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;VOTE 테이블의 레코드 삭제 시 해당 레코드를 참조하고 있는 VOTE_RECORD 테이블의 레코드가 모두 삭제된다.<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;VOTE_CHOICE 테이블의 레코드 삭제 시 해당 레코드를 참조하고 있는 VOTE_RECORD 테이블의 레코드가 모두 삭제된다.
 
 <br/><br/>
 
-### REVIEW 테이블 =
+### COMMENTS 테이블
 
-* **테이블명** :
-* **설명** : 
+* **테이블명** : COMMENTS
+* **설명** : 레시피와 키친가이드와 쩝쩝박사 게시판의 댓글을 저장한 테이블
 * **작성일** : 2025.03.03
 * **작성자** : 정하림
 
 | No | Column Name | Data Type | NN | Key | Default | Description |
 |:--:|--|--|:--:|:--:|:--:|--|
-| 1 | id | number | Y | P | | |
-| 2 | postdate | date | Y | | sysdate | |
-| 3 | score | number | Y | | | |
-| 4 | content | varchar2(2000) | Y | | | |
-| 5 | recipe_id | number | Y | | | |
-| 6 | user_id | number | Y | | | |
+| 1 | id | number | Y | P | | 일련번호 |
+| 2 | comm_id | number | N | F | | 댓글 (COMMENTS 테이블 참조) |
+| 3 | postdate | date | Y | | sysdate | 작성일 |
+| 4 | content | varchar2(2000) | Y | | | 내용 |
+| 5 | tablename | varchar2(100) | Y | | | 테이블 이름 |
+| 6 | recodenum | number | Y | | | 테이블 일련번호 |
+| 7 | user_id | number | Y | F | | 작성자 (USERS 테이블 참조) |
+
+> **비고**&nbsp;&nbsp;COMMENTS 테이블의 레코드 삭제 시 해당 레코드를 참조하고 있는 COMMENTS 테이블의 레코드가 모두 삭제된다.<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;좋아요 수는 별도의 컬럼을 생성하지 않고 LIKES 테이블에서 알아낸다.
 
 <br/><br/>
 
-### LIKES 테이블 =
+### REVIEW 테이블
 
-* **테이블명** :
-* **설명** : 
+* **테이블명** : REVIEW
+* **설명** : 레시피의 리뷰를 저장한 테이블
 * **작성일** : 2025.03.03
 * **작성자** : 정하림
 
 | No | Column Name | Data Type | NN | Key | Default | Description |
 |:--:|--|--|:--:|:--:|:--:|--|
-| 1 | id | number | Y | P | | |
-| 2 | user_id | number | N | | | |
-| 3 | tablename | varchar2(15) | Y | | | |
-| 4 | recodenum | number | Y | | | |
+| 1 | id | number | Y | P | | 일련번호 |
+| 2 | postdate | date | Y | | sysdate | 작성일 |
+| 3 | score | number | Y | | | 별점 |
+| 4 | content | varchar2(2000) | Y | | | 내용 |
+| 5 | recipe_id | number | Y | F | | 레시피 (RECIPE 테이블 참조) |
+| 6 | user_id | number | Y | F | | 작성자 (USERS 테이블 참조) |
+
+> **비고**&nbsp;&nbsp;좋아요 수는 별도의 컬럼을 생성하지 않고 LIKES 테이블에서 알아낸다.
 
 <br/><br/>
 
-### REPORT 테이블 =
+### LIKES 테이블
 
-* **테이블명** :
-* **설명** : 
+* **테이블명** : LIKES
+* **설명** : 좋아요 표시 내역을 저장한 테이블
 * **작성일** : 2025.03.03
 * **작성자** : 정하림
 
 | No | Column Name | Data Type | NN | Key | Default | Description |
 |:--:|--|--|:--:|:--:|:--:|--|
-| 1 | id | number | Y | P | | |
-| 2 | user_id | number | N | | | |
-| 3 | tablename | varchar2(15) | Y | | | |
-| 4 | recodenum | number | Y | | | |
-| 5 | reason | varchar2(50) | Y | | | |
+| 1 | id | number | Y | P | | 일련번호 |
+| 2 | user_id | number | N | F | | 사용자 (USERS 테이블 참조) |
+| 3 | tablename | varchar2(15) | Y | | | 테이블 이름 |
+| 4 | recodenum | number | Y | | | 테이블 일련번호 |
 
+> **비고**&nbsp;&nbsp;특정 테이블의 레코드 삭제 시 해당 레코드를 참조하고 있는 LIKES 테이블의 레코드를 모두 수동으로 삭제한다.<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;USERS 테이블의 레코드 삭제 시 해당 레코드를 참조하고 있는 LIKES 테이블의 레코드가 모두 삭제된다.
+
+<br/><br/>
+
+### REPORT 테이블
+
+* **테이블명** : REPORT
+* **설명** : 신고 내역을 저장한 테이블
+* **작성일** : 2025.03.03
+* **작성자** : 정하림
+
+| No | Column Name | Data Type | NN | Key | Default | Description |
+|:--:|--|--|:--:|:--:|:--:|--|
+| 1 | id | number | Y | P | | 일련번호 |
+| 2 | user_id | number | N | F | | 사용자 (USERS 테이블 참조) |
+| 3 | tablename | varchar2(15) | Y | | | 테이블 이름 |
+| 4 | recodenum | number | Y | | | 테이블 일련번호 |
+| 5 | reason | varchar2(50) | Y | | | 신고 사유 |
+
+> **비고**&nbsp;&nbsp;특정 테이블의 레코드 삭제 시 해당 레코드를 참조하고 있는 REPORT 테이블의 레코드를 모두 수동으로 삭제한다.<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;USERS 테이블의 레코드 삭제 시 해당 레코드를 참조하고 있는 REPORT 테이블의 레코드가 모두 삭제된다.
 
 <br/><br/>
 
@@ -449,23 +479,25 @@
 
 <br/><br/>
 
-### FUND 테이블 =
+### FUND 테이블
 
-* **테이블명** :
-* **설명** : 
+* **테이블명** : FUND
+* **설명** : 후원 내역을 저장한 테이블
 * **작성일** : 2025.03.03
 * **작성자** : 정하림
 
 | No | Column Name | Data Type | NN | Key | Default | Description |
 |:--:|--|--|:--:|:--:|:--:|--|
-| 1 | id | number | Y | P | | |
-| 2 | funder_id | number | N | | | |
-| 3 | fundee_id | number | N | | | |
-| 4 | recipe_id | number | N | | | |
-| 5 | point | number | Y | | | |
-| 6 | funddate | date | Y | | sysdate | |
-| 7 | status | number | Y | | 0 | |
+| 1 | id | number | Y | P | | 일련번호 |
+| 2 | funder_id | number | N | F | | 후원자 (USERS 테이블 참조) |
+| 3 | fundee_id | number | N | F | | 피후원자 (USERS 테이블 참조) |
+| 4 | recipe_id | number | N | F | | 레시피 (RECIPE 테이블 참조) |
+| 5 | point | number | Y | | | 포인트 |
+| 6 | funddate | date | Y | | sysdate | 후원일 |
+| 7 | status | number | Y | | 0 | 정산 여부 |
 
+> **비고**&nbsp;&nbsp;USERS 테이블의 레코드 삭제 시 해당 레코드를 참조하고 있는 FUND 테이블의 레코드가 모두 삭제된다.<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;RECIPE 테이블의 레코드 삭제 시 해당 레코드를 참조하고 있는 FUND 테이블의 레코드가 모두 삭제된다.
 
 <br/><br/>
 
@@ -473,8 +505,8 @@
 
 * **테이블명** :
 * **설명** : 
-* **작성일** : 2025.03.03
-* **작성자** : 정하림
+* **작성일** : 
+* **작성자** : 부다영
 
 | No | Column Name | Data Type | NN | Key | Default | Description |
 | No | Column Name | Data Type | NN | Key | Default | Description |
