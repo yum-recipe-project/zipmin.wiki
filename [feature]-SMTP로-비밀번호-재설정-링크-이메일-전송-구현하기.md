@@ -1,3 +1,7 @@
+https://github.com/user-attachments/assets/e705dfbd-02cd-406c-9d84-07963bc86b42
+
+<br/><br/>
+
 ### 잃어버린 비밀번호를 어떻게 찾지?
 
 비밀번호를 찾는 방식은 여러 가지가 있지만 대표적으로 다음 세 가지가 많이 사용됩니다.
