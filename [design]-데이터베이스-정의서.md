@@ -2,12 +2,36 @@
 
 | 버전 | 작성일 | 작성자 | 변경 내용 |
 |:--:|:--:|:--:|--|
-| 1.0 | 2025.03.03 | 정하림 | 문서 생성 |
-| 1.1 | 2025.03.13 | 정하림 | 요구사항 작성 |
+| 1.0 | 2025.03.03 | 정하림 | 최초 작성 |
+| 1.1 | 2025.03.13 | 부다영 | 최초 작성 |
+| 2.0 | 2025.05.23 | 정하림 | USERS 테이블에 id 컬럼 추가 및 기본키로 설정 |
+| 2.1 | 2025.05.23 | 정하림 | USERS 테이블의 password 컬럼을 NULL 허용으로 변경 |
+| 2.2 | 2025.05.23 | 정하림 | USERS 테이블을 참조하는 테이블의 user_id 컬럼의 자료형을 number로 변경 |
+| 2.3 | 2025.06.06 | 정하림 | USERS 테이블에 provider 컬럼 추가 |
+| 2.4 | 2025.06.06 | 정하림 | USERS 테이블에 provider_id 컬럼 추가 |
+| 2.5 | 2025.06.06 | 정하림 | USERS 테이블에 refresh 컬럼 추가 |
+| 2.6 | 2025.06.06 | 정하림 | USERS 테이블에 expiration 컬럼 추가 |
+| 3.0 | 2025.07.20 | 정하림 | FRIDGE 테이블 생성 |
+| 3.1 | 2025.07.20 | 정하림 | RECIPE_STEP 테이블에 image 컬럼 크기 변경 |
+| 4.0 | 2025.08.13 | 정하림 | CLASSES 테이블 재정의 |
+| 4.1 | 2025.08.13 | 정하림 | CLASSES_TUTOR 테이블 생성 |
+| 5.0 | 2025.08.13 | 정하림 | CHOMP 테이블 재정의 |
+| 5.1 | 2025.08.13 | 정하림 | CHOMP_VOTE 테이블 삭제 |
+| 5.2 | 2025.08.13 | 정하림 | CHOMP_MEGAZINE 테이블 삭제 |
+| 5.3 | 2025.08.13 | 정하림 | CHOMP_EVENT 테이블 삭제 |
+| 5.4 | 2025.08.13 | 정하림 | CHOMP_VOTE_OPTION 테이블을 VOTE_CHOICE 테이블로 테이블명 변경 |
+| 5.5 | 2025.08.13 | 정하림 | CHOMP_VOTE_RECORD 테이블을 VOTE_RECORD 테이블로 테이블명 변경 |
+| 5.6 | 2025.08.13 | 정하림 | USERS 테이블의 email 컬럼 크기 변경 |
+| 6.0 | 2025.09.08 | 정하림 | USER_FRIDGE 테이블 생성 |
+| 7.0 | 2025.10.09 | 정하림 | PASSWORD_TOKEN 테이블 생성 |
+| 7.1 | 2025.10.09 | 정하림 | USERS 테이블의 link 컬럼 추가 |
+| 8.0 | 2025.10.13 | 부다영 | FRIDGE_MEMO 테이블 생성 |
+| 8.1 | 2025.10.13 | 부다영 | FUND 테이블의 참조키 자료형을 number로 변경 |
+| 9.0 | 2025.10.13 | 부다영 | WITHDRAW 테이블 생성 |
 
 <br/><br/>
 
-### USERS 테이블 =
+### USERS 테이블
 
 * **테이블명** : USERS
 * **설명** : 관리자와 일반 회원의 정보를 저장한 테이블
@@ -18,7 +42,7 @@
 |:--:|--|--|:--:|:--:|:--:|--|
 | 1 | id | number | Y | P | | 아이디 (기본키) | | 일련번호 |
 | 2 | username | varchar2(50) | Y | U | | 아이디 |
-| 3 | password | varchar2(200) | Y | | | 비밀번호 |
+| 3 | password | varchar2(200) | N | | | 비밀번호 |
 | 4 | name | varchar2(30) | Y | | | 이름 |
 | 5 | nickname | varchar2(100) | Y | | | 닉네임 |
 | 6 | tel | varchar2(15) | N | | | 전화번호 |
@@ -31,9 +55,9 @@
 | 13 | role | varchar2(20) | Y | | | 권한 |
 | 14 | enable | number(1) | Y | | 1 | 활성화 여부 |
 | 15 | provider | varchar2(100) | N | | | 소셜 로그인 제공자 |
-| 16 | provider_id | varchar2(100) | N | | | |
-| 17 | refresh | varchar2(1000) | N | | | |
-| 18 | expiration | varchar2(100) | N | | | |
+| 16 | provider_id | varchar2(100) | N | | | 소셜 로그인 아이디 |
+| 17 | refresh | varchar2(1000) | N | | | 리프레시 토큰 |
+| 18 | expiration | varchar2(100) | N | | | 토큰 만료일 |
 
 > **비고**&nbsp;&nbsp;관리자와 일반 회원의 정보를 저장하는 테이블이며 각각 ROLE_ADMIN, ROLE_USER 권한을 가진다.
 
@@ -58,7 +82,7 @@
 
 <br/><br/>
 
-### PASSWORD_TOKEN 테이블 =
+### PASSWORD_TOKEN 테이블
 
 * **테이블명** : PASSWORD_TOKEN
 * **설명** : 
