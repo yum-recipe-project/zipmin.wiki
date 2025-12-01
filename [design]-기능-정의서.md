@@ -1,38 +1,30 @@
 ### 문서 이력 관리
 
 <div style="overflow-x: auto; white-space: nowrap;">
-
-<table style="min-width:1500px; border-collapse: collapse;">
-  <tr>
-    <th>기능 ID</th>
-    <th>기능명</th>
-    <th>설명</th>
-    <th>입력</th>
-    <th>출력</th>
-    <th>예외</th>
-    <th>비고</th>
-  </tr>
-  <tr>
-    <td>USER-03-02</td>
-    <td>비밀번호 재설정</td>
-    <td align="left">사용자가 이메일을 통해 비밀번호를 재설정하는 기능</td>
-    <td>email, token, newPassword</td>
-    <td>200 OK</td>
-    <td>TOKEN_EXPIRED</td>
-    <td>-</td>
-  </tr>
-</table>
-
-</div>
-
-
-<div style="overflow-x: auto; white-space: nowrap;">
 <table>
   <tr>
     <th>단계</th>
     <th>주체</th>
     <th>입력</th>
     <th>처리 내용</th>
+    <th>출력</th>
+    <th>비고</th>
+<th>입력</th>
+    <th>처리 내용</th>
+    <th>출력</th>
+    <th>비고</th>
+    <th>출력</th>
+    <th>비고</th>
+<th>입력</th>
+    <th>처리 내용</th>
+    <th>출력</th>
+    <th>비고</th>
+    <th>출력</th>
+    <th>비고</th>
+<th>입력</th>
+    <th>처리 내용</th>
+    <th>출력</th>
+    <th>비고</th>
     <th>출력</th>
     <th>비고</th>
 <th>입력</th>
