@@ -1,3 +1,4 @@
+
 <div style="overflow-x: auto;">
 
 <table style="
@@ -32,7 +33,12 @@
     <td>=</td>
     <td>아이디나 비밀번호 누락시 안내</td>
     <td>아이디와 비밀번호 불일치</td>
-    <td>불일치 안내 문구 표시<td>
-   <tr>
+    <td>불일치 안내 문구 표시</td>
+    <td>Spring Security JWT 토큰</td>
+    <td>폼 제출 → 응답 처리</td>
+    <td></td>
+  </tr>
 </table>
+
+</div>
 
