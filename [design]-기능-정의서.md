@@ -5,10 +5,8 @@
 
 ### 기능 정의서
 
-
 <div style="overflow-x: auto; white-space: nowrap;">
-
-<table style="min-width:1500px; border-collapse: collapse;">
+<table style="width:1500px; max-width: none; border-collapse: collapse; white-space: nowrap;">
   <tr>
     <th>기능 코드</th>
     <th>대분류</th>
@@ -72,4 +70,15 @@
 </table>
 
 </div>
+
+
+
+<div style="width: 100%; overflow-x: auto;">
+
+| 기능 코드 | 대분류 | 소분류 | 기능명 | 기능 상세 | 수집 정보 | 디자인 요소 | 유효성 처리 | 예외 조건 | 예외 처리 | 백엔드 처리 | 프론트엔드 처리 | 참고사항 |
+|----------|--------|--------|--------|-----------|-----------|-------------|-------------|-----------|-----------|-------------|------------------|-----------|
+| USER-001-001 | 회원 | 로그인 | 일반 로그인 | 사용자가 아이디와 비밀번호로 직접 로그인함 | 아이디 비밀번호 | = | 아이디나 비밀번호 누락시 안내 | 아이디와 비밀번호 불일치 | 불일치 안내 문구 표시 | Spring Security JWT 토큰 | 폼 제출 → 응답 처리 | |
+
+</div>
+
 
