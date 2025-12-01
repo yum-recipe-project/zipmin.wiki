@@ -144,8 +144,8 @@
 ### FRIDGE_MEMO 테이블
 
 * **테이블명** : FRIDGE_MEMO
-* **설명** : 
-* **작성일** :
+* **설명** : 사용자가 장보기 메모에 등록한 정보를 저장한 테이블
+* **작성일** : 2025.09.29
 * **작성자** : 부다영
 
 | No | Column Name | Data Type | NN | Key | Default | Description |
@@ -539,8 +539,8 @@
 ### WITHDRAW 테이블
 
 * **테이블명** : WITHDRAW
-* **설명** : 
-* **작성일** : 
+* **설명** : 후원받은 포인트를 출금 신청한 정보를 저장한 테이블
+* **작성일** : 2025.10.13 
 * **작성자** : 부다영
 
 | No | Column Name | Data Type | NN | Key | Default | Description |
@@ -548,10 +548,10 @@
 | 1 | id | number | Y | P | | 일련번호 |
 | 2 | user_id | number | Y | F | | 사용자 (USERS 테이블 참조) |
 | 3 | account_id | number | Y | F | | 계좌 정보 (USER_ACCOUNT 테이블 참조) |
-| 4 | request_point | number | Y | | | |
-| 5 | request_date | date | Y | | sysdate | |
-| 6 | status | number | Y | | 0 | |
-| 7 | complete_date | date | N | | | |
+| 4 | request_point | number | Y | | | 출금 신청 포인트 값 |
+| 5 | request_date | date | Y | | sysdate | 출금 신청 날짜 |
+| 6 | status | number | Y | | 0 | 출금 여부 |
+| 7 | complete_date | date | N | | | 출금 완료 날짜 |
 | 8 | admin_id | number | N | F | | 관리자 (USERS 테이블 참조) |
 
 > **비고**&nbsp;&nbsp;USERS 테이블의 레코드 삭제 시 해당 레코드를 참조하고 있는 WITHDRAW 테이블의 레코드가 모두 삭제된다.<br/>
