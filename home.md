@@ -25,7 +25,7 @@
 #### Test ID/PW
 
 * 일반사용자: user / 1234
-* 슈퍼관리자: superadmin / 1234
+* 슈퍼관리자: admin / 1234
 * 관리자: admin1 / 1234
 
 <br/><br/>
