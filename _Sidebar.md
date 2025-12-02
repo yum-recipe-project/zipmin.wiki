@@ -26,7 +26,7 @@
 
 * [Git Flow Branch](https://github.com/yum-recipe-project/zipmin/wiki/%5BConvention%5D-Git-Flow-Branch)
 * [Commit Convention](https://github.com/yum-recipe-project/zipmin/wiki/%5BConvention%5D-Commit-Convention)
-* Code Convention
+* [Code Convention](https://github.com/yum-recipe-project/zipmin/wiki/%5BConvention%5D-Code-Convention)
 * [Error Code Convention](https://github.com/yum-recipe-project/zipmin/wiki/%5BConvention%5D-Error-Code-Convention)
 * [Directory Structure](https://github.com/yum-recipe-project/zipmin/wiki/%5Bconvention%5D-Directory-Structure)
 
