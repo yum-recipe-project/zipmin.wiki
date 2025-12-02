@@ -12,7 +12,7 @@
 
 * [System Architecture](https://github.com/yum-recipe-project/zipmin/wiki/%5Bdesign%5D-System-Architecture)
 * [Database Design](https://github.com/yum-recipe-project/zipmin/wiki/%5Bdesign%5D-%EB%8D%B0%EC%9D%B4%ED%84%B0%EB%B2%A0%EC%9D%B4%EC%8A%A4-%EC%A0%95%EC%9D%98%EC%84%9C)
-* [Function Spec](https://docs.google.com/spreadsheets/d/15osLaZ4JrcE4XLSzfLZqnu1vSc8KB70O_UQdTB3Blc8/edit?gid=860594176#gid=860594176)
+* [Function Spec](https://docs.google.com/spreadsheets/d/1GyZpIh4b-GsvzHwcFtlWcgUds5uxG3j2BtmfH8o6dcM/edit?gid=2132501825#gid=2132501825)
 * [Stacks](https://github.com/yum-recipe-project/zipmin/wiki/%5BDesign%5D-Stacks)
 * FlowChart
 * [API Design](https://github.com/yum-recipe-project/zipmin/wiki/%5Bdesign%5D-REST-API-%EA%B3%B5%ED%86%B5-%EC%9D%91%EB%8B%B5-%EA%B5%AC%EC%A1%B0-%EB%B0%8F-%EC%98%88%EC%99%B8-%EC%B2%98%EB%A6%AC-%EC%84%A4%EA%B3%84-v2)
