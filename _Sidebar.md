@@ -2,7 +2,7 @@
 
 * [Project Overview](https://github.com/yum-recipe-project/zipmin/wiki)
 * Web View
-* [주요 기능](https://github.com/yum-recipe-project/zipmin/wiki/%5Bhome%5D-%EC%A3%BC%EC%9A%94-%EA%B8%B0%EB%8A%A5)
+* [Core Features](https://github.com/yum-recipe-project/zipmin/wiki/%5Bhome%5D-%EC%A3%BC%EC%9A%94-%EA%B8%B0%EB%8A%A5)
 * [프론트엔드 역할분담](https://github.com/yum-recipe-project/zipmin/wiki/%5Bhome%5D-%ED%94%84%EB%A1%A0%ED%8A%B8%EC%97%94%EB%93%9C-%EC%97%AD%ED%95%A0%EB%B6%84%EB%8B%B4)
 * [백엔드 역할분담](https://github.com/yum-recipe-project/zipmin/wiki/%5Bhome%5D-%EB%B0%B1%EC%97%94%EB%93%9C-%EC%97%AD%ED%95%A0-%EB%B6%84%EB%8B%B4)
 
