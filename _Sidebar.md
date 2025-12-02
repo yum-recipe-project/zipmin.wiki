@@ -1,10 +1,10 @@
 ### Home
 
 * [Project Overview](https://github.com/yum-recipe-project/zipmin/wiki)
-* Web View
+* [Web View](https://github.com/yum-recipe-project/zipmin/wiki/%5Bhome%5D-%ED%99%94%EB%A9%B4)
 * [Core Features](https://github.com/yum-recipe-project/zipmin/wiki/%5Bhome%5D-%EC%A3%BC%EC%9A%94-%EA%B8%B0%EB%8A%A5)
-* [프론트엔드 역할분담](https://github.com/yum-recipe-project/zipmin/wiki/%5Bhome%5D-%ED%94%84%EB%A1%A0%ED%8A%B8%EC%97%94%EB%93%9C-%EC%97%AD%ED%95%A0%EB%B6%84%EB%8B%B4)
-* [백엔드 역할분담](https://github.com/yum-recipe-project/zipmin/wiki/%5Bhome%5D-%EB%B0%B1%EC%97%94%EB%93%9C-%EC%97%AD%ED%95%A0-%EB%B6%84%EB%8B%B4)
+* [Frontend Role](https://github.com/yum-recipe-project/zipmin/wiki/%5Bhome%5D-%ED%94%84%EB%A1%A0%ED%8A%B8%EC%97%94%EB%93%9C-%EC%97%AD%ED%95%A0%EB%B6%84%EB%8B%B4)
+* [Backend Role](https://github.com/yum-recipe-project/zipmin/wiki/%5Bhome%5D-%EB%B0%B1%EC%97%94%EB%93%9C-%EC%97%AD%ED%95%A0-%EB%B6%84%EB%8B%B4)
 
 <br/>
 
@@ -14,10 +14,9 @@
 * [Database Design](https://github.com/yum-recipe-project/zipmin/wiki/%5Bdesign%5D-%EB%8D%B0%EC%9D%B4%ED%84%B0%EB%B2%A0%EC%9D%B4%EC%8A%A4-%EC%A0%95%EC%9D%98%EC%84%9C)
 * <a href="https://docs.google.com/spreadsheets/d/1GyZpIh4b-GsvzHwcFtlWcgUds5uxG3j2BtmfH8o6dcM/edit?gid=2132501825#gid=2132501825" target="_blank">Function Spec</a>
 * [Stacks](https://github.com/yum-recipe-project/zipmin/wiki/%5BDesign%5D-Stacks)
-* FlowChart
 * [API Design](https://github.com/yum-recipe-project/zipmin/wiki/%5Bdesign%5D-REST-API-%EA%B3%B5%ED%86%B5-%EC%9D%91%EB%8B%B5-%EA%B5%AC%EC%A1%B0-%EB%B0%8F-%EC%98%88%EC%99%B8-%EC%B2%98%EB%A6%AC-%EC%84%A4%EA%B3%84-v2)
 * [API Document](http://ec2-15-164-104-202.ap-northeast-2.compute.amazonaws.com:8586/swagger-ui/index.html)
-* [개발 일정](https://docs.google.com/spreadsheets/d/1DitDutXi9Mr6rQH-f52vxNX_UVjHxGCL27Ls9eSxovc/edit)
+* [Development Schedule](https://docs.google.com/spreadsheets/d/1DitDutXi9Mr6rQH-f52vxNX_UVjHxGCL27Ls9eSxovc/edit)
 * [Figma Design](https://www.figma.com/design/rxx4DlAb31pyvvyXA67uOC/%EC%A7%91%EB%B0%A5%EC%9D%98%EB%AF%BC%EC%A1%B1?node-id=0-1&p=f&t=gCsN19rC1ICRmZWt-0)
 
 <br/>
