@@ -42,7 +42,6 @@
 ### Deployment Guide
 
 * [AWS 인스턴스 생성](https://github.com/yum-recipe-project/zipmin/wiki/%5Bdeploy%5D-1.-AWS-%EA%B0%80%EC%9E%85-%EB%B0%8F-%EC%9D%B8%EC%8A%A4%ED%84%B4%EC%8A%A4-%EC%83%9D%EC%84%B1%ED%95%98%EA%B8%B0)  
-* [Amazon Linux 2 공식 AMI 선택](https://github.com/yum-recipe-project/zipmin/wiki/%5Bdeploy%5D-Amazon-Linux-2-%EA%B3%B5%EC%8B%9D-AMI-%EC%84%A0%ED%83%9D%ED%95%98%EA%B8%B0)  
 * [AWS SSH 접속](https://github.com/yum-recipe-project/zipmin/wiki/%5Bdeploy%5D-2.-MacOS%EC%97%90%EC%84%9C-Termius%EC%99%80-FileZilla-%EC%82%AC%EC%9A%A9%ED%95%98%EA%B8%B0)  
 * [AWS OpenJDK 설치](https://github.com/yum-recipe-project/zipmin/wiki/%5Bdeploy%5D-3.-AWS%EC%97%90-OpenJDK-%EC%84%A4%EC%B9%98%ED%95%98%EA%B8%B0)  
 * [AWS Tomcat 설치](https://github.com/yum-recipe-project/zipmin/wiki/%5Bdeploy%5D-4.-MacOS%EC%97%90%EC%84%9C-AWS%EC%97%90-Tomcat-%EC%84%A4%EC%B9%98%ED%95%98%EA%B8%B0)  
