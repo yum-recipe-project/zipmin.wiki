@@ -364,16 +364,3 @@ GRANT CONNECT, RESOURCE, DBA TO 계정명;
 ```
 
 이로써 Oracle 설치 및 설정이 완료됩니다.
-
-일단 CDB/PDB 방식이라고 해서 xepdb1 같은 SERVICE_NAME 방식으로 접근해야 한다고 함
-그래서 application.properties를 프라이빗 IPv4 주소 이용해서 수정해줌
-그리고 파일은 폴더를 ec2-user 안에 database 만들어서 sql 옮겨줬음
-일단 ec2에서 sysdba로 진입해서
-sqlplus / as sysdba
-그 후 PDB로 전환하고
-ALTER SESSION SET CONTAINER = xepdb1;
-그다음 계정 생성함 위에꺼 (계정생성할 때 첫줄 세션은 안한듯 ……? 잘 모르겠음)
-그리고 나음에 접근할때는 프라이빗 ipv4 로 접근
-sqlplus zipmin/1234@//172.31.38.43:1521/xepdb1
-
-이후 sql 파일 실행하니까 적용됨
