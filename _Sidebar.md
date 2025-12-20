@@ -48,6 +48,7 @@
 * [AWS Oracle 18c 설치](https://github.com/yum-recipe-project/zipmin/wiki/%5Bdeploy%5D-5.-AWS%EC%97%90-Oracle-18c-%EC%84%A4%EC%B9%98%ED%95%98%EA%B8%B0)  
 * [JDBC 설정](https://github.com/yum-recipe-project/zipmin/wiki/%5Bdeploy%5D-6.-JDBC-%EC%84%A4%EC%A0%95%ED%95%98%EA%B8%B0)  
 * [AWS JSP 프로젝트 배포](https://github.com/yum-recipe-project/zipmin/wiki/%5Bdeploy%5D-7.-MacOS%EC%97%90%EC%84%9C-AWS%EC%97%90-JSP-%ED%94%84%EB%A1%9C%EC%A0%9D%ED%8A%B8-%EB%B0%B0%ED%8F%AC%ED%95%98%EA%B8%B0)
+* [배포 서버 인스턴스 생성과 접속 설정](https://github.com/yum-recipe-project/zipmin/wiki/%5Bdeploy%5D--배포-서버-인스턴스-생성과-접속-설정)
 
 <br/>
 
