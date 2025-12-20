@@ -248,7 +248,7 @@ unset USERNAME
 source .bash_profile
 ```
 
-<br/>
+<br/><br/><br/>
 
 ### 8. 오라클 세부 환경 설정 (네트워크 설정 변경)
 
@@ -351,7 +351,7 @@ Oracle Database의 XDB 보안 설정을 변경하여 리스너 접근 범위를 
 EXEC DBMS_XDB.SETLISTENERLOCALACCESS(FALSE);
 ```
 
-<br/>
+<br/><br/><br/>
 
 ### 11. 사용자 생성 및 권한 부여
 
