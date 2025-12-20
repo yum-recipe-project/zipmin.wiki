@@ -166,7 +166,7 @@ Jenkins 대시보드에서 **Jenkins 관리 > Credentials**를 선택합니다.
 
 <br/>
 
-Domains 항목에서 **(global)**을 선택해 **Global credentials (unrestricted)**로 이동합니다.
+Domains 항목에서 **global**을 선택해 **Global credentials**로 이동합니다.
 
 ![image](https://github.com/user-attachments/assets/3c478d21-dfa6-4dfc-90c5-60db1662e62a)
 
