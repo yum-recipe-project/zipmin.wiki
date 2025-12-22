@@ -62,10 +62,10 @@
 * [(MapStruct) MapperImpl 주입 실패 문제](https://github.com/yum-recipe-project/zipmin/wiki/%5Berror%5D-Mapstruct-UnsatisfiedDependencyException-caused-by-MapperImpl-에러)
 * [(Security) 정적 리소스 접근 문제](https://github.com/yum-recipe-project/zipmin/wiki/%5Berror%5D-Spring-Security-적용-후-정적-리소스가-다운로드되는-문제)
 * [(Security) 무한 리디렉션 문제](https://github.com/yum-recipe-project/zipmin/wiki/%5Berror%5D-Spring-Security-localhost에서-무한-리디렉션-발생-문제)
-* [(Deploy) ORA‐00933 오류](https://github.com/yum-recipe-project/zipmin/wiki/%5Berror%5D-ORA%E2%80%9000933-오류-%E2%80%90-Oracle-버전)
-* [(Deploy) ERR_CONNECTION_REFUSED 오류](https://github.com/yum-recipe-project/zipmin/wiki/%5Berror%5D-ERR_CONNECTION_REFUSED-오류-%E2%80%90-CORS-설정)
-* [(Deploy) Could not resolve placeholder 오류](https://github.com/yum-recipe-project/zipmin/wiki/%5Berror%5D-Could-not-resolve-placeholder-오류-%E2%80%90-환경-변수-누락)
-* [(Deploy) 404 Not Found 오류](https://github.com/yum-recipe-project/zipmin/wiki/%5Berror%5D-Docker-배포-환경에서-404-Not-Found-오류-%E2%80%90-Java-버전-불일치)
+* [(배포) ORA‐00933 오류](https://github.com/yum-recipe-project/zipmin/wiki/%5Berror%5D-ORA%E2%80%9000933-오류-%E2%80%90-Oracle-버전)
+* [(배포) ERR_CONNECTION_REFUSED 오류](https://github.com/yum-recipe-project/zipmin/wiki/%5Berror%5D-ERR_CONNECTION_REFUSED-오류-%E2%80%90-CORS-설정)
+* [(배포) Could not resolve placeholder 오류](https://github.com/yum-recipe-project/zipmin/wiki/%5Berror%5D-Could-not-resolve-placeholder-오류-%E2%80%90-환경-변수-누락)
+* [(배포) 404 Not Found 오류](https://github.com/yum-recipe-project/zipmin/wiki/%5Berror%5D-Docker-배포-환경에서-404-Not-Found-오류-%E2%80%90-Java-버전-불일치)
 
 <br/>
 
