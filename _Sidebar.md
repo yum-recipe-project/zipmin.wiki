@@ -58,7 +58,7 @@
 ### Issues
 
 * [@RequestBody DTO NULL 매핑 문제](https://github.com/yum-recipe-project/zipmin/wiki/%5Berror%5D-@RequestBody-DTO-NULL-매핑-문제-%E2%80%90-Import-경로)
-* [(MapStruct) Invalid bound statement 오류](https://github.com/yum-recipe-project/zipmin/wiki/%5Berror%5D-MapStruct-Invalid-bound-statement-에러)
+* [(MapStruct) Invalid bound 오류](https://github.com/yum-recipe-project/zipmin/wiki/%5Berror%5D-MapStruct-Invalid-bound-statement-에러)
 * [(MapStruct) MapperImpl 주입 실패 문제](https://github.com/yum-recipe-project/zipmin/wiki/%5Berror%5D-Mapstruct-UnsatisfiedDependencyException-caused-by-MapperImpl-에러)
 * [(Security) 정적 리소스 접근 문제](https://github.com/yum-recipe-project/zipmin/wiki/%5Berror%5D-Spring-Security-적용-후-정적-리소스가-다운로드되는-문제)
 * [(Security) 무한 리디렉션 문제](https://github.com/yum-recipe-project/zipmin/wiki/%5Berror%5D-Spring-Security-localhost에서-무한-리디렉션-발생-문제)
