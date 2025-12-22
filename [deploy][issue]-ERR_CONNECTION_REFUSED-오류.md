@@ -1,6 +1,6 @@
 ### 문제 상황
 
-배포 후 애플리케이션에 접속 시 프론트엔드에서 net::ERR_CONNECTION_REFUSED 오류가 발생했습니다.
+배포 후 애플리케이션에 접속 시 프론트엔드에서 **net::ERR_CONNECTION_REFUSED** 오류가 발생했습니다.
 <br/><br/>
 
 ### 로그 확인
