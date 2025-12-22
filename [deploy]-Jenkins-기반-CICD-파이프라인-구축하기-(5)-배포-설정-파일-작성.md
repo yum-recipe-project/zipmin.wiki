@@ -231,3 +231,20 @@ volumes:
 ```
 docker compose up -d
 ```
+
+<br/><br/><br/>
+
+### 4. build.gradle
+
+여기서는 WAR 파일로 배포할 것이므로 아래 내용을 build.gradle 파일에 추가합니다.
+
+```gradle
+// WAR 빌드
+bootWar {
+    archiveFileName = 'zipmin.war'
+}
+
+war {
+    enabled = false
+}
+```
