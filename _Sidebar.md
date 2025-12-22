@@ -1,10 +1,10 @@
 ### Home
 
 * [Project Overview](https://github.com/yum-recipe-project/zipmin/wiki)
-* [Web View](https://github.com/yum-recipe-project/zipmin/wiki/%5Bhome%5D-%ED%99%94%EB%A9%B4)
-* [Core Features](https://github.com/yum-recipe-project/zipmin/wiki/%5Bhome%5D-%EC%A3%BC%EC%9A%94-%EA%B8%B0%EB%8A%A5)
-* [Frontend Role](https://github.com/yum-recipe-project/zipmin/wiki/%5Bhome%5D-%ED%94%84%EB%A1%A0%ED%8A%B8%EC%97%94%EB%93%9C-%EC%97%AD%ED%95%A0%EB%B6%84%EB%8B%B4)
-* [Backend Role](https://github.com/yum-recipe-project/zipmin/wiki/%5Bhome%5D-%EB%B0%B1%EC%97%94%EB%93%9C-%EC%97%AD%ED%95%A0-%EB%B6%84%EB%8B%B4)
+* [Web View](https://github.com/yum-recipe-project/zipmin/wiki/%5Bhome%5D-Web-View)
+* [Core Features](https://github.com/yum-recipe-project/zipmin/wiki/%5Bhome%5D-Core-Features)
+* [Frontend Role](https://github.com/yum-recipe-project/zipmin/wiki/%5Bhome%5D-Frontend-Role)
+* [Backend Role](https://github.com/yum-recipe-project/zipmin/wiki/%5Bhome%5D-Backend-Role)
 
 <br/>
 
