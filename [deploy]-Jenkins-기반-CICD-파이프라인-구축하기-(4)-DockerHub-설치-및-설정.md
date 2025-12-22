@@ -6,7 +6,7 @@ DockerHub에 회원가입 후 로그인 한 후 **My Hub > Create a repository**
 
 <br/>
 
-Repository Name을 입력하고 Create를 선택합니다.
+**Repository Name**을 입력하고 **Create**를 선택합니다.
 
 ![image](https://github.com/user-attachments/assets/ef0da226-df94-414a-87e6-211eafd4137e)
 
@@ -22,7 +22,13 @@ DockerHub에 로그인 후 **My Hub > Repositories > 프로필 > Account Setting
 
 ![image](https://github.com/user-attachments/assets/aed7e87b-c292-40a3-b7d1-f72162e5dd6a)
 
+<br/>
+
 이후 **Personal access tokens > Generate new token**을 선택합니다.
+
+![image](https://github.com/user-attachments/assets/76a72c93-f476-4bfc-b5a6-2cb218daad4c)
+
+<br/>
 
 다음과 같이 내용을 작성한 후 **Generate** 를 선택합니다. 발급된 토큰은 생성 지점에만 확인 가능하므로 반드시 안전한 곳에 기록해 두어야 합니다.
 
@@ -35,6 +41,8 @@ DockerHub에 로그인 후 **My Hub > Repositories > 프로필 > Account Setting
 GitHub Repository에서 **Settings > Secret and variables > Actions**로 이동합니다.
 
 ![image](https://github.com/user-attachments/assets/3bf60fed-a62c-4735-9cfd-defdaada2746)
+
+<br/>
 
 다음과 같이 DockerHub의 아이디와 토큰을 등록합니다.
 
