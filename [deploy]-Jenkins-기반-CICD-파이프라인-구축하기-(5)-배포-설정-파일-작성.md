@@ -2,7 +2,7 @@
 
 Dockerfile 파일은 Docker Image를 생성하기 위한 스크립트 설정 파일입니다. Dockerfile은 깃허브 레포지토리 루트에 Dockerfile이라는 이름으로 있어야 합니다.
 
-```
+```java
 FROM tomcat:10.1-jdk21-temurin
 
 # 기존 ROOT 앱 제거
@@ -27,7 +27,7 @@ Jenkinsfile 파일은 Jenkins 파이프라인의 정의를 포함하고 있는 �
 
 #### <u>2.1 Environment</u>
 
-```
+```java
 pipeline {
 	agent any
 	environment { 
@@ -52,7 +52,7 @@ pipeline {
 
 stage는 파이프라인의 작업 단계를 논리적으로 나눈 단위입니다. steps는 해당 stage 안에서 실제로 실행할 명령이나 작업들을 정의하는 영역입니다. 기본 형식은 다음과 같습니다.
 
-```
+```java
 pipeline {
 	agent any
 	stages {
@@ -67,7 +67,7 @@ pipeline {
 
 * **Checkout** : Jenkins 파이프라인이 실행될 때 Git 저장소의 소스 코드를 워크스페이스로 가져오는 단계입니다. 여기서는 checkout scm으로 설정하여 Jenkins Job에 미리 설정된 SCM(Git) 정보를 그대로 사용하여 코드를 체크아웃합니다.
 
-```
+```java
 // Git 저장소에서 소스 코드 체크아웃
 stage('Checkout') {
 	steps {
@@ -78,7 +78,7 @@ stage('Checkout') {
 
 * **Build WAR** : Spring 기반 프로젝트를 WAR 파일로 빌드하는 단계입니다.
 
-```
+```java
 // WAR 파일 빌드
 stage('Build WAR') {
 	steps {
@@ -89,7 +89,7 @@ stage('Build WAR') {
 
 * **Build Docker Image** : Git 저장소에 있는 Dockerfile을 사용해 Docker 이미지를 생성하는 단계입니다.
 
-```
+```java
 // Dockerfile을 기반으로 이미지 빌드
 stage('Build Docker Image') {
 	steps {
@@ -100,7 +100,7 @@ stage('Build Docker Image') {
 
 * **Push to Docker Hub** : 빌드된 Docker 이미지를 DockerHub 레지스트리에 업로드하는 단계입니다.
 
-```
+```java
 // DockerHub에 이미지 Push
 stage('Push to Docker Hub') {
 	steps {
@@ -124,7 +124,7 @@ stage('Push to Docker Hub') {
 
 * **Deploy on Project Server** : 배포 서버에서 최신 이미지를 pull 받아 컨테이너를 재기동하는 단계입니다.
 
-```
+```java
 // 배포 서버에서 최신 이미지로 컨테이너 재배포
 stage('Deploy on Project Server') {
 	steps {
@@ -199,7 +199,7 @@ vi docker-compose.yml
 
 파일의 내용은 다음과 같이 작성합니다. 이는 빌드 서버 인스턴스의 종류와 jenkins 컨테이너 구성 방식에 따라 달라질 수 있습니다.
 
-```
+```java
 version: '3'
 
 services:
