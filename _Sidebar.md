@@ -1,7 +1,7 @@
 ### Home
 
 * [Project Overview](https://github.com/yum-recipe-project/zipmin/wiki)
-* [Web View](https://github.com/yum-recipe-project/zipmin/wiki/%5Bhome%5D-Web-View)
+* [UI Preview](https://github.com/yum-recipe-project/zipmin/wiki/%5Bhome%5D-Web-View)
 * [Core Features](https://github.com/yum-recipe-project/zipmin/wiki/%5Bhome%5D-Core-Features)
 * [Frontend Role](https://github.com/yum-recipe-project/zipmin/wiki/%5Bhome%5D-Frontend-Role)
 * [Backend Role](https://github.com/yum-recipe-project/zipmin/wiki/%5Bhome%5D-Backend-Role)
