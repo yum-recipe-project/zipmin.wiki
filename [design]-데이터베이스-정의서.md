@@ -28,7 +28,7 @@
 | 8.0 | 2025.10.13 | 부다영 | FRIDGE_MEMO 테이블 생성 |
 | 8.1 | 2025.10.13 | 부다영 | FUND 테이블의 참조키 자료형을 number로 변경 |
 | 9.0 | 2025.10.13 | 부다영 | WITHDRAW 테이블 생성 |
-| 9.1 | 2025.12.24 | 정하림 | RECIPE 테이블의 image 컬럼 크기 변경 |
+| 9.1 | 2025.12.24 | 정하림 | RECIPE 테이블의 image, introduce 컬럼 크기 변경 |
 
 <br/><br/><br/>
 
@@ -173,8 +173,8 @@
 |:--:|--|--|:--:|:--:|:--:|--|
 | 1 | id | number | Y | P | | 일련번호 |
 | 2 | image | varchar2(200) | Y | | | 이미지 |
-| 3 | title | varchar2(200) | Y | | | 제목 |
-| 4 | introduce | varchar2(300) | Y | | | 소개 |
+| 3 | title | varchar2(500) | Y | | | 제목 |
+| 4 | introduce | varchar2(2000) | Y | | | 소개 |
 | 5 | postdate | date | Y | | sysdate | 작성일 |
 | 6 | cooklevel | varchar2(30) | Y | | | 조리 난이도 |
 | 7 | cooktime | varchar2(30) | Y | | | 조리 시간 |
@@ -239,7 +239,7 @@
 |:--:|--|--|:--:|:--:|:--:|--|
 | 1 | id | number | Y | P | | 일련번호 |
 | 2 | image | varchar2(100) | N | | | 이미지 |
-| 3 | content | varchar2(500) | Y | | | 내용 |
+| 3 | content | varchar2(2000) | Y | | | 내용 |
 | 4 | recipe_id | number | N | F | | 레시피 (RECIPE 테이블 참조) |
 
 > **비고**&nbsp;&nbsp;RECIPE 테이블의 레코드 삭제 시 해당 레코드를 참조하고 있는 RECIPE_STEP 테이블의 레코드가 모두 삭제된다.
