@@ -28,6 +28,7 @@
 | 8.0 | 2025.10.13 | 부다영 | FRIDGE_MEMO 테이블 생성 |
 | 8.1 | 2025.10.13 | 부다영 | FUND 테이블의 참조키 자료형을 number로 변경 |
 | 9.0 | 2025.10.13 | 부다영 | WITHDRAW 테이블 생성 |
+| 9.1 | 2025.12.24 | 정하림 | RECIPE 테이블의 image 컬럼 크기 변경 |
 
 <br/><br/><br/>
 
@@ -171,7 +172,7 @@
 | No | Column Name | Data Type | NN | Key | Default | Description |
 |:--:|--|--|:--:|:--:|:--:|--|
 | 1 | id | number | Y | P | | 일련번호 |
-| 2 | image | varchar2(50) | Y | | | 이미지 |
+| 2 | image | varchar2(200) | Y | | | 이미지 |
 | 3 | title | varchar2(200) | Y | | | 제목 |
 | 4 | introduce | varchar2(300) | Y | | | 소개 |
 | 5 | postdate | date | Y | | sysdate | 작성일 |
