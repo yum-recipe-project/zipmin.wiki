@@ -78,6 +78,7 @@
 * <img src="https://img.shields.io/badge/다영-FDF0E1?style=flat-square" align="center">&nbsp;&nbsp;&nbsp;**마이페이지 작성한 레시피**
   * 레시피 삭제
 * <img src="https://img.shields.io/badge/다영-FDF0E1?style=flat-square" align="center">&nbsp;&nbsp;&nbsp;**마이페이지 저장한 레시피**
+   * 레시피명 · 이미지 · 난이도 · 조리 시간 · 맵기 · 별점 평균을 포함해 사용자가 저장한 레시피 목록 표시
 * <img src="https://img.shields.io/badge/하림-E0ECFE?style=flat-square" align="center">&nbsp;&nbsp;&nbsp;**관리자 레시피 관리**
   * 번호 · 제목 · 작성자 · 작성일 · 별점 · 좋아요수 · 댓글수 · 신고수 · 총 개수를 포함한 레시피 목록 표시
   * 제목 기반 키워드 검색
@@ -93,8 +94,16 @@
 ### 키친가이드
 
 * <img src="https://img.shields.io/badge/다영-FDF0E1?style=flat-square" align="center">&nbsp;&nbsp;&nbsp;**키친가이드 목록**
+  * 카테고리(전체 · 손질법 · 보관법 · 요리정보 · 기타정보) 기반 필터링
+  * 최신순/인기순 정렬을 적용한 목록 조회
+  * 스크랩 수 표시 및 목록에서 스크랩 상태 확인
+  * Spring Data JPA Page 기반 페이징 처리
 * <img src="https://img.shields.io/badge/다영-FDF0E1?style=flat-square" align="center">&nbsp;&nbsp;&nbsp;**키친가이드 상세**
+  * 제목 · 카테고리 · 내용 · 이미지 등 키친가이드 상세 정보 표시
+  * 스크랩 기능(스크랩/스크랩 취소)
 * <img src="https://img.shields.io/badge/다영-FDF0E1?style=flat-square" align="center">&nbsp;&nbsp;&nbsp;**마이페이지 저장한 키친가이드**
+  * 사용자가 스크랩한 키친가이드 목록 조회
+  * 스크랩 취소 기능
 * <img src="https://img.shields.io/badge/다영-FDF0E1?style=flat-square" align="center">&nbsp;&nbsp;&nbsp;**관리자 키친가이드 관리**
   * 키친가이드 작성
   * 키친가이드 수정
@@ -153,6 +162,10 @@
 * <img src="https://img.shields.io/badge/하림-E0ECFE?style=flat-square" align="center">&nbsp;&nbsp;&nbsp;**쿠킹클래스 신청**
   * 기간 내 1회 신청
 * <img src="https://img.shields.io/badge/다영-FDF0E1?style=flat-square" align="center">&nbsp;&nbsp;&nbsp;**쿠킹클래스 개설**
+  * 제목 · 카테고리 · 장소 · 날짜 · 시간 · 모집 인원 · 마감일 등 기본 정보 입력 폼 구성
+  * 커리큘럼 시간대 및 제목을 다중으로 추가/삭제할 수 있는 동적 입력 기능 구현
+  * 입력 항목 검증 및 필수 값 체크 처리
+  * 신청 버튼 클릭 시 쿠킹클래스 개설 신청 데이터 생성 기능 구현
 * <img src="https://img.shields.io/badge/하림-E0ECFE?style=flat-square" align="center">&nbsp;&nbsp;&nbsp;**마이페이지 신청한 쿠킹클래스 관리**
   * 제목 · 이미지 · 선정 여부 · 수업일정 · 선정발표일 · 총 개수를 포함한 신청한 클래스 목록 표시
   * 진행중 · 마감 상태에 따른 정렬
@@ -181,10 +194,21 @@
 ### 후원
 
 * <img src="https://img.shields.io/badge/다영-FDF0E1?style=flat-square" align="center">&nbsp;&nbsp;&nbsp;**포인트 후원**
+  * 사용자 보유 포인트를 이용한 레시피 후원 기능
+  * 후원 시 포인트 차감 및 레시피 작성자의 누적 수익 반영
 * <img src="https://img.shields.io/badge/다영-FDF0E1?style=flat-square" align="center">&nbsp;&nbsp;&nbsp;**포인트 충전**
+  * PortOne API 연동을 통한 실거래 기반 포인트 충전 기능 구현
+  * 실제 원화 결제 → 충전 포인트 적립 처리
+  * 결제 요청·결제 검증·결제 성공/실패 응답 처리
+  * PortOne 고유 결제 번호(Payment UID) 기반 중복 결제 방지
 * <img src="https://img.shields.io/badge/다영-FDF0E1?style=flat-square" align="center">&nbsp;&nbsp;&nbsp;**마이페이지 수익**
+  * 사용자가 받은 후원 내역 기반 수익 조회
+  * 수익 정산 가능 금액 표시
 * <img src="https://img.shields.io/badge/다영-FDF0E1?style=flat-square" align="center">&nbsp;&nbsp;&nbsp;**마이페이지 출금 내역**
+  * 출금 요청/완료 내역 리스트 조회
+  * 요청일 · 출금 금액 · 처리 상태(대기/완료) 표시
 * <img src="https://img.shields.io/badge/다영-FDF0E1?style=flat-square" align="center">&nbsp;&nbsp;&nbsp;**마이페이지 출금 계좌 관리**
+  * 사용자 출금 계좌 등록/수정/삭제 기능
 * <img src="https://img.shields.io/badge/다영-FDF0E1?style=flat-square" align="center">&nbsp;&nbsp;&nbsp;**관리자 인출 관리**
 
 <br/>
@@ -207,7 +231,12 @@
   * 냉장고 재료와 레시피 재료 일치율이 70% 이상인 레시피 추천
   * 재료 일치율이 90% 이상인 경우 일치율 표시
 * <img src="https://img.shields.io/badge/다영-FDF0E1?style=flat-square" align="center">&nbsp;&nbsp;&nbsp;**장보기 메모**
+  * 레시피 상세 메모에 재료 담기 기능 연동
+  * 보기 완료 시 냉장고 기능과 연동해 식재료 등록 
+  * 사용자가 메모에서 직접 구매할 식재료 추가/수정/삭제 가능
 * <img src="https://img.shields.io/badge/다영-FDF0E1?style=flat-square" align="center">&nbsp;&nbsp;&nbsp;**근처 마트 지도**
+  * 카카오 Map API 기반 사용자 위치 중심 지도 표시 기능 구현
+  * 사용자 주변 마트 지도·리스트 표시 
 
 <br/>
 
@@ -240,7 +269,14 @@
   * 기존 데이터를 기반으로 별점 · 내용을 포함한 리뷰 수정
   * 리뷰 삭제
 * <img src="https://img.shields.io/badge/다영-FDF0E1?style=flat-square" align="center">&nbsp;&nbsp;&nbsp;**리뷰 작성**
+  * 별점 및 내용을 포함한 리뷰 작성
 * <img src="https://img.shields.io/badge/다영-FDF0E1?style=flat-square" align="center">&nbsp;&nbsp;&nbsp;**마이페이지 작성한 리뷰 관리**
+  * 내가 작성한 전체 리뷰 목록 조회
+  * 레시피명 / 내가 남긴 별점 / 내용 / 작성일 등 리뷰정보 표시
+  * 수정 / 삭제 가능
 * <img src="https://img.shields.io/badge/다영-FDF0E1?style=flat-square" align="center">&nbsp;&nbsp;&nbsp;**관리자 리뷰 관리**
+  * 전체 리뷰 목록을 테이블 형태로 조회
+  * 작성일, 별점, 좋아요 수, 신고 수 정보로 필터링
+  * 부적절한 리뷰 수정 및 삭제 기능
 
 
