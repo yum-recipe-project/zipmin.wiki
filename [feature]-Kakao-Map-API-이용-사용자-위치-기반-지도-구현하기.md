@@ -1,10 +1,10 @@
 ### 개요
 
-집밥의 민족 프로젝트에서 Kakao Map API를 사용해서 사용자 위치 기반 지도 표시 기능을 구현했습니다.
+집밥의 민족 프로젝트에서 [Kakao Map API](https://apis.map.kakao.com/web/guide/) 를 사용해서 사용자 위치 기반 지도 표시 기능을 구현했습니다.
 
 이 글은 카카오 API 이용 지도 표시 기능을 되짚어보며 구현 내용을 정리하기위해서 작성되었습니다.
 
-https://apis.map.kakao.com/web/guide/
+
 
 <br/>
 
