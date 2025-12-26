@@ -1,5 +1,3 @@
-* Directory Structure
-
 ```properties
 Zipmin
 ├── README.md
