@@ -2,4 +2,4 @@
 
 <br/>
 
-<img width="1075" height="838" alt="architecture 복사본" src="https://github.com/user-attachments/assets/abe85be7-ec27-4c21-9b16-ca652ab367fa" />
+<img src="https://github.com/user-attachments/assets/fbc680d2-8586-400e-ad9d-2ef6b93e6cd2" />
