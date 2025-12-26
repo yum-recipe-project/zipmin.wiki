@@ -1,10 +1,13 @@
 #### 홈
+
 <p align="left"> 
   <img src="https://github.com/user-attachments/assets/e8bd88d7-18ea-4a63-8912-d8b870e59b7d" align="top" width="32%">   
 </p>
-<br/>
+
+<br/><br/>
 
 #### 인증 및 회원 관리
+
 <p align="left"> 
   <img src="https://github.com/user-attachments/assets/8b187de5-5f0f-4e55-aae3-c5997a43c8f8" align="top" width="32%">  
   <img src="https://github.com/user-attachments/assets/bcd2eea3-7413-458b-800e-84a02bcc4ef2" align="top" width="32%">  
@@ -29,9 +32,11 @@
   <img src="https://github.com/user-attachments/assets/6f1e5284-1b75-4a16-822b-9e879357ab98" align="top" width="32%"> 
   <img src="https://github.com/user-attachments/assets/8c6e8c7b-b105-4eae-8b2e-3a321d047227" align="top" width="32%">  
 </p>
-<br/>
+
+<br/><br/>
 
 #### 레시피
+
 <p align="left"> 
   <img src="https://github.com/user-attachments/assets/87094195-8248-499e-bce6-12527a61b4a3" align="top" width="32%">  
   <img src="https://github.com/user-attachments/assets/1e5f18fe-e97d-4914-9650-d54e6a773e74" align="top" width="32%">  
@@ -42,18 +47,21 @@
   <img src="https://github.com/user-attachments/assets/441789c5-8729-4ad9-a7a2-dbf5e0daa772" align="top" width="32%">  
   <img src="https://github.com/user-attachments/assets/324f81d8-64a0-43f4-a312-f6cdc39df26c" align="top" width="32%">  
 </p>
-<br/>
 
+<br/><br/>
 
 #### 키친가이드
+
 <p align="left"> 
   <img src="https://github.com/user-attachments/assets/71a33857-4420-4df7-b0d1-7e83ea6f8771" align="top" width="32%">  
   <img src="https://github.com/user-attachments/assets/10368e8a-b777-4b9c-94e7-135930da347a" align="top" width="32%">  
   <img src="https://github.com/user-attachments/assets/87148aff-28c6-4569-9ccf-4a1d30284be7" align="top" width="32%">  
 </p>
-<br/>
+
+<br/><br/>
 
 #### 쩝쩝박사
+
 <p align="left"> 
   <img src="https://github.com/user-attachments/assets/87fa3db6-9f58-4617-98d3-565406c394c3" align="top" width="32%">  
   <img src="https://github.com/user-attachments/assets/0b4bf2d9-ccfb-4a40-aae2-5b139d3978ad" align="top" width="32%">  
@@ -63,10 +71,11 @@
   <img src="https://github.com/user-attachments/assets/f42db864-a72b-4c00-ac3c-9435750925dd" align="top" width="32%">  
   <img src="https://github.com/user-attachments/assets/1ecd6838-3c57-40be-8ef8-052d547d1abe" align="top" width="32%">  
 </p>
-<br/>
 
+<br/><br/>
 
 #### 쿠킹클래스
+
 <p align="left"> 
   <img src="https://github.com/user-attachments/assets/d74ec767-9780-4a0a-b810-4908dd4e260f" align="top" width="32%">  
   <img src="https://github.com/user-attachments/assets/e5d85a4b-4661-4c79-90bf-b7653e3ba8f8" align="top" width="32%">  
@@ -80,9 +89,11 @@
 <p align="left"> 
   <img src="https://github.com/user-attachments/assets/522e8fe6-02cb-4fa6-b50e-6c15cd2cdead" align="top" width="32%">  
 </p>
-</br/>
+
+</br/><br/>
 
 #### 후원
+
 <p align="left"> 
   <img src="https://github.com/user-attachments/assets/2a35a3db-40e8-4950-bc5b-9a1925b4dee0" align="top" width="32%">  
   <img src="https://github.com/user-attachments/assets/9c7cd33b-ab2e-4d22-9bf1-86f480d5b8b5" align="top" width="32%">  
@@ -92,23 +103,26 @@
   <img src="https://github.com/user-attachments/assets/eab30298-87e9-4078-b634-62c03fdf0d2a" align="top" width="32%">  
   <img src="https://github.com/user-attachments/assets/0d00ae0a-0bbf-4460-9d43-e7374b37cbff" align="top" width="32%">  
 </p>
-<br/>
+
+<br/><br/>
 
 #### 나의 냉장고
+
 <p align="left">
   <img src="https://github.com/user-attachments/assets/ab45ef68-c5c3-44e1-bff1-f1c8676bad46" align="top" width="32%">   
   <img src="https://github.com/user-attachments/assets/e6dbcbbb-b583-4585-b3b2-d577216e6035" align="top" width="32%">  
-  <img src="https://github.com/user-attachments/assets/91725f5f-068a-4cf7-8fb5-55ecc50a0cb5" align="top" width="32%">  
-   
+  <img src="https://github.com/user-attachments/assets/91725f5f-068a-4cf7-8fb5-55ecc50a0cb5" align="top" width="32%">   
 </p>
 <p align="left"> 
   <img src="https://github.com/user-attachments/assets/c18ef2f9-63ff-4754-a301-21d52c617919" align="top" width="32%"> 
   <img src="https://github.com/user-attachments/assets/c0a83053-b278-4eaf-b4d5-966e315b2632" align="top" width="32%">  
   <img src="https://github.com/user-attachments/assets/cb156b7c-f18e-4892-b4b1-405cc2b6fb52" align="top" width="32%">  
 </p>
-<br/>
+
+<br/><br/>
 
 #### 관리자
+
 <p align="left"> 
   <img src="https://github.com/user-attachments/assets/24f13a71-03e5-40cb-8656-e421f2c863b6" align="top" width="32%">  
   <img src="https://github.com/user-attachments/assets/07e2b9f9-a420-43f4-9e7b-97302339c9d4" align="top" width="32%"> 
