@@ -107,7 +107,7 @@ cd /swap_tmp
 dd 명령을 이용해서 swapfile이라는 1024×2024 (2GB) 크기의 스왑 파일을 만듭니다. 약간의 지연이 발생할 수 있습니다.
 
 ```
-sudo dd if=/dev/zero of=/swapfile bs=128M count=32
+sudo dd if=/dev/zero of=/swap_tmp/swapfile bs=128M count=32
 ```
 
 mkswap 명령을 이용해서 swapfile에 스왑 공간을 쓰드록 만들고 해당 파일을 즉시 활성화합니다.
