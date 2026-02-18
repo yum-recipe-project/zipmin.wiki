@@ -90,29 +90,6 @@ public enum BoardErrorCode implements Code {
 ```java
 @Getter
 @RequiredArgsConstructor
-public enum BoardSuccessCode implements Code {
-
-    BOARD_READ_SUCCESS(HttpStatus.BAD_REQUEST, "게시물 조회 성공"),
-    BOARD_READ_LIST_SUCCESS(HttpStatus.BAD_REQUEST, "게시물 목록 조회 성공"),
-    BOARD_CREATE_SUCCESS(HttpStatus.BAD_REQUEST, "게시물 작성 성공"),
-    BOARD_UPDATE_SUCCESS(HttpStatus.BAD_REQUEST, "게시물 수정 성공"),
-    BOARD_DELETE_SUCCESS(HttpStatus.BAD_REQUEST, "게시물 삭제 성공");
-
-    private final HttpStatus status;
-    private final String message;
-
-    @Override
-    public String getCode() {
-        return this.name();
-    }
-}
-```
-
-
-
-```java
-@Getter
-@RequiredArgsConstructor
 public enum UserSuccessCode implements Code {
 
     // 회원가입
@@ -229,25 +206,11 @@ public ResponseEntity<?> checkUsername(@RequestParam String username) {
 }
 ```
 
-```java
-throw new ApiException(BoardErrorCode.BOARD_READ_FAIL);
-```
-
-```java
-return ResponseEntity.status(BoardSuccessCode.BOARD_READ_SUCCESS.getStatus())
-        .body(ApiResponse.success(BoardSuccessCode.BOARD_READ_SUCCESS, boardReadResponseDto));
-```
-
-
-
 <br/>
 
 ### 응답 예시
 
 ```
-HTTP/1.1 200 OK
-Content-Type: application/json
-
  {
       "code": “BOARD_READ_SUCCESS",
       "message": "게시판 조회 성공”,
@@ -258,15 +221,6 @@ Content-Type: application/json
            "user_id": 4
       }
  }
-```
-
-```
-GET /boards/1 HTTP/1.1
-Content-Type: application/json
-
-{
-      id: 1
-}
 ```
 
 
