@@ -245,6 +245,9 @@ return ResponseEntity.status(BoardSuccessCode.BOARD_READ_SUCCESS.getStatus())
 ### 응답 예시
 
 ```
+HTTP/1.1 200 OK
+Content-Type: application/json
+
  {
       "code": “BOARD_READ_SUCCESS",
       "message": "게시판 조회 성공”,
