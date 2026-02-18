@@ -59,7 +59,7 @@ public interface Code {
 ```java
 @Getter
 @RequiredArgsConstructor
-public enum UserErrorCode implements Code {
+public enum BoardErrorCode implements Code {
 
     BOARD_INVALID_INPUT(HttpStatus.BAD_REQUEST, "입력값이 유효하지 않음"),
     BOARD_UNAUTHORIZED(HttpStatus.UNAUTHORIZED, "로그인되지 않은 사용자"),
@@ -90,7 +90,7 @@ public enum UserErrorCode implements Code {
 ```java
 @Getter
 @RequiredArgsConstructor
-public enum boardSuccessCode implements Code {
+public enum BoardSuccessCode implements Code {
 
     BOARD_READ_SUCCESS(HttpStatus.BAD_REQUEST, "게시물 조회 성공"),
     BOARD_READ_LIST_SUCCESS(HttpStatus.BAD_REQUEST, "게시물 목록 조회 성공"),
