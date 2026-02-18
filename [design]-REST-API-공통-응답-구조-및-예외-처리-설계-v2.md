@@ -257,6 +257,13 @@ return ResponseEntity.status(BoardSuccessCode.BOARD_READ_SUCCESS.getStatus())
  }
 ```
 
+```
+GET /boards/1 HTTP/1.1
+Content-Type: application/json
 
+{
+      id: 1
+}
+```
 
 
