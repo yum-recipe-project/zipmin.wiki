@@ -229,6 +229,17 @@ public ResponseEntity<?> checkUsername(@RequestParam String username) {
 }
 ```
 
+```java
+throw new ApiException(BoardErrorCode.BOARD_READ_FAIL);
+```
+
+```java
+return ResponseEntity.status(BoardSuccessCode.BOARD_READ_SUCCESS.getStatus())
+        .body(ApiResponse.success(BoardSuccessCode.BOARD_READ_SUCCESS, boardReadResponseDto));
+```
+
+
+
 <br/>
 
 ### 응답 예시
