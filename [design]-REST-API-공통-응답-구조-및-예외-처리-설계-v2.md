@@ -235,10 +235,13 @@ public ResponseEntity<?> checkUsername(@RequestParam String username) {
 
 ```
  {
-      "code": “SUCCESS",
-      "message": "요청이 정상 처리되었습니다.”,
+      "code": “BOARD_READ_SUCCESS",
+      "message": "게시판 조회 성공”,
       "data": {
-           "available": true
+           "id": 1,
+           "title": "제목입니다",
+           "content": "게시글 내용을 작성할게요",
+           "user_id": 4
       }
  }
 ```
