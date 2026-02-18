@@ -61,22 +61,17 @@ public interface Code {
 @RequiredArgsConstructor
 public enum UserErrorCode implements Code {
 
-    // 회원가입
-    USER_USERNAME_DUPLICATED(HttpStatus.CONFLICT, "이미 사용 중인 아이디입니다."),
-    USER_TEL_DUPLICATED(HttpStatus.CONFLICT, "이미 등록된 휴대폰 번호입니다."),
-    USER_EMAIL_DUPLICATED(HttpStatus.CONFLICT, "이미 등록된 이메일입니다."),
+    BOARD_INVALID_INPUT(HttpStatus.BAD_REQUEST, "입력값이 유효하지 않음"),
+    BOARD_UNAUTHORIZED(HttpStatus.UNAUTHORIZED, "로그인되지 않은 사용자"),
+    BOARD_FORBIDDEN(HttpStatus.FORBIDDEN, "권한 없는 사용자"),
 
-    // 로그인
-    USER_PASSWORD_INVALID(HttpStatus.UNAUTHORIZED, "비밀번호가 올바르지 않습니다."),
-    USER_NOT_FOUND(HttpStatus.NOT_FOUND, "해당 사용자를 찾을 수 없습니다."),
-    USER_PASSWORD_RESET_FAILED(HttpStatus.INTERNAL_SERVER_ERROR, "임시 비밀번호 발급에 실패했습니다."),
+    BOARD_READ_FAIL(HttpStatus.BAD_REQUEST, "게시물 조회 실패"),
+    BOARD_READ_LIST_FAIL(HttpStatus.BAD_REQUEST, "게시물 목록 조회 실패"),
+    BOARD_CREATE_FAIL(HttpStatus.BAD_REQUEST, "게시물 작성 실패"),
+    BOARD_UPDATE_FAIL(HttpStatus.BAD_REQUEST, "게시물 수정 실패"),
+    BOARD_DELETE_FAIL(HttpStatus.BAD_REQUEST, "게시물 삭제 실패"),
 
-    // 인증
-    USER_UNAUTHORIZED(HttpStatus.UNAUTHORIZED, "인증이 필요합니다."),
-    USER_FORBIDDEN(HttpStatus.FORBIDDEN, "해당 작업에 대한 권한이 없습니다."),
-
-    // 그 외
-    USER_INVALID_PARAM(HttpStatus.BAD_REQUEST, "입력값이 올바르지 않습니다.");
+    BOARD_UNKNOWN_ERROR(HttpStatus.INTERNAL_SERVER_ERROR, "처리되지 않은 서버 내부 오류");
 
     private final HttpStatus status;
     private final String message;
@@ -91,6 +86,29 @@ public enum UserErrorCode implements Code {
 <br/>
 
 ### 각 도메인별 성공 코드 Enum
+
+```java
+@Getter
+@RequiredArgsConstructor
+public enum boardSuccessCode implements Code {
+
+    BOARD_READ_SUCCESS(HttpStatus.BAD_REQUEST, "게시물 조회 성공"),
+    BOARD_READ_LIST_SUCCESS(HttpStatus.BAD_REQUEST, "게시물 목록 조회 성공"),
+    BOARD_CREATE_SUCCESS(HttpStatus.BAD_REQUEST, "게시물 작성 성공"),
+    BOARD_UPDATE_SUCCESS(HttpStatus.BAD_REQUEST, "게시물 수정 성공"),
+    BOARD_DELETE_SUCCESS(HttpStatus.BAD_REQUEST, "게시물 삭제 성공");
+
+    private final HttpStatus status;
+    private final String message;
+
+    @Override
+    public String getCode() {
+        return this.name();
+    }
+}
+```
+
+
 
 ```java
 @Getter
